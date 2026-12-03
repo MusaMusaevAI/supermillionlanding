@@ -1,164 +1,375 @@
-/* Personal PDS plan. Both the landing and the standalone widget supply planData().
-   Legal copy comes from the numbered, visible sections of the same page. */
+/* Client-ready personal PDS plan.
+   The layout is intentionally fixed to seven A4 landscape pages so that the
+   downloaded document is identical on desktop and mobile and no card can be
+   split by automatic pagination. */
 (() => {
   "use strict";
-  const ink = "#1C1F35", blue = "#0051FF", navy = "#283069", paper = "#F4F5FF", white = "#FFFFFF";
+
+  const C = {
+    ink: "#1C1F35",
+    blue: "#0051FF",
+    navy: "#283069",
+    paper: "#F4F5FF",
+    white: "#FFFFFF",
+    gray: "#7D7D7D",
+    line: "#D9DBE8",
+    sky: "#67A9FF",
+    pale: "#94E6FF",
+    orange: "#FF7D4A"
+  };
   const issuer = "АО «НПФ ГАЗФОНД пенсионные накопления»";
-  window.buildPlanPdf = async function buildPlanPdf(D, mode) {
+  const TOTAL_PAGES = 7;
+
+  window.buildPlanPdf = async function buildPlanPdf(D) {
     if (!D.img.logo) throw new Error("Не загружен фирменный логотип");
+
+    const introNode = document.querySelector("[data-plan-intro]");
     const notes = Array.from(document.querySelectorAll("[data-plan-note]"), node => ({
-      title: node.querySelector("h3").textContent, body: node.querySelector("p").textContent,
-      source: node.querySelector("a").textContent, url: node.querySelector("a").href
+      title: node.querySelector("h3").textContent,
+      body: node.querySelector("p").textContent,
+      source: node.querySelector("a").textContent,
+      url: node.querySelector("a").href
     }));
-    if (notes.length !== 6) throw new Error("Не загружены условия расчёта");
-    const mobile = mode === "phone", w = mobile ? 360 : 841.89, h = mobile ? 780 : 595.28;
-    const m = mobile ? 22 : 40, width = w - 2*m, limit = h - 48;
-    const doc = new window.jspdf.jsPDF({unit:"pt",format:[w,h],orientation:mobile?"portrait":"landscape",compress:true});
-    for (const [weight,style] of [[500,"normal"],[700,"bold"]]) {
-      const file = "Inter-"+weight+".ttf";
-      doc.addFileToVFS(file,window["__PDF_FONT_"+weight]); doc.addFont(file,"Inter",style);
+    if (!introNode || notes.length !== 6) throw new Error("Не загружены условия расчёта");
+
+    const w = 841.89;
+    const h = 595.28;
+    const m = 42;
+    const contentW = w - 2 * m;
+    const footerY = h - 33;
+    const doc = new window.jspdf.jsPDF({
+      unit: "pt",
+      format: [w, h],
+      orientation: "landscape",
+      compress: true
+    });
+
+    for (const [weight, styleName] of [[500, "normal"], [700, "bold"]]) {
+      const file = "Inter-" + weight + ".ttf";
+      doc.addFileToVFS(file, window["__PDF_FONT_" + weight]);
+      doc.addFont(file, "Inter", styleName);
     }
-    doc.setProperties({title:"Личный план долгосрочных сбережений",subject:D.dateTxt,author:issuer,creator:"Калькулятор ПДС · v17"});
+    doc.setProperties({
+      title: "Личный план долгосрочных сбережений",
+      subject: D.dateTxt,
+      author: issuer,
+      creator: "Калькулятор ПДС · v17"
+    });
     doc.setLanguage("ru-RU");
-    let y = 0, pageCount = 1, sectionName = "";
-    function fill(color){doc.setFillColor(color);}
-    function panel(x,top,bw,bh,color,r=16){fill(color);doc.roundedRect(x,top,bw,bh,r,r,"F");}
-    function style(size,bold){doc.setFont("Inter",bold?"bold":"normal");doc.setFontSize(size);}
-    function wrap(value,size,bold,bw){style(size,bold);return doc.splitTextToSize(String(value).replace(/\u00a0/g," "),bw);}
-    function text(value,x,top,bw,size=12,bold=false,color=ink){
-      const lines=wrap(value,size,bold,bw), leading=size*1.35;
-      doc.setTextColor(color); lines.forEach((s,i)=>doc.text(s,x,top+size+i*leading));
-      return top+lines.length*leading;
+
+    let pageNo = 1;
+
+    function fill(color) { doc.setFillColor(color); }
+    function stroke(color) { doc.setDrawColor(color); }
+    function font(size, bold = false) {
+      doc.setFont("Inter", bold ? "bold" : "normal");
+      doc.setFontSize(size);
     }
-    function background(c){fill(c);doc.rect(0,0,w,h,"F");}
-    function page(title,continued=false){
-      doc.addPage([w,h],mobile?"portrait":"landscape");pageCount++;background(paper);sectionName=title;
-      text("Цель миллион   /   Личный план",m,m,width*.72,10,true,blue);
-      y=text(title+(continued?" · продолжение":""),m,m+24,width,mobile?24:31,true,ink)+18;
+    function clean(value) {
+      return String(value == null ? "" : value).replace(/\u00a0/g, " ");
     }
-    function room(height){if(y+height>limit)page(sectionName,true);}
-    function paragraph(value){const sz=mobile?12:13;room(wrap(value,sz,false,width).length*sz*1.35+10);y=text(value,m,y,width,sz)+12;}
-    function cardRow(items){
-      const cols=mobile?1:items.length, gap=12,bw=(width-(cols-1)*gap)/cols;
-      for(let i=0;i<items.length;i+=cols){
-        const group=items.slice(i,i+cols), met=group.map(([label,value,detail])=>{
-          const inner=bw-32, labelH=wrap(label,11,false,inner).length*14.85;
-          let size=mobile?23:25;style(size,true);
-          while(doc.getTextWidth(value)>inner && size>15){style(--size,true);}
-          const valH=wrap(value,size,true,inner).length*size*1.35;
-          const noteH=detail?wrap(detail,11,false,inner).length*14.85+5:0;
-          return {size,h:16+labelH+6+valH+noteH+15};
+    function wrapped(value, size, bold, maxW) {
+      font(size, bold);
+      return doc.splitTextToSize(clean(value), maxW);
+    }
+    function write(value, x, top, maxW, size = 12, bold = false, color = C.ink, leading = 1.34, options) {
+      const lines = wrapped(value, size, bold, maxW);
+      const step = size * leading;
+      doc.setTextColor(color);
+      lines.forEach((line, i) => doc.text(line, x, top + size + i * step, options));
+      return top + lines.length * step;
+    }
+    function writeRight(value, x, baseline, size = 12, bold = false, color = C.ink) {
+      font(size, bold);
+      doc.setTextColor(color);
+      doc.text(clean(value), x, baseline, { align: "right" });
+    }
+    function panel(x, y, bw, bh, color = C.white, radius = 16) {
+      fill(color);
+      doc.roundedRect(x, y, bw, bh, radius, radius, "F");
+    }
+    function background(color = C.paper) {
+      fill(color);
+      doc.rect(0, 0, w, h, "F");
+    }
+    function pageHeader(title, eyebrow = "Цель миллион  /  Личный план") {
+      fill(C.blue);
+      doc.rect(0, 0, w, 7, "F");
+      write(eyebrow, m, 28, contentW, 10, true, C.blue);
+      write(title, m, 51, contentW, 29, true, C.ink, 1.12);
+    }
+    function nextPage(title, eyebrow) {
+      doc.addPage([w, h], "landscape");
+      pageNo += 1;
+      background();
+      pageHeader(title, eyebrow);
+    }
+    function footer(n) {
+      doc.setPage(n);
+      stroke(C.line);
+      doc.setLineWidth(0.6);
+      doc.line(m, footerY, w - m, footerY);
+      write(issuer + " · лицензия Банка России № 430", m, footerY + 6, contentW - 70, 8.4, false, C.ink, 1);
+      writeRight(n + " / " + TOTAL_PAGES, w - m, footerY + 15, 9, true, C.navy);
+    }
+    function fitValue(value, maxW, start = 25, min = 15) {
+      let size = start;
+      font(size, true);
+      while (doc.getTextWidth(clean(value)) > maxW && size > min) {
+        size -= 1;
+        font(size, true);
+      }
+      return size;
+    }
+    function metricCard(x, y, bw, bh, label, value, detail, accent = C.navy) {
+      panel(x, y, bw, bh);
+      write(label, x + 16, y + 14, bw - 32, 10.5, false, C.ink);
+      const valueSize = fitValue(value, bw - 32, 24, 15);
+      write(value, x + 16, y + 39, bw - 32, valueSize, true, accent, 1.05);
+      if (detail) write(detail, x + 16, y + bh - 28, bw - 32, 9.6, false, C.ink, 1.2);
+    }
+    function sectionLabel(value, y) {
+      write(value, m, y, contentW, 16, true, C.ink, 1.15);
+    }
+    function link(label, url, x, top, maxW, size = 9.5) {
+      const end = write(label, x, top, maxW, size, true, C.blue, 1.2);
+      doc.link(x, top, maxW, Math.max(16, end - top + 2), { url });
+      return end;
+    }
+    function compactRub(value) {
+      const abs = Math.abs(value);
+      if (abs >= 1000000) {
+        const number = (value / 1000000).toFixed(abs >= 10000000 ? 0 : 1).replace(".", ",").replace(",0", "");
+        return number + " млн ₽";
+      }
+      if (abs >= 1000) return Math.round(value / 1000) + " тыс. ₽";
+      return D.rub(value);
+    }
+
+    /* 1. Cover: the approved white logo is placed only on a solid blue field. */
+    background();
+    const heroH = 316;
+    fill(C.blue);
+    doc.rect(0, 0, w, heroH, "F");
+    const logoH = 55;
+    doc.addImage(D.img.logo, "PNG", m, 31, logoH * 117 / 76, logoH);
+    writeRight(D.dateTxt, w - m, 54, 11, false, C.white);
+    write("Личный план долгосрочных сбережений", m, 111, 520, 17, false, C.white);
+    write("Цель " + D.rub(D.target), m, 145, 555, 43, true, C.white, 1.02);
+    const reach = D.g
+      ? "По расчёту цель достижима " + D.gIn + ", в " + D.gYear + " году."
+      : "При выбранных параметрах цель не достигается за 40 лет.";
+    write(reach, m, 208, 540, 15.5, false, C.white, 1.25);
+    if (D.img.cover) {
+      const ratio = D.img.coverRatio || 1;
+      const imageW = Math.min(170, 170 * ratio);
+      doc.addImage(D.img.cover, "PNG", w - m - 175, 91, imageW, imageW / ratio);
+    }
+
+    const gap = 12;
+    const coverCardW = (contentW - gap * 2) / 3;
+    metricCard(m, 338, coverCardW, 103, "Ежемесячный взнос", D.rub(D.monthly), "по выбранному плану");
+    metricCard(m + coverCardW + gap, 338, coverCardW, 103, "Стартовый взнос", D.rub(D.first), "однократно");
+    metricCard(m + (coverCardW + gap) * 2, 338, coverCardW, 103, "К концу выбранного срока", D.rub(D.V), D.payYear + " год");
+    const profile = D.chips.slice(D.first ? 2 : 1).join(" · ");
+    write(profile + ". Расчёт предварительный; доходность 10 % годовых принята только для примера [2].",
+      m, 458, contentW, 10.5, false, C.ink, 1.28);
+
+    /* 2. Two different milestones and composition of the target. */
+    nextPage("Ваш путь к цели");
+    write("Момент достижения миллиона и итог выбранного срока — это две разные контрольные точки.",
+      m, 100, contentW, 12.5, false, C.ink);
+    const milestoneW = (contentW - 14) / 2;
+    const goalSnap = D.hg || D.hp;
+    metricCard(m, 137, milestoneW, 105, "Цель " + D.rub(D.target),
+      D.g ? D.rub(goalSnap.value) : "не достигнута",
+      D.g ? D.gYear + " год · " + D.gIn : "за 40 лет");
+    metricCard(m + milestoneW + 14, 137, milestoneW, 105, "К концу выбранного срока",
+      D.rub(D.V), D.payYear + " год");
+    write("После достижения цели расчёт продолжается до конца выбранного срока накопления.",
+      m, 255, contentW, 10.5, false, C.gray);
+    sectionLabel("Из чего складывается сумма к моменту достижения цели", 286);
+
+    const comp = [
+      ["Личные взносы", goalSnap.contrib, C.navy],
+      ["Господдержка [1]", goalSnap.cofin, C.blue],
+      ["Налоговый вычет [3]", goalSnap.ded, C.sky],
+      ["Расчётный доход [2]", goalSnap.inc, C.pale]
+    ];
+    const compW = (contentW - 30) / 4;
+    comp.forEach((item, i) => metricCard(m + i * (compW + 10), 325, compW, 86, item[0], D.rub(item[1]), "", item[2]));
+    let barX = m;
+    const barY = 437;
+    const total = Math.max(1, goalSnap.value);
+    comp.forEach(item => {
+      const part = contentW * Math.max(0, item[1]) / total;
+      if (part > 0) {
+        fill(item[2]);
+        doc.rect(barX, barY, part, 11, "F");
+        barX += part;
+      }
+    });
+    write(D.reinvest
+      ? "В расчёте налоговый вычет оформляется через ФНС и затем самостоятельно вносится на счёт."
+      : "Налоговый вычет показан справочно и не включён в сумму накоплений.",
+      m, 463, contentW, 10.5, false, C.ink);
+
+    /* 3. One continuous chart instead of two disconnected tables. */
+    nextPage("Как растут сбережения");
+    write("Расчётная сумма на конец каждого календарного года. Фактический результат может отличаться [2].",
+      m, 100, contentW, 11.5, false, C.ink);
+    const cx = m + 66;
+    const cy = 152;
+    const cw = contentW - 78;
+    const ch = 246;
+    const values = D.years.map(row => Math.max(0, row.v));
+    const scaleMax = Math.max(1000000, Math.ceil(Math.max(...values, D.V) / 1000000) * 1000000);
+    stroke(C.line);
+    doc.setLineWidth(0.6);
+    for (let i = 0; i <= 4; i++) {
+      const gy = cy + ch - ch * i / 4;
+      doc.line(cx, gy, cx + cw, gy);
+      writeRight(compactRub(scaleMax * i / 4), cx - 10, gy + 3, 8.5, false, C.gray);
+    }
+    stroke(C.blue);
+    doc.setLineWidth(2.4);
+    const points = values.map((value, i) => ({
+      x: cx + (D.years.length === 1 ? 0 : cw * i / (D.years.length - 1)),
+      y: cy + ch - ch * value / scaleMax
+    }));
+    points.forEach((point, i) => {
+      if (i) doc.line(points[i - 1].x, points[i - 1].y, point.x, point.y);
+      fill(C.blue);
+      doc.circle(point.x, point.y, 2.7, "F");
+      if (i % 3 === 0 || i === points.length - 1) {
+        write(String(D.years[i].y), point.x - 18, cy + ch + 12, 36, 8.5, false, C.gray, 1, { align: "center" });
+      }
+    });
+    const goalIndex = values.findIndex(value => value >= D.target);
+    if (goalIndex >= 0) {
+      const gx = points[goalIndex].x;
+      stroke(C.orange);
+      doc.setLineWidth(1.3);
+      doc.line(gx, cy - 5, gx, cy + ch + 3);
+      write("1 млн ₽", Math.min(gx + 7, w - m - 60), cy - 18, 60, 9, true, C.orange);
+    }
+    const keyYears = [0, goalIndex >= 0 ? goalIndex : Math.floor((D.years.length - 1) / 2), D.years.length - 1]
+      .filter((value, index, array) => value >= 0 && array.indexOf(value) === index);
+    const keyW = (contentW - 10 * (keyYears.length - 1)) / keyYears.length;
+    keyYears.forEach((index, i) => {
+      const row = D.years[index];
+      metricCard(m + i * (keyW + 10), 446, keyW, 76, String(row.y), D.rub(row.v), "");
+    });
+
+    /* 4. Scenario comparison. */
+    nextPage("Как параметры меняют результат");
+    write("Сравнение при том же возрасте, доходе и сроке накопления.", m, 100, contentW, 11.5);
+    const scenarioW = (contentW - 14) / 2;
+    D.scen.forEach((scenario, i) => {
+      const row = Math.floor(i / 2);
+      const col = i % 2;
+      metricCard(
+        m + col * (scenarioW + 14),
+        136 + row * 116,
+        scenarioW,
+        102,
+        (scenario.me ? "Ваш вариант · " : "") + D.rub(scenario.m) + " в месяц",
+        D.rub(scenario.v),
+        scenario.gTxt
+      );
+    });
+    sectionLabel("Как влияет расчётная доходность [2]", 376);
+    const yieldW = (contentW - 20) / 3;
+    D.yields.forEach((scenario, i) => {
+      metricCard(m + i * (yieldW + 10), 411, yieldW, 92,
+        Math.round(scenario.r * 100) + " % годовых", D.rub(scenario.v), "к " + D.payYear + " году");
+    });
+
+    /* 5. First year, payout reference and a clear final action. */
+    nextPage("Первый год, выплаты и следующий шаг");
+    const firstW = (contentW - 20) / 3;
+    const firstYearCards = [
+      ["Личные взносы в " + D.startYear + " году", D.rub(D.fy.own0), "с текущего месяца"],
+      ["Господдержка за год [1]", D.rub(D.fy.gov0), "ориентир; зачисляется позже"],
+      ["Налоговый вычет [3]", D.rub(D.reinvest ? D.fy.ded0 : 0), D.reinvest ? "при повторном внесении" : "не включён в накопления"]
+    ];
+    firstYearCards.forEach((item, i) => metricCard(m + i * (firstW + 10), 116, firstW, 91, item[0], item[1], item[2]));
+
+    const leftW = 452;
+    panel(m, 229, leftW, 119);
+    write("Когда можно обратиться за выплатой [4]", m + 18, 244, leftW - 36, 13.5, true, C.navy);
+    const payoutText = D.now15
+      ? "Возрастное основание уже выполнено. План сохраняет выбранный срок для сравнения сценариев."
+      : "По введённым параметрам основание ожидается в " + D.payYear + " году.";
+    write(payoutText, m + 18, 273, leftW - 36, 10.5, false, C.ink);
+    write("Ориентир при выплатах 10 лет", m + 18, 314, 220, 9.5, false, C.gray);
+    writeRight(D.rub(D.pay10) + " в месяц", m + leftW - 18, 329, 19, true, C.navy);
+
+    const qr = window.__PDF_QR;
+    const actionX = m + leftW + 14;
+    const actionW = contentW - leftW - 14;
+    panel(actionX, 229, actionW, 119, C.white);
+    if (qr) {
+      const side = 78;
+      const unit = side / qr.rows.length;
+      fill(C.ink);
+      qr.rows.forEach((row, ry) => Array.from(row).forEach((cell, rx) => {
+        if (cell === "1") doc.rect(actionX + 15 + rx * unit, 244 + ry * unit, unit + 0.05, unit + 0.05, "F");
+      }));
+      write("Открыть калькулятор", actionX + 108, 249, actionW - 123, 12.5, true, C.navy);
+      link("million.gazfond-pn.com/v17", qr.url, actionX + 108, 285, actionW - 123, 9.5);
+    }
+
+    panel(m, 374, contentW, 82, C.blue, 14);
+    write("Проверьте условия и перейдите к оформлению договора", m + 20, 390, contentW - 220, 15, true, C.white);
+    write("Перед заключением договора ознакомьтесь с правилами фонда и условиями выплат [4, 6].",
+      m + 20, 421, contentW - 220, 10, false, C.white);
+    writeRight("Оформить через Госуслуги", w - m - 20, 424, 12, true, C.white);
+    doc.link(m, 374, contentW, 82, { url: D.contractUrl });
+    write("Вопросы можно задать по телефону 8 800 700-85-85. Звонок по России бесплатный.",
+      m, 476, contentW, 10.5, false, C.ink);
+
+    function legalRow(note, y, rowH, bodySize) {
+      panel(m, y, contentW, rowH, C.white, 12);
+      const left = 195;
+      write(note.title, m + 16, y + 14, left - 28, 11.3, true, C.navy, 1.22);
+      link(note.source, note.url, m + 16, y + rowH - 31, left - 28, 8.8);
+      write(note.body, m + left, y + 14, contentW - left - 16, bodySize, false, C.ink, 1.28);
+    }
+    function legalPage(title, subset, intro) {
+      nextPage(title, "Цель миллион  /  Приложение");
+      let startY = 103;
+      if (intro) startY = write(intro, m, 101, contentW, 9.8, false, C.gray, 1.25) + 13;
+      const available = footerY - 12 - startY;
+      let bodySize = 10;
+      let heights;
+      function measure(size) {
+        return subset.map(note => {
+          const bodyLines = wrapped(note.body, size, false, contentW - 211).length;
+          const titleLines = wrapped(note.title, 11.3, true, 167).length;
+          return Math.max(86, 28 + Math.max(bodyLines * size * 1.28, titleLines * 13.8 + 24));
         });
-        const bh=Math.max(...met.map(x=>x.h));room(bh);
-        group.forEach(([label,value,detail],col)=>{
-          const x=m+col*(bw+gap);panel(x,y,bw,bh,white);
-          let b=text(label,x+16,y+14,bw-32,11);b=text(value,x+16,b+6,bw-32,met[col].size,true,navy);
-          if(detail)text(detail,x+16,b+5,bw-32,11);
-        }); y+=bh+gap;
       }
-    }
-    function sub(title){room(60);y=text(title,m,y,width,17,true)+8;}
-    function link(label,url,x,top,bw){
-      const end=text(label,x,top,bw,11,true,blue);
-      doc.link(x,top,bw,end-top+2,{url});return end;
-    }
-    function detail(title,body,source,url) {
-      const bw=width-36, size=mobile?12:12.5;
-      const bh=16+wrap(title,15,true,bw).length*20.25+7+wrap(body,size,false,bw).length*size*1.35+(url?25:0)+16;
-      room(bh);panel(m,y,width,bh,white);
-      let b=text(title,m+18,y+15,bw,15,true,navy);
-      b=text(body,m+18,b+7,bw,size);if(url)link(source,url,m+18,b+8,bw);
-      y+=bh+10;
-    }
-    // Cover follows the landing's blue hero, large goal and white result cards.
-    background(paper);const heroHeight=mobile?264:290;
-    fill(blue);doc.rect(0,0,w,heroHeight,"F");
-    const logoH=mobile?49:55;
-    doc.addImage(D.img.logo,"PNG",m,m,logoH*117/76,logoH);
-    text(D.dateTxt,w-m-(mobile?106:144),m+8,mobile?106:144,11,false,white);
-    const coverW=mobile?width:width-215;
-    let b=text("Личный план долгосрочных сбережений",m,m+logoH+24,coverW,mobile?14:18,false,white);
-    b=text("Цель "+D.rub(D.target),m,b+7,coverW,mobile?32:44,true,white);
-    const reach=D.g?"По расчёту цель достижима "+D.gIn+", в "+D.gYear+" году.":"При этих параметрах цель не достигается за 40 лет.";
-    text(reach,m,b+12,coverW,mobile?14:16,false,white);
-    if(!mobile && D.img.cover){
-      const r=D.img.coverRatio||1,iw=Math.min(175,175*r);
-      doc.addImage(D.img.cover,"PNG",w-m-185,95,iw,iw/r);
-    }
-    y=heroHeight+18;sectionName="Ваши параметры";
-    cardRow([["Личный взнос",D.rub(D.monthly),"ежемесячно"],["Стартовый взнос",D.rub(D.first),"однократно"],["К концу расчёта",D.rub(D.V),"ориентир на "+D.payYear+" год"]]);
-    paragraph(D.chips.slice(D.first?2:1).join(" · ")+". Расчёт предварительный. Доходность 10 % годовых условна [2].");
-    page("Из чего складывается сумма");
-    const snap=D.hg||D.hp, asOf=D.g?"к моменту достижения цели":"к концу расчётного периода";
-    paragraph("Оценка "+asOf+" — "+D.rub(snap.value)+".");
-    cardRow([["Личные взносы",D.rub(snap.contrib)],["Господдержка [1]",D.rub(snap.cofin)]]);
-    cardRow([["Возврат НДФЛ [3]",D.rub(snap.ded)],["Расчётный доход [2]",D.rub(snap.inc)]]);
-    const bar=[[snap.contrib,navy],[snap.cofin,blue],[snap.ded,"#67A9FF"],[snap.inc,"#94E6FF"]];
-    room(24);let x=m;
-    for(const [amount,c] of bar){const part=snap.value?width*amount/snap.value:0;if(part>0){fill(c);doc.rect(x,y,part,9,"F");x+=part;}}
-    y+=27;
-    paragraph(D.reinvest?"В расчёте вы получаете вычет и самостоятельно вносите возвращённый НДФЛ на счёт.":"Возврат НДФЛ в расчёт накоплений не включён.");
-    page("Сбережения по годам");
-    paragraph("В таблице показана расчётная сумма к концу каждого года. Последняя строка соответствует концу выбранного периода.");
-    const cols=mobile?1:2, split=Math.ceil(D.years.length/cols), colW=(width-12*(cols-1))/cols;
-    for(let i=0;i<split;i++){
-      room(35);for(let col=0;col<cols;col++){
-        const row=D.years[i+col*split];if(!row)continue;
-        const x=m+col*(colW+12);panel(x,y,colW,30,white,8);text(row.y,x+12,y+7,43,11,true,navy);
-        const pct=Math.min(1,row.v/Math.max(1,D.V)), total=colW-(mobile?180:190);
-        if(total>0&&pct>0){fill("#67A9FF");doc.rect(x+60,y+13,total*pct,4,"F");}
-        style(12,true);const val=D.rub(row.v);text(val,x+colW-13-doc.getTextWidth(val),y+6,colW-60,12,true);
-      }y+=35;
-    }
-    page("Если изменить взнос");
-    paragraph("Сумма сбережений к "+D.payYear+" году при разных ежемесячных взносах. Возраст, доход и остальные параметры те же.");
-    if (mobile) {
-      for (const variant of D.scen) {
-        const label=(variant.me?"Ваш взнос · ":"Взнос · ")+D.rub(variant.m)+" в месяц";
-        room(77);panel(m,y,width,68,white);
-        text(label,m+14,y+8,width-28,10);
-        text(D.rub(variant.v),m+14,y+22,width-28,17,true,navy);
-        text(variant.gTxt,m+14,y+47,width-28,10);
-        y+=76;
+      heights = measure(bodySize);
+      while (heights.reduce((a, b) => a + b, 0) + 10 * (heights.length - 1) > available && bodySize > 8.6) {
+        bodySize -= 0.2;
+        heights = measure(bodySize);
       }
-    } else for(let i=0;i<D.scen.length;i+=2)cardRow(D.scen.slice(i,i+2).map(s=>[(s.me?"Ваш вариант · ":"")+D.rub(s.m)+" в месяц",D.rub(s.v),s.gTxt]));
-    if (mobile) room(136);
-    sub("Как влияет доходность [2]");
-    if (mobile) {
-      room(96);panel(m,y,width,90,white);
-      D.yields.forEach((s,i)=>{
-        text(Math.round(s.r*100)+" % годовых",m+14,y+8+26*i,112,12);
-        text(D.rub(s.v),m+137,y+8+26*i,width-148,12,true,navy);
-      });y+=100;
-    } else cardRow(D.yields.map(s=>[Math.round(s.r*100)+" % годовых",D.rub(s.v)]));
-    page("Первый год и будущие выплаты");
-    sub("Личные взносы за "+D.startYear+" год");
-    cardRow([["Взносы по плану",D.rub(D.fy.own0)],["Господдержка [1]",D.rub(D.fy.gov0),"ориентир на следующий год"],["Возврат в плане [3]",D.rub(D.reinvest?D.fy.ded0:0)]]);
-    sub("Когда можно обратиться за выплатой [4]");
-    paragraph(D.now15?"Вы уже достигли возраста для обращения за выплатами. Для сопоставления сценариев план показывает ещё 15 лет накопления.":"По введённым параметрам основание для обращения за выплатой ожидается в "+D.payYear+" году.");
-    cardRow([["При выплатах в течение 10 лет",D.rub(D.pay10)+" в месяц","Пример равномерного распределения суммы без будущего дохода."]]);
-    page("Вопросы о вашем плане");
-    detail("Можно ли пропустить взнос?","Да. Вы сами выбираете размер и периодичность личных взносов. Для господдержки учитывается их сумма за календарный год [1].");
-    detail("Что произойдёт при изменении дохода?","Уровень софинансирования определяется за каждый год. Измените категорию дохода в калькуляторе, чтобы сравнить сценарии.");
-    detail("Что будет с накоплениями?","На этапе накопления действует система гарантирования [5]. Условия выплат правопреемникам зависят в том числе от того, была ли назначена пожизненная выплата.");
-    page("Ваш следующий шаг");
-    detail("Проверьте условия договора","До заключения договора долгосрочных сбережений изучите правила фонда, условия выплат и порядок вступления договора в силу [4, 6].","Посмотреть условия программы","https://promo.gazfond-pn.ru/?v=landing-pds");
-    room(40);panel(m,y,width,40,blue,12);text("Перейти к оформлению договора",m+18,y+9,width-36,14,true,white);doc.link(m,y,width,40,{url:D.contractUrl});y+=56;
-    const qr=window.__PDF_QR;
-    if(qr){room(104);panel(m,y,width,98,white); const side=72,unit=side/qr.rows.length;
-      fill(ink);qr.rows.forEach((row,ry)=>Array.from(row).forEach((c,rx)=>{if(c==="1")doc.rect(m+13+rx*unit,y+13+ry*unit,unit+.05,unit+.05,"F");}));
-      text("Покажите план близким",m+101,y+14,width-115,14,true,navy);
-      link("Открыть калькулятор",qr.url,m+101,y+49,width-115);y+=112;
+      const required = heights.reduce((a, b) => a + b, 0) + 10 * (heights.length - 1);
+      if (required > available + 0.5) throw new Error("Юридический текст не помещается в безопасную область PDF");
+      let rowY = startY;
+      subset.forEach((note, index) => {
+        legalRow(note, rowY, heights[index], bodySize);
+        rowY += heights[index] + 10;
+      });
     }
-    paragraph("Вопросы об условиях программы можно задать фонду по телефону 8 800 700-85-85. Звонок по России бесплатный.");
-    page("Условия расчёта и сноски");
-    paragraph(document.querySelector("[data-plan-intro]").textContent);
-    for(const n of notes)detail(n.title,n.body,n.source,n.url);
-    for(let n=1;n<=pageCount;n++){
-      doc.setPage(n);doc.setDrawColor("#BEBEBE");doc.line(m,h-34,w-m,h-34);
-      text(issuer+" · лицензия Банка России № 430",m,h-30,width-45,mobile?8:9);
-      style(9,true);doc.setTextColor(navy);doc.text(n+" / "+pageCount,w-m,h-18,{align:"right"});
-    }
+
+    legalPage("Условия расчёта и сноски", notes.slice(0, 3), introNode.textContent);
+    legalPage("Условия расчёта и сноски · продолжение", notes.slice(3), "");
+
+    const actualPages = doc.getNumberOfPages();
+    if (actualPages !== TOTAL_PAGES) throw new Error("Некорректное число страниц PDF: " + actualPages);
+    for (let n = 1; n <= actualPages; n++) footer(n);
     return doc.output("blob");
   };
 })();
