@@ -195,13 +195,18 @@ b, strong { font-weight: 600; }
 .m-acts { display: flex; flex-direction: column; gap: var(--gf-space-400); }
 .m-center { display: flex; justify-content: center; }
 /* 3.11: план в PDF — карточка файла кита (Cards/File) */
-.m-file { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--gf-space-400); width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
-.m-file-txt { display: flex; flex-direction: column; gap: var(--gf-space-200); min-width: 0; }
-.m-file .gf-file__title { font: var(--gf-type-title-3); }
-.m-file .gf-file__link { font-weight: 600; color: var(--gf-color-blue-quaternary); }
-.m-file .gf-file__link > svg { color: var(--gf-color-blue-primary); }
-.m-file img { flex: none; width: 88px; height: 88px; }
-@media (max-width: 767.98px) { .m-file img { width: 64px; height: 64px; } }
+.m-plan-take { min-height: 280px; }
+.m-plan-take .gf-banner__body { max-width: 620px; }
+.m-plan-take .gf-banner__text { max-width: 540px; color: var(--gf-white-70); font: var(--gf-type-body-big); }
+.m-plan-take .gf-btn-row { align-items: flex-end; }
+.m-plan-take .gf-btn { min-width: 280px; }
+.m-plan-take .gf-btn > svg { color: var(--gf-color-blue-primary); }
+@media (max-width: 767.98px) {
+  .m-plan-take { min-height: 280px; padding: var(--gf-space-600); }
+  .m-plan-take .gf-banner__body { padding: 0; }
+  .m-plan-take .gf-btn-row { margin-top: 0; }
+  .m-plan-take .gf-btn-row > .gf-btn { min-width: 0; font: 600 16px/22px var(--gf-font); }
+}
 /* 4.4: баннер «Успейте до 31 декабря»: сетка v15, синяя панель кита */
 .m-go { display: grid; grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr); gap: var(--gf-space-1000); align-items: center; margin-top: var(--gf-gutter); }
 .m-go img { width: 160px; height: 160px; }
@@ -245,7 +250,8 @@ b, strong { font-weight: 600; }
 .plan-note a { justify-self:start; color:var(--gf-color-blue-primary); }
 .plan-note.is-revealed { outline:2px solid var(--gf-color-blue-tertiary); outline-offset:var(--gf-space-100); background:var(--gf-fill-1); }
 .plan-note a,.note-ref { text-decoration:underline; text-underline-offset:2px; }
-.note-ref { padding-inline:2px; color:inherit; }
+.note-marker { position:relative; top:-.42em; margin-left:1px; font-size:12px; line-height:0; vertical-align:baseline; }
+.note-ref { padding-inline:.12em; color:inherit; }
 /* Верх херо остаётся однотонным в охранном поле логотипа и плавно переходит в штатный градиент. */
 .gf-hero {
   background:var(--gf-gradient-hero-logo-safe);
@@ -287,7 +293,7 @@ b, strong { font-weight: 600; }
           </div>
         </div>
         <ul class="m-trust m-trust--list">
-          <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg>Застраховано АСВ до&nbsp;2,8&nbsp;млн&nbsp;₽<sup><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></li>
+          <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg><span>Застраховано АСВ до&nbsp;2,8&nbsp;млн&nbsp;₽<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></span></li>
           <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg>6,7&nbsp;млн клиентов</li>
           <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></svg>Лицензия Банка России №&nbsp;430</li>
           <li data-proof hidden><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14" /><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1" /><path d="M8 14l0 .01" /><path d="M12 14l0 .01" /><path d="M16 14l0 .01" /><path d="M8 17l0 .01" /><path d="M12 17l0 .01" /><path d="M16 17l0 .01" /></svg><span data-proof-text></span></li>
@@ -328,13 +334,13 @@ b, strong { font-weight: 600; }
           </div>
           <div class="m-key">
             <div><span class="gf-calc__label"><span class="m-dot m-c-you"></span>Ваши взносы</span><b class="gf-text gf-semibold" id="mkYou">455&nbsp;000&nbsp;₽</b></div>
-            <div><span class="gf-calc__label"><span class="m-dot m-c-gov"></span>Господдержка<sup><a class="note-ref" href="#note-1" aria-label="Условия, сноска 1">1</a></sup></span><b class="gf-text gf-semibold" id="mkGov">+ 187&nbsp;500&nbsp;₽</b></div>
-            <div><span class="gf-calc__label"><span class="m-dot m-c-tax"></span>Налоговый вычет<sup><a class="note-ref" href="#note-3" aria-label="Условия, сноска 3">3</a></sup></span><b class="gf-text gf-semibold" id="mkTax">+ 56&nbsp;550&nbsp;₽</b></div>
-            <div><span class="gf-calc__label"><span class="m-dot m-c-fund"></span>Доход фонда<sup><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></span><b class="gf-text gf-semibold" id="mkInc">+ 310&nbsp;936&nbsp;₽</b></div>
+            <div><span class="gf-calc__label"><span class="m-dot m-c-gov"></span><span>Господдержка<sup class="note-marker"><a class="note-ref" href="#note-1" aria-label="Условия, сноска 1">1</a></sup></span></span><b class="gf-text gf-semibold" id="mkGov">+ 187&nbsp;500&nbsp;₽</b></div>
+            <div><span class="gf-calc__label"><span class="m-dot m-c-tax"></span><span>Налоговый вычет<sup class="note-marker"><a class="note-ref" href="#note-3" aria-label="Условия, сноска 3">3</a></sup></span></span><b class="gf-text gf-semibold" id="mkTax">+ 56&nbsp;550&nbsp;₽</b></div>
+            <div><span class="gf-calc__label"><span class="m-dot m-c-fund"></span><span>Доход фонда<sup class="note-marker"><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></span></span><b class="gf-text gf-semibold" id="mkInc">+ 310&nbsp;936&nbsp;₽</b></div>
           </div>
         </div>
         <div class="m-hcalc-foot">
-          <p class="gf-caption">Быстрый расчёт выполнен как пример для&nbsp;клиента 35&nbsp;лет, доход 100&nbsp;000&nbsp;₽ в&nbsp;месяц, условная доходность 10&nbsp;% годовых<sup><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></p>
+          <p class="gf-caption">Быстрый расчёт выполнен как пример для&nbsp;клиента 35&nbsp;лет, доход 100&nbsp;000&nbsp;₽ в&nbsp;месяц, условная доходность 10&nbsp;% годовых<sup class="note-marker"><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></p>
           <a class="gf-btn gf-btn--tertiary" href="#calc" data-goal="calc_detail_open" data-pos="hero_card">Подробный расчёт под&nbsp;ваш возраст и&nbsp;доход <svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.58594 6L13.5859 12L7.58594 18L9 19.4141L16.4141 12L9 4.58594L7.58594 6Z"/></svg></a>
         </div>
       </div>
@@ -468,18 +474,23 @@ b, strong { font-weight: 600; }
           </div>
           <div class="m-bd">
             <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-you"></span>Ваши взносы</span><span class="gf-h5" id="bContrib">0&nbsp;₽</span></div>
-            <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-gov"></span>Господдержка<sup><a class="note-ref" href="#note-1" aria-label="Условия, сноска 1">1</a></sup></span><span class="gf-h5" id="bCofin">0&nbsp;₽</span></div>
-            <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-tax"></span>Налоговый вычет<sup><a class="note-ref" href="#note-3" aria-label="Условия, сноска 3">3</a></sup></span><span class="gf-h5" id="bDed">0&nbsp;₽</span></div>
-            <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-fund"></span>Доход от&nbsp;фонда<sup><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></span><span class="gf-h5" id="bInc">0&nbsp;₽</span></div>
+            <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-gov"></span><span>Господдержка<sup class="note-marker"><a class="note-ref" href="#note-1" aria-label="Условия, сноска 1">1</a></sup></span></span><span class="gf-h5" id="bCofin">0&nbsp;₽</span></div>
+            <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-tax"></span><span>Налоговый вычет<sup class="note-marker"><a class="note-ref" href="#note-3" aria-label="Условия, сноска 3">3</a></sup></span></span><span class="gf-h5" id="bDed">0&nbsp;₽</span></div>
+            <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-fund"></span><span>Доход от&nbsp;фонда<sup class="note-marker"><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></span></span><span class="gf-h5" id="bInc">0&nbsp;₽</span></div>
           </div>
         </div>
         <!-- ТЗ 3.10: главная кнопка на светлом синяя; 3.11: план в PDF заметнее (Cards/File); 3.6: напоминание третичной кнопкой по центру -->
         <div class="m-acts">
+          <div class="gf-banner gf-banner--blue gf-on-accent m-plan-take">
+            <div class="gf-banner__body">
+              <div class="gf-banner__head"><h3 class="gf-banner__title">Заберите план с&nbsp;собой</h3></div>
+              <p class="gf-banner__text">Ваши взносы, накопления по&nbsp;годам и&nbsp;условия расчёта в&nbsp;одном персональном документе</p>
+            </div>
+            <div class="gf-btn-row">
+              <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="calc"><svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 19L5.00488 19.0986C5.02757 19.3276 5.12883 19.5429 5.29297 19.707C5.48051 19.8946 5.73478 20 6 20H18C18.2652 20 18.5195 19.8946 18.707 19.707C18.8946 19.5195 19 19.2652 19 19V16H21V19C21 19.7957 20.6837 20.5585 20.1211 21.1211C19.5585 21.6837 18.7957 22 18 22H6C5.20435 22 4.44152 21.6837 3.87891 21.1211C3.3163 20.5585 3 19.7957 3 19V16H5V19ZM13 13.5859L17 9.58594L18.4141 11L12 17.4141L5.58594 11L7 9.58594L11 13.5859V3H13V13.5859Z"/></svg><span class="pdf-t">Скачать личный план в&nbsp;PDF</span></button>
+            </div>
+          </div>
           <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=calc&amp;utm_campaign=pds_million_v17" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc">Оформить через Госуслуги</a>
-          <button class="gf-file m-file" type="button" data-pdf data-pos="calc">
-            <span class="m-file-txt"><span class="gf-file__title">Заберите план с&nbsp;собой</span><span class="gf-caption">Ваши взносы, накопления по&nbsp;годам и&nbsp;условия расчёта</span><span class="gf-file__link"><svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 19L5.00488 19.0986C5.02757 19.3276 5.12883 19.5429 5.29297 19.707C5.48051 19.8946 5.73478 20 6 20H18C18.2652 20 18.5195 19.8946 18.707 19.707C18.8946 19.5195 19 19.2652 19 19V16H21V19C21 19.7957 20.6837 20.5585 20.1211 21.1211C19.5585 21.6837 18.7957 22 18 22H6C5.20435 22 4.44152 21.6837 3.87891 21.1211C3.3163 20.5585 3 19.7957 3 19V16H5V19ZM13 13.5859L17 9.58594L18.4141 11L12 17.4141L5.58594 11L7 9.58594L11 13.5859V3H13V13.5859Z"/></svg><span class="pdf-t">Скачать план в&nbsp;PDF</span></span></span>
-            <img src="kit/assets/3d/primary/document.webp" alt="" width="88" height="88">
-          </button>
           <div class="m-center"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="calc"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе до&nbsp;31&nbsp;декабря</button></div>
         </div>
         <a class="gf-caption" href="#legal">*Предварительный расчёт</a>
@@ -492,7 +503,7 @@ b, strong { font-weight: 600; }
   <section class="gf-section gf-container" id="go" aria-labelledby="goH">
     <div class="gf-section__head">
       <h2 class="gf-h2" id="goH">Ваш следующий шаг</h2>
-      <p class="gf-lead gf-c-secondary">Оформите договор долгосрочных сбережений онлайн<sup><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
+      <p class="gf-lead gf-c-secondary">Оформите договор долгосрочных сбережений онлайн<sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
     </div>
     <div class="gf-cols-3">
       <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v17" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
@@ -513,7 +524,7 @@ b, strong { font-weight: 600; }
       <img src="kit/assets/3d/primary/hourglass.webp" alt="" width="160" height="160">
       <div class="gf-stack gf-stack--8">
         <h3 class="gf-h2">Взнос до&nbsp;конца года</h3>
-        <p class="gf-lead gf-c-secondary">Для учёта в текущем году взнос должен поступить на счёт фонда до конца декабря<sup><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
+        <p class="gf-lead gf-c-secondary">Для учёта в текущем году взнос должен поступить на счёт фонда до конца декабря<sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
       </div>
       <div class="gf-stack gf-stack--8">
         <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v17" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
@@ -539,7 +550,7 @@ b, strong { font-weight: 600; }
     </div>
     <!-- A: пять одинаковых компактных карточек Cards/GF_Icon -->
     <div class="m-tv m-tv-a" data-tv="a">
-      <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">2,8&nbsp;млн&nbsp;₽<sup><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></h3><p class="gf-card__text">Защита АСВ. Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</p></div></div>
+      <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">2,8&nbsp;млн&nbsp;₽<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></h3><p class="gf-card__text">Защита АСВ. Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</p></div></div>
       <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">6,7&nbsp;млн</h3><p class="gf-card__text">клиентов доверяют фонду свои накопления</p></div></div>
       <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">Лицензия №&nbsp;430</h3><p class="gf-card__text">Бессрочная лицензия Банка России с&nbsp;2014&nbsp;года</p></div></div>
       <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /><path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /><path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">«Финансовая элита России»</h3><p class="gf-card__text">Премия 2025&nbsp;года</p></div></div>
@@ -547,7 +558,7 @@ b, strong { font-weight: 600; }
     </div>
     <!-- B: одна белая панель, пять фактов в ряд через разделители -->
     <div class="gf-panel m-tv m-tv-b" data-tv="b" hidden>
-      <div><span class="m-tv-num">2,8&nbsp;млн&nbsp;₽<sup><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></span><span class="gf-text gf-c-secondary">Защита АСВ. Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</span></div>
+      <div><span class="m-tv-num">2,8&nbsp;млн&nbsp;₽<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></span><span class="gf-text gf-c-secondary">Защита АСВ. Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</span></div>
       <div><span class="m-tv-num">6,7&nbsp;млн</span><span class="gf-text gf-c-secondary">клиентов доверяют фонду свои накопления</span></div>
       <div><span class="m-tv-num">№&nbsp;430</span><span class="gf-text gf-c-secondary">Бессрочная лицензия Банка России с&nbsp;2014&nbsp;года</span></div>
       <div><span class="m-tv-num">2025</span><span class="gf-text gf-c-secondary">Премия «Финансовая элита России»</span></div>
@@ -555,7 +566,7 @@ b, strong { font-weight: 600; }
     </div>
     <!-- C: одна панель, пять равных строк в две колонки -->
     <ul class="gf-panel m-tv m-tv-c" data-tv="c" hidden>
-      <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg><div><b class="gf-lead gf-semibold">2,8&nbsp;млн&nbsp;₽ · Защита АСВ<sup><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></b><span class="gf-text gf-c-secondary">Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</span></div></li>
+      <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg><div><b class="gf-lead gf-semibold">2,8&nbsp;млн&nbsp;₽ · Защита АСВ<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></b><span class="gf-text gf-c-secondary">Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</span></div></li>
       <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><div><b class="gf-lead gf-semibold">6,7&nbsp;млн клиентов</b><span class="gf-text gf-c-secondary">доверяют фонду свои накопления</span></div></li>
       <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></svg><div><b class="gf-lead gf-semibold">Лицензия №&nbsp;430</b><span class="gf-text gf-c-secondary">Бессрочная лицензия Банка России с&nbsp;2014&nbsp;года</span></div></li>
       <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /><path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /><path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></svg><div><b class="gf-lead gf-semibold">«Финансовая элита России»</b><span class="gf-text gf-c-secondary">Премия 2025&nbsp;года</span></div></li>
@@ -570,9 +581,9 @@ b, strong { font-weight: 600; }
       <details class="gf-faq"><summary class="gf-faq__q">Что такое ПДС?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Программа долгосрочных сбережений (ПДС) помогает копить с&nbsp;поддержкой государства. Её&nbsp;запустили Минфин и&nbsp;Банк России в&nbsp;2024&nbsp;году. Вы&nbsp;делаете взносы, государство добавляет софинансирование, фонд инвестирует средства и&nbsp;начисляет доход, а&nbsp;со&nbsp;взносов можно получить налоговый вычет.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Как учитывается дата взноса?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Господдержка и&nbsp;налоговый вычет считаются по&nbsp;календарному году. Чтобы получить господдержку за&nbsp;<span class="yr">2026</span>&nbsp;год, взносы в&nbsp;этом году должны составить не&nbsp;менее 2&nbsp;000&nbsp;₽. Государство перечислит её в&nbsp;следующем году. Вычет за&nbsp;<span class="yr">2026</span>&nbsp;год тоже считается от&nbsp;взносов, сделанных до&nbsp;31&nbsp;декабря.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Можно ли перевести пенсионные накопления (ОПС) в&nbsp;ПДС?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Да, накопления обязательного пенсионного страхования можно перевести в&nbsp;программу долгосрочных сбережений, их учтут как единовременный взнос. Эти средства не включают в базу господдержки и налогового вычета. Условия и&nbsp;порядок перевода уточните у&nbsp;специалистов фонда по&nbsp;телефону 8&nbsp;800&nbsp;700-85-85.</p></div></details>
-      <details class="gf-faq"><summary class="gf-faq__q">Когда можно забрать деньги?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>По&nbsp;общему правилу через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет (женщины) и&nbsp;60&nbsp;лет (мужчины). В&nbsp;особых жизненных ситуациях (дорогостоящее лечение, потеря кормильца) можно получить до&nbsp;100&nbsp;% средств без&nbsp;потери условий. При&nbsp;досрочном расторжении выплачивается выкупная сумма, которая может быть меньше взносов; возможны налоговые последствия и прекращение права на господдержку.</p><p><b class="gf-semibold">Миллион может появиться на&nbsp;счёте раньше, чем откроется доступ к&nbsp;выплатам</b><sup><a class="note-ref" href="#note-4" aria-label="Условия, сноска 4">4</a></sup>: до&nbsp;этого деньги остаются на&nbsp;счёте.</p></div></details>
+      <details class="gf-faq"><summary class="gf-faq__q">Когда можно забрать деньги?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>По&nbsp;общему правилу через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет (женщины) и&nbsp;60&nbsp;лет (мужчины). В&nbsp;особых жизненных ситуациях (дорогостоящее лечение, потеря кормильца) можно получить до&nbsp;100&nbsp;% средств без&nbsp;потери условий. При&nbsp;досрочном расторжении выплачивается выкупная сумма, которая может быть меньше взносов; возможны налоговые последствия и прекращение права на господдержку.</p><p><b class="gf-semibold">Миллион может появиться на&nbsp;счёте раньше, чем откроется доступ к&nbsp;выплатам</b><sup class="note-marker"><a class="note-ref" href="#note-4" aria-label="Условия, сноска 4">4</a></sup>: до&nbsp;этого деньги остаются на&nbsp;счёте.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Обязательно ли вносить одну и&nbsp;ту&nbsp;же сумму каждый месяц?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Нет. Размер и&nbsp;периодичность взносов вы&nbsp;определяете сами: можно увеличить, уменьшить или&nbsp;пропустить месяц. Договор от&nbsp;этого не&nbsp;расторгается. Господдержка начисляется за&nbsp;те&nbsp;годы, в&nbsp;которых взносы составили не&nbsp;менее 2&nbsp;000&nbsp;₽. Автоплатёж удобен, но&nbsp;не&nbsp;обязателен.</p></div></details>
-      <details class="gf-faq"><summary class="gf-faq__q">Как считается господдержка?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Если сумма личных взносов за календарный год составила не менее 2&nbsp;000&nbsp;₽, государство может добавить до 36&nbsp;000&nbsp;₽ в следующем году. При среднемесячном доходе до 80&nbsp;000&nbsp;₽ включительно оно добавляет рубль на каждый рубль взноса. При доходе свыше 80&nbsp;000 и до 150&nbsp;000&nbsp;₽ включительно — рубль на два, при доходе свыше 150&nbsp;000&nbsp;₽ — рубль на четыре. <a href="#note-1">Подробные условия</a>.</p></div></details>
+      <details class="gf-faq"><summary class="gf-faq__q">Как считается господдержка?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Если сумма личных взносов за календарный год составила не менее 2&nbsp;000&nbsp;₽, государство может добавить до 36&nbsp;000&nbsp;₽ в следующем году. При среднемесячном доходе до 80&nbsp;000&nbsp;₽ включительно оно добавляет рубль на каждый рубль взноса. При доходе свыше 80&nbsp;000 и до 150&nbsp;000&nbsp;₽ включительно — рубль на два, при доходе свыше 150&nbsp;000&nbsp;₽ — рубль на четыре. <a class="legal-ref" href="#note-1">Подробные условия</a>.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Налоговый вычет приходит на&nbsp;счёт сам?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Нет. Вычет возвращает ФНС по&nbsp;вашему заявлению на&nbsp;ваш банковский счёт. Это от&nbsp;13 до&nbsp;22&nbsp;% от&nbsp;взносов, в&nbsp;зависимости от&nbsp;ставки НДФЛ, но&nbsp;не&nbsp;более чем с&nbsp;400&nbsp;000&nbsp;₽ взносов в&nbsp;год. Фонд эту сумму не&nbsp;начисляет. В&nbsp;расчёте на&nbsp;странице мы&nbsp;берём 13&nbsp;% и&nbsp;предполагаем, что вы&nbsp;вносите возвращённый налог на&nbsp;счёт ПДС. Это можно отключить в&nbsp;расчёте «Ваш план».</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Откуда доход от&nbsp;фонда и&nbsp;гарантирован&nbsp;ли он?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Фонд размещает средства в&nbsp;облигации, акции и&nbsp;другие разрешённые инструменты и&nbsp;по&nbsp;итогам года распределяет доход по&nbsp;счетам. Доход не&nbsp;гарантирован, может увеличиваться и&nbsp;уменьшаться; результаты прошлого не&nbsp;определяют будущие. Ставка 10&nbsp;% на&nbsp;этой странице взята только для&nbsp;наглядности.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Насколько защищены сбережения?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Средства застрахованы государством в&nbsp;лице АСВ на&nbsp;сумму до&nbsp;2,8&nbsp;млн&nbsp;₽. Накопления наследуются: их&nbsp;получат правопреемники по&nbsp;договору или&nbsp;по&nbsp;закону (кроме случая, когда уже назначена пожизненная выплата).</p></div></details>
@@ -1145,7 +1156,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       });
     }
     doc.addEventListener("click", function (e) {
-      var a = e.target.closest('a.note-ref[href^="#note-"]');
+      var a = e.target.closest('a.note-ref[href^="#note-"], a.legal-ref[href^="#note-"]');
       if (!a) return;
       var hash = a.getAttribute("href");
       if (!/^#note-[1-6]$/.test(hash)) return;
@@ -1307,7 +1318,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       if (!firstGov && dC > 0) firstGov = true;
       if (h.value >= p.target) { goalDone = true; halfDone = true; }
       while (nextMil < 10 && h.value >= nextMil * 1e6 && cls.indexOf("mil") < 0 && ev.indexOf("миллион") < 0 && goalDone && !last_) nextMil++;
-      years.push({ y: y, v: h.value, ev: ev, evB: evB, cls: cls });
+      years.push({ y: y, v: h.value, contrib: h.contrib, ev: ev, evB: evB, cls: cls });
       prev = h;
     }
     /* ---- первый год ---- */
@@ -1351,8 +1362,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     };
   }
   var pdfBusy = false, mqPhone = window.matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)");
-  /* в плане только картинки кита: белый логотип (на синем) и 3D-иконки (ТЗ 7) */
-  var PDF_IMGS = { logo: ["kit/assets/logo/gf-logo-white.svg", 702], cover: ["kit/assets/3d/primary/cubes.webp", 600] };
+  /* В плане остаётся только официальный белый логотип на сплошном синем поле. */
+  var PDF_IMGS = { logo: ["kit/assets/logo/gf-logo-white.svg", 702] };
   $$("[data-pdf]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (pdfBusy || !last) return; pdfBusy = true;

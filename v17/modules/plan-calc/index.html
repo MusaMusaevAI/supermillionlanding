@@ -316,6 +316,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
 :root[data-theme="dark"] .bd{background:#2C2C2E}
 .bd .l{display:flex;align-items:center;gap:.375rem;font-size:.75rem;line-height:1.3;color:var(--muted);letter-spacing:.005em;min-height:2em}
 .bd .l::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--c)}
+.note-marker{position:relative;top:-.42em;margin-left:1px;font-size:12px;line-height:0;vertical-align:baseline}
+.note-ref{padding-inline:.12em;color:inherit;text-decoration:underline;text-underline-offset:.12em}
 .bd .v{font:600 1.0625rem/1 var(--font-display);letter-spacing:-.015em;margin-top:.375rem;white-space:nowrap}
 .assume{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.5rem}
 .assume li{position:relative;padding-left:1.25rem;font-size:.8125rem;line-height:1.45;color:var(--muted);letter-spacing:0}
@@ -1187,7 +1189,7 @@ body.mod{background:var(--bg)}
   <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a6 6 0 0 1 6 6v3.6l1.7 3A1 1 0 0 1 18.8 16H5.2a1 1 0 0 1-.9-1.4l1.7-3V8a6 6 0 0 1 6-6Zm-2.5 16h5a2.5 2.5 0 0 1-5 0Z"/></symbol>
   <symbol id="i-auto" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.4 5h-2.2A6 6 0 0 0 6 12H4a8 8 0 0 1 8-8Zm8 8a8 8 0 0 1-8 8 8 8 0 0 1-7.4-5h2.2A6 6 0 0 0 18 12h2Zm-3-6h4v4l-4-4ZM3 14h4v4l-4-4Z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5c5 0 9 3.5 10.5 7C21 15.5 17 19 12 19S3 15.5 1.5 12C3 8.5 7 5 12 5Zm0 3.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2Zm-1 8v10h12V10H6Zm2 2h3v3H8v-3Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm-1 8v10h12V10H6Zm2 2h3v3H8v-3Z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 8.5a1 1 0 0 0-1 1V17a1 1 0 1 0 2 0v-5.5a1 1 0 0 0-1-1ZM12 7a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 12 7Z"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path fill="currentColor" d="M9 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm8 1.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM2 19c0-3 3-5.5 7-5.5s7 2.5 7 5.5v1H2v-1Zm15.5-4.4c2.6.3 4.5 2 4.5 4.4v1h-4v-1c0-1.7-.2-3-.5-4.4Z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
@@ -1301,9 +1303,9 @@ body.mod{background:var(--bg)}
           <div class="mbd-add">
             <div class="mbd-add-h"><b id="bAdd">+ 0 ₽ по расчёту</b><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 13 Q2 7 10 7 L142 7 Q150 7 150 1 Q150 7 158 7 L290 7 Q298 7 298 13" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="mbd-g">
-              <div class="bd" style="--c:var(--c-gov)"><div class="l">Господдержка<sup><a class="note-ref" href="#note-1" aria-label="Условия, сноска 1">1</a></sup></div><div class="v" id="bCofin">0 ₽</div></div>
-              <div class="bd" style="--c:var(--c-tax)"><div class="l">Налоговый вычет<sup><a class="note-ref" href="#note-3" aria-label="Условия, сноска 3">3</a></sup></div><div class="v" id="bDed">0 ₽</div></div>
-              <div class="bd" style="--c:var(--c-fund)"><div class="l">Доход от фонда<sup><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></div><div class="v" id="bInc">0 ₽</div></div>
+              <div class="bd" style="--c:var(--c-gov)"><div class="l"><span>Господдержка<sup class="note-marker"><a class="note-ref" href="#note-1" aria-label="Условия, сноска 1">1</a></sup></span></div><div class="v" id="bCofin">0 ₽</div></div>
+              <div class="bd" style="--c:var(--c-tax)"><div class="l"><span>Налоговый вычет<sup class="note-marker"><a class="note-ref" href="#note-3" aria-label="Условия, сноска 3">3</a></sup></span></div><div class="v" id="bDed">0 ₽</div></div>
+              <div class="bd" style="--c:var(--c-fund)"><div class="l"><span>Доход от фонда<sup class="note-marker"><a class="note-ref" href="#note-2" aria-label="Условия, сноска 2">2</a></sup></span></div><div class="v" id="bInc">0 ₽</div></div>
             </div>
           </div>
         </div>
@@ -1880,7 +1882,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       if (!firstGov && dC > 0) firstGov = true;
       if (h.value >= p.target) { goalDone = true; halfDone = true; }
       while (nextMil < 10 && h.value >= nextMil * 1e6 && cls.indexOf("mil") < 0 && ev.indexOf("миллион") < 0 && goalDone && !last_) nextMil++;
-      years.push({ y: y, v: h.value, ev: ev, evB: evB, cls: cls });
+      years.push({ y: y, v: h.value, contrib: h.contrib, ev: ev, evB: evB, cls: cls });
       prev = h;
     }
     /* ---- первый год ---- */
@@ -1925,7 +1927,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   }
   var pdfBusy = false, mqPhone = window.matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)");
   /* в плане только картинки кита: белый логотип (на синем) и 3D-иконки (ТЗ 7) */
-  var PDF_IMGS = { logo: ["img/gf-logo-white.svg", 702], cover: ["img/cubes.webp", 600] };
+  var PDF_IMGS = { logo: ["img/gf-logo-white.svg", 702] };
   $$("[data-pdf]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (pdfBusy || !last) return; pdfBusy = true;
