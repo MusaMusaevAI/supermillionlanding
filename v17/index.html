@@ -246,18 +246,13 @@ b, strong { font-weight: 600; }
 .plan-note.is-revealed { outline:2px solid var(--gf-color-blue-tertiary); outline-offset:var(--gf-space-100); background:var(--gf-fill-1); }
 .plan-note a,.note-ref { text-decoration:underline; text-underline-offset:2px; }
 .note-ref { padding-inline:2px; color:inherit; }
-/* Фирменный блок не лежит на градиенте: вся шапка образует единое сплошное синее поле. */
+/* Верх херо остаётся однотонным в охранном поле логотипа и плавно переходит в штатный градиент. */
+.gf-hero {
+  background:var(--gf-gradient-hero-logo-safe);
+}
 .gf-hero .gf-header {
   position:relative;
   padding-block:var(--gf-space-400);
-  isolation:isolate;
-}
-.gf-hero .gf-header::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0 calc(50% - 50vw);
-  background:var(--gf-color-blue-primary);
 }
 @media (max-width:767.98px) {
   .v17-legal { padding-block:var(--gf-space-600); }

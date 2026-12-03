@@ -49,6 +49,7 @@
 
   /* ── Градиенты, тени, размытия ── */
   --gf-gradient-hero: linear-gradient(to bottom right, #0063FF 0%, #52A8FF 100%);
+  --gf-gradient-hero-logo-safe: linear-gradient(to bottom, var(--gf-color-blue-primary) 0, var(--gf-color-blue-primary) 144px, transparent 280px), var(--gf-gradient-hero);  /* Однотонная охранная зона логотипа с плавным переходом в hero */
   --gf-gradient-cover: linear-gradient(90deg, #1A64D9 0%, #428BFF 100%);
   --gf-gradient-footer: linear-gradient(261deg, #003488 0%, #428BFF 100%);
   --gf-shadow-popover: 4px 4px 16px 0 rgba(0, 0, 0, 0.10);

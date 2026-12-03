@@ -1,0 +1,320 @@
+/* Gazfond PN design kit — tokens.css (сгенерировано из Figma, не править вручную) */
+/* Источник каждого значения — kit/tokens/tokens.json (поле figma). */
+:root {
+  /* ── Цвета сайта (основные для лендингов) ── */
+  --gf-color-dark: #1C1F35;  /* Сайт Colors/base/dark — Основной текст, тёмные элементы */
+  --gf-color-white: #FFFFFF;  /* Сайт Colors/base/white — Белый */
+  --gf-color-dark-blue: #283069;  /* Сайт Colors/base/dark_blue — Тёмно-синий: крупные цифры, акцентные заголовки на светлом */
+  --gf-color-light-blue: #94E6FF;  /* Сайт Colors/base/light_blue — Светло-голубой акцент */
+  --gf-color-blue-primary: #0051FF;  /* Сайт Colors/accent/blue-primary — Главный синий: кнопки, ссылки, активные состояния, синие секции */
+  --gf-color-blue-secondary: #006FFF;  /* Сайт Colors/accent/blue-secondary — Синий 2: активный чекбокс/радио, ховеры */
+  --gf-color-blue-tertiary: #67A9FF;  /* Сайт Colors/accent/blue-tertiary — Голубой: бегунок калькулятора, второстепенные акценты */
+  --gf-color-blue-quaternary: #11428F;  /* Сайт Colors/accent/blue-quartenary — Тёмно-синий текст вторичных кнопок и ссылок-документов */
+  --gf-color-orange: #FF7D4A;  /* Сайт Colors/accent/orange-primary — Оранжевый акцент (подсветки, 3D) */
+  --gf-color-gray-1: #7D7D7D;  /* Сайт Colors/gray/gray_1 — Вторичный текст, подписи, иконки */
+  --gf-color-gray-2: #BEBEBE;  /* Сайт Colors/gray/gray_2 — Неактивные элементы, плейсхолдеры, иконки в рамках */
+  --gf-color-alert: #EF7822;  /* Сайт Colors/System/Alert — Ошибка/предупреждение в полях */
+  --gf-color-red: #F44336;  /* Сайт Colors/Other/Red — Красный (лайк, критичные отметки) */
+  --gf-fill-1: #F4F5FF;  /* Сайт Colors/fill/fill_1_level — Фон страницы (светлый лавандовый) */
+  --gf-fill-2: #FFFFFF;  /* Сайт Colors/fill/fill_2_level — Фон карточек и полей */
+  --gf-fill-3: #EBECF7;  /* Сайт Colors/fill/fill_3_level — Приглушённый фон, вложенные блоки */
+  --gf-stroke-black-10: #0000001A;  /* Сайт Colors/strokes&elements/stroke_black_10 — Обводка карточек, полей, рамок иконок */
+  --gf-stroke-white-20: #FFFFFF33;  /* Сайт Colors/strokes&elements/stroke_white_20 — Обводка на синем фоне (неактивная) */
+  --gf-stroke-white-50: #FFFFFF80;  /* Сайт Colors/strokes&elements/stroke_white_50 — Обводка на синем фоне */
+  --gf-stroke-white-100: #FFFFFF;  /* Сайт Colors/strokes&elements/stroke_white_100 — Обводка на синем фоне (ховер/фокус) */
+  --gf-stroke-blue-30: #3B79FF4D;  /* Сайт Colors/strokes&elements/stroke_blue_30 — Голубая обводка */
+  --gf-white-30: #FFFFFF4D;  /* Сайт Colors/base/transparent/white_30 — Белый 30% */
+  --gf-white-50: #FFFFFF80;  /* Сайт Colors/base/transparent/white_50 — Белый 50%: неактивные пункты на синем */
+  --gf-white-70: #FFFFFFB2;  /* Сайт Colors/base/transparent/white_70 — Белый 70%: вторичный текст на синем */
+  --gf-dark-30: #1C1F354D;  /* Сайт Colors/base/transparent/black_30 — Основной тёмный 30%: плейсхолдер */
+  --gf-dark-50: #1C1F3580;  /* Сайт Colors/base/transparent/black_50 — Основной тёмный 50%: подписи */
+  --gf-blue-30: #3B79FF4D;  /* Сайт Colors/base/transparent/blue_30 — Синий 30% (стекло) */
+  --gf-blue-50: #3B79FF80;  /* Сайт Colors/base/transparent/blue_50 — Синий 50% (стеклянные кнопки на синем) */
+  --gf-blue-70: #3B79FFB2;  /* Сайт Colors/base/transparent/blue_70 — Синий 70% (стекло, ховер) */
+
+  /* ── Смысловые псевдонимы ── */
+  --gf-text-primary: var(--gf-color-dark);  /* Основной текст */
+  --gf-text-secondary: var(--gf-color-gray-1);  /* Подписи, вторичный текст */
+  --gf-text-disabled: var(--gf-color-gray-2);  /* Неактивный текст */
+  --gf-text-accent: var(--gf-color-blue-primary);  /* Ссылки, надзаголовки-категории */
+  --gf-text-on-accent: var(--gf-color-white);  /* Текст на синем */
+  --gf-bg-page: var(--gf-fill-1);  /* Фон страницы */
+  --gf-bg-card: var(--gf-fill-2);  /* Карточки, поля */
+  --gf-bg-muted: var(--gf-fill-3);  /* Приглушённые блоки */
+  --gf-bg-accent: var(--gf-color-blue-primary);  /* Синие секции и главная кнопка */
+  --gf-border: var(--gf-stroke-black-10);  /* Обводки */
+
+  /* ── Градиенты, тени, размытия ── */
+  --gf-gradient-hero: linear-gradient(to bottom right, #0063FF 0%, #52A8FF 100%);
+  --gf-gradient-hero-logo-safe: linear-gradient(to bottom, var(--gf-color-blue-primary) 0, var(--gf-color-blue-primary) 144px, transparent 280px), var(--gf-gradient-hero);  /* Однотонная охранная зона логотипа с плавным переходом в hero */
+  --gf-gradient-cover: linear-gradient(90deg, #1A64D9 0%, #428BFF 100%);
+  --gf-gradient-footer: linear-gradient(261deg, #003488 0%, #428BFF 100%);
+  --gf-shadow-popover: 4px 4px 16px 0 rgba(0, 0, 0, 0.10);
+  --gf-shadow-raised: 0 4px 36px 0 rgba(0, 18, 58, 0.25);
+  --gf-shadow-soft-card: -28px -16px 72px -19px rgba(52, 52, 115, 0.20);
+  --gf-blur-glass: 64px;
+  --gf-blur-glow: 163px;
+
+  /* ── Скругления (сайт Numbers/Roundings) ── */
+  --gf-radius-micro: 8px;  /* Сайт Numbers/Roundings/Micro */
+  --gf-radius-small-2: 12px;  /* Сайт Numbers/Roundings/Small 2 */
+  --gf-radius-small: 16px;  /* Сайт Numbers/Roundings/Small */
+  --gf-radius-medium: 20px;  /* Сайт Numbers/Roundings/Medium */
+  --gf-radius-big: 32px;  /* Сайт Numbers/Roundings/Big */
+  --gf-radius-large: 40px;  /* Сайт Numbers/Roundings/Large */
+  --gf-radius-xs: 4px;  /* Сайт Checkbox/Input (radius 4) */
+  --gf-radius-full: 999px;  /* Радио, тумблер, пилюли */
+
+  /* ── Отступы: шкала xBase, база 4px (--gf-space-100 = 4px, -400 = 16px …) ── */
+  --gf-space-0: 0px;
+  --gf-space-50: 2px;
+  --gf-space-100: 4px;
+  --gf-space-200: 8px;
+  --gf-space-300: 12px;
+  --gf-space-400: 16px;
+  --gf-space-500: 20px;
+  --gf-space-600: 24px;
+  --gf-space-700: 28px;
+  --gf-space-800: 32px;
+  --gf-space-900: 36px;
+  --gf-space-1000: 40px;
+  --gf-space-1100: 44px;
+  --gf-space-1200: 48px;
+  --gf-space-1300: 52px;
+  --gf-space-1400: 56px;
+  --gf-space-1500: 60px;
+  --gf-space-1600: 64px;
+  --gf-space-1700: 68px;
+  --gf-space-1800: 72px;
+  --gf-space-1900: 76px;
+  --gf-space-2000: 80px;
+  --gf-space-2400: 96px;
+  --gf-space-3000: 120px;
+
+  /* ── Шрифт ── */
+  --gf-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --gf-font-display: 'Inter Display', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* ── Сетка ── */
+  --gf-container: 1076px;
+  --gf-gutter: 16px;
+  --gf-columns: 12;
+  --gf-padding-desktop: 32px;
+  --gf-padding-tablet: 32px;
+  --gf-padding-mobile: 16px;
+  --gf-bp-tablet: 768px;
+  --gf-bp-desktop: 1140px;
+  --gf-section-gap-desktop: 72px;
+  --gf-section-gap-mobile: 48px;
+
+  /* ── Палитра ДДС (примитивы; напрямую в вёрстке не использовать — только через токены выше) ── */
+  --gf-palette-black-andwhite-black: #000000;
+  --gf-palette-black-andwhite-white: #FFFFFF;
+  --gf-palette-blue-ice-0: #EBEFF7;
+  --gf-palette-blue-ice-50: #C3D8FF;
+  --gf-palette-blue-ice-100: #9CBEFF;
+  --gf-palette-blue-ice-200: #73A2FF;
+  --gf-palette-blue-ice-300: #558CFF;
+  --gf-palette-blue-ice-400: #006EFF;
+  --gf-palette-blue-ice-500: #0051FF;
+  --gf-palette-blue-ice-600: #004FBC;
+  --gf-palette-blue-ice-700: #003F9A;
+  --gf-palette-blue-ice-800: #00245F;
+  --gf-palette-blue-ice-900: #000E42;
+  --gf-palette-blue-ice-950: #00031C;
+  --gf-palette-blue-ice-1000: #000000;
+  --gf-palette-blue-flame-0: #EAF3FF;
+  --gf-palette-blue-flame-50: #B7DCFF;
+  --gf-palette-blue-flame-100: #83C4FF;
+  --gf-palette-blue-flame-200: #67A9FF;
+  --gf-palette-blue-flame-300: #2C8CD6;
+  --gf-palette-blue-flame-400: #0275BD;
+  --gf-palette-blue-flame-500: #00619F;
+  --gf-palette-blue-flame-600: #004F82;
+  --gf-palette-blue-flame-700: #00355A;
+  --gf-palette-blue-flame-800: #00213B;
+  --gf-palette-blue-flame-900: #000E1E;
+  --gf-palette-blue-flame-950: #000205;
+  --gf-palette-blue-flame-1000: #000000;
+  --gf-palette-arctic-blue-0: #DEF7FF;
+  --gf-palette-arctic-blue-50: #94E6FF;
+  --gf-palette-arctic-blue-100: #7ACBE4;
+  --gf-palette-arctic-blue-200: #60B2CA;
+  --gf-palette-arctic-blue-300: #4699B0;
+  --gf-palette-arctic-blue-400: #2A8097;
+  --gf-palette-arctic-blue-500: #01697F;
+  --gf-palette-arctic-blue-600: #005062;
+  --gf-palette-arctic-blue-700: #003946;
+  --gf-palette-arctic-blue-800: #00242D;
+  --gf-palette-arctic-blue-900: #001016;
+  --gf-palette-arctic-blue-950: #000203;
+  --gf-palette-arctic-blue-1000: #000000;
+  --gf-palette-orange-impulse-0: #FFEDE8;
+  --gf-palette-orange-impulse-50: #FFC9B9;
+  --gf-palette-orange-impulse-100: #FFAC93;
+  --gf-palette-orange-impulse-200: #FF7C55;
+  --gf-palette-orange-impulse-300: #FF5A22;
+  --gf-palette-orange-impulse-400: #DD4300;
+  --gf-palette-orange-impulse-500: #B63600;
+  --gf-palette-orange-impulse-600: #8D2700;
+  --gf-palette-orange-impulse-700: #6E1D00;
+  --gf-palette-orange-impulse-800: #4D1100;
+  --gf-palette-orange-impulse-900: #2D0700;
+  --gf-palette-orange-impulse-950: #100100;
+  --gf-palette-orange-impulse-1000: #000000;
+  --gf-palette-amber-hearth-0: #FFECE1;
+  --gf-palette-amber-hearth-50: #FFCFB5;
+  --gf-palette-amber-hearth-100: #FFAF81;
+  --gf-palette-amber-hearth-200: #FF8F49;
+  --gf-palette-amber-hearth-300: #EF7822;
+  --gf-palette-amber-hearth-400: #D06200;
+  --gf-palette-amber-hearth-500: #B65500;
+  --gf-palette-amber-hearth-600: #9C4800;
+  --gf-palette-amber-hearth-700: #7B3700;
+  --gf-palette-amber-hearth-800: #5B2700;
+  --gf-palette-amber-hearth-900: #3D1800;
+  --gf-palette-amber-hearth-950: #210A00;
+  --gf-palette-amber-hearth-1000: #090200;
+  --gf-palette-raspberry-frost-0: #FFF6F6;
+  --gf-palette-raspberry-frost-50: #FFDADC;
+  --gf-palette-raspberry-frost-100: #FFBDC1;
+  --gf-palette-raspberry-frost-200: #FF939D;
+  --gf-palette-raspberry-frost-300: #FF5F77;
+  --gf-palette-raspberry-frost-400: #F51856;
+  --gf-palette-raspberry-frost-500: #CD0044;
+  --gf-palette-raspberry-frost-600: #A60035;
+  --gf-palette-raspberry-frost-700: #89002A;
+  --gf-palette-raspberry-frost-800: #64001D;
+  --gf-palette-raspberry-frost-900: #4A0013;
+  --gf-palette-raspberry-frost-950: #31000A;
+  --gf-palette-raspberry-frost-1000: #1B0003;
+  --gf-palette-ruby-capital-0: #FFEDEA;
+  --gf-palette-ruby-capital-50: #FFD2CB;
+  --gf-palette-ruby-capital-100: #FFB5AA;
+  --gf-palette-ruby-capital-200: #FF9687;
+  --gf-palette-ruby-capital-300: #FF7362;
+  --gf-palette-ruby-capital-400: #F44336;
+  --gf-palette-ruby-capital-500: #D61E18;
+  --gf-palette-ruby-capital-600: #B20004;
+  --gf-palette-ruby-capital-700: #8B0002;
+  --gf-palette-ruby-capital-800: #660001;
+  --gf-palette-ruby-capital-900: #430000;
+  --gf-palette-ruby-capital-950: #230000;
+  --gf-palette-ruby-capital-1000: #070000;
+  --gf-palette-emerald-rent-0: #D0FFE5;
+  --gf-palette-emerald-rent-50: #79F4BA;
+  --gf-palette-emerald-rent-100: #5DD9A1;
+  --gf-palette-emerald-rent-200: #3EBF88;
+  --gf-palette-emerald-rent-300: #14A570;
+  --gf-palette-emerald-rent-400: #009161;
+  --gf-palette-emerald-rent-500: #007D53;
+  --gf-palette-emerald-rent-600: #006945;
+  --gf-palette-emerald-rent-700: #005638;
+  --gf-palette-emerald-rent-800: #00442B;
+  --gf-palette-emerald-rent-900: #00321F;
+  --gf-palette-emerald-rent-950: #002113;
+  --gf-palette-emerald-rent-1000: #001208;
+  --gf-palette-cobalt-depth-0: #EBECF7;
+  --gf-palette-cobalt-depth-50: #C2CFFF;
+  --gf-palette-cobalt-depth-100: #A3B3F7;
+  --gf-palette-cobalt-depth-200: #8B9ADC;
+  --gf-palette-cobalt-depth-300: #7381C2;
+  --gf-palette-cobalt-depth-400: #5D6AA8;
+  --gf-palette-cobalt-depth-500: #47528F;
+  --gf-palette-cobalt-depth-600: #38427C;
+  --gf-palette-cobalt-depth-700: #283069;
+  --gf-palette-cobalt-depth-800: #232A51;
+  --gf-palette-cobalt-depth-900: #1B1F35;
+  --gf-palette-cobalt-depth-950: #0D1125;
+  --gf-palette-cobalt-depth-1000: #06091D;
+  --gf-palette-graphite-protection-0: #FFFFFF;
+  --gf-palette-graphite-protection-50: #F7F7F7;
+  --gf-palette-graphite-protection-100: #B9B9B9;
+  --gf-palette-graphite-protection-200: #A3A3A3;
+  --gf-palette-graphite-protection-300: #8D8D8D;
+  --gf-palette-graphite-protection-400: #7D7D7D;
+  --gf-palette-graphite-protection-500: #636363;
+  --gf-palette-graphite-protection-600: #4F4F4F;
+  --gf-palette-graphite-protection-700: #3C3C3C;
+  --gf-palette-graphite-protection-800: #2A2A2A;
+  --gf-palette-graphite-protection-900: #191919;
+  --gf-palette-graphite-protection-950: #070707;
+  --gf-palette-graphite-protection-1000: #000000;
+  --gf-palette-neutral-0: #F4F9FF;
+  --gf-palette-neutral-50: #CCE1FF;
+  --gf-palette-neutral-100: #B9D4F1;
+  --gf-palette-neutral-200: #9FBBD7;
+  --gf-palette-neutral-300: #87A2BD;
+  --gf-palette-neutral-400: #6F89A4;
+  --gf-palette-neutral-500: #5E7791;
+  --gf-palette-neutral-600: #486079;
+  --gf-palette-neutral-700: #364E66;
+  --gf-palette-neutral-800: #1F3143;
+  --gf-palette-neutral-900: #091A2B;
+  --gf-palette-neutral-950: #000A19;
+  --gf-palette-neutral-1000: #000000;
+
+  /* ── Семантика ДДС, светлая тема (используют кнопки ДДС .gf-dds-btn) ── */
+  --gf-dds-primary-primary: #000000;
+  --gf-dds-primary-4: #0000000A;
+  --gf-dds-primary-8: #00000014;
+  --gf-dds-primary-12: #0000001F;
+  --gf-dds-primary-16: #00000029;
+  --gf-dds-primary-24: #0000003D;
+  --gf-dds-primary-32: #00000052;
+  --gf-dds-primary-40: #00000066;
+  --gf-dds-primary-60: #00000099;
+  --gf-dds-primary-inverted-primary: #FFFFFF;
+  --gf-dds-primary-inverted-4: #FFFFFF0A;
+  --gf-dds-primary-inverted-8: #FFFFFF14;
+  --gf-dds-primary-inverted-12: #FFFFFF1F;
+  --gf-dds-primary-inverted-16: #FFFFFF29;
+  --gf-dds-primary-inverted-24: #FFFFFF3D;
+  --gf-dds-primary-inverted-32: #FFFFFF52;
+  --gf-dds-primary-inverted-40: #FFFFFF66;
+  --gf-dds-primary-inverted-60: #FFFFFF99;
+  --gf-dds-constant-primary: #FFFFFF;
+  --gf-dds-constant-4: #FFFFFF0A;
+  --gf-dds-constant-8: #FFFFFF14;
+  --gf-dds-constant-12: #FFFFFF1F;
+  --gf-dds-constant-16: #FFFFFF29;
+  --gf-dds-constant-24: #FFFFFF3D;
+  --gf-dds-constant-32: #FFFFFF52;
+  --gf-dds-constant-40: #FFFFFF66;
+  --gf-dds-constant-60: #FFFFFF99;
+  --gf-dds-constant-inverted-primary: #000000;
+  --gf-dds-constant-inverted-4: #0000000A;
+  --gf-dds-constant-inverted-8: #00000014;
+  --gf-dds-constant-inverted-12: #0000001F;
+  --gf-dds-constant-inverted-16: #00000029;
+  --gf-dds-constant-inverted-24: #0000003D;
+  --gf-dds-constant-inverted-32: #00000052;
+  --gf-dds-constant-inverted-40: #00000066;
+  --gf-dds-constant-inverted-60: #00000099;
+  --gf-dds-primary-alt-blue-primary: #1F3143;
+  --gf-dds-primary-alt-blue-4: #1F31430A;
+  --gf-dds-primary-alt-blue-8: #1F314314;
+  --gf-dds-primary-alt-blue-12: #1F31431F;
+  --gf-dds-primary-alt-blue-16: #1F314329;
+  --gf-dds-primary-alt-blue-24: #1F31433D;
+  --gf-dds-primary-alt-blue-32: #1F314352;
+  --gf-dds-primary-alt-blue-40: #1F314366;
+  --gf-dds-primary-alt-blue-60: #1F314399;
+  --gf-dds-brand-primary-primary: #006EFF;
+  --gf-dds-brand-primary-secondary: #0051FF;
+  --gf-dds-brand-primary-tertiary: #004FBC;
+  --gf-dds-brand-primary-4: #006EFF0A;
+  --gf-dds-brand-primary-8: #006EFF14;
+  --gf-dds-brand-primary-12: #006EFF1F;
+  --gf-dds-brand-primary-16: #006EFF29;
+  --gf-dds-brand-primary-24: #006EFF3D;
+  --gf-dds-brand-primary-32: #006EFF52;
+  --gf-dds-brand-primary-40: #006EFF66;
+  --gf-dds-brand-primary-60: #006EFF99;
+  --gf-dds-background-fill-1: #F4F5FF;
+  --gf-dds-background-fill-2: #FFFFFF;
+  --gf-dds-background-fill-3: #EBECF7;
+  --gf-dds-stroke-stroke: #FFFFFF80;
+  --gf-dds-stroke-stroke-2: #558CFF4D;
+  --gf-dds-stroke-stroke-3: #00000014;
+}
