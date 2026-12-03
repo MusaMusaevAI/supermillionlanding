@@ -18,7 +18,7 @@
 <!-- Яндекс Метрика: вставьте сюда код счётчика и укажите его номер в METRIKA_ID внизу страницы -->
 <link rel="stylesheet" href="kit/gazfond.css">
 <style>
-/* «Клей» v16. Всё — токены и классы kit/gazfond.css. Отступления от кита собраны в ИЗМЕНЕНИЯ-v16.md, раздел «Отступления».
+/* «Клей» v17. Всё — токены и классы kit/gazfond.css. Отступления от кита собраны в ИЗМЕНЕНИЯ-v16.md, раздел «Отступления».
    Иерархия: синий — бренд (герой, подвал, ссылки), оранжевый — действие (только «Оформить через Госуслуги»),
    тёмно-синие крупные цифры — результат (роль цвета dark-blue в ките: «крупные цифры Cards/Main»). */
 [hidden][hidden] { display: none; }
@@ -42,9 +42,6 @@ b, strong { font-weight: 600; }
 @media (max-width: 767.98px) { .gf-card--instruction .gf-card__title { font: 500 16px/22px var(--gf-font); } }
 .m-key .gf-calc__label { font: var(--gf-type-body); }
 .m-stat .gf-card__stat-unit { font: var(--gf-type-title-2); text-transform: none; }
-@media (max-width: 767.98px) { .m-title > span:not(.m-mega) { font: var(--gf-type-headline-3); } .m-title > span.m-tag { font: var(--gf-type-title-2); } }
-@media (max-width: 359.98px) { .m-title > span.m-tag { font: var(--gf-type-title-3); } }
-
 /* Воздух: между блоками 96 (мобайл 64), под заголовком секции 48 (мобайл 32) */
 .gf-main { gap: var(--gf-space-2400); padding-bottom: var(--gf-space-2400); }
 .gf-hero + .gf-main { padding-top: var(--gf-space-2400); }
@@ -121,8 +118,6 @@ b, strong { font-weight: 600; }
   .m-track > * { flex: 0 0 100%; min-width: 0; }
   .m-only-stacked { display: inline-flex; }
 }
-.m-result { gap: var(--gf-space-1000); }
-@media (max-width: 767.98px) { .m-result { gap: var(--gf-space-800); } }
 .m-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gf-space-600); }
 @media (max-width: 767.98px) { .m-stats { grid-template-columns: minmax(0, 1fr); } }
 .m-note { display: flex; align-items: flex-start; gap: var(--gf-space-300); padding: var(--gf-space-400) var(--gf-space-500); border-radius: var(--gf-radius-small); }
@@ -143,6 +138,15 @@ b, strong { font-weight: 600; }
 .m-field { display: flex; flex-direction: column; gap: var(--gf-space-200); }
 /* пять сумм помещаются в строку и на телефоне, без прокрутки переключателя */
 @media (max-width: 767.98px) { .m-fit { overflow: visible; } .m-fit .gf-segmented__item { flex: 1 1 0; min-width: 0; padding: 0 var(--gf-space-100); } }
+.m-income-compact { display: none; }
+@media (max-width: 399.98px) {
+  .m-income-wide { display: none; }
+  .m-income-compact { display: inline; }
+}
+
+/* У бегунка остаётся тонкий визуальный трек, но зона касания соответствует мобильному интерфейсу. */
+.gf-calc { padding-bottom: var(--gf-space-400); }
+.gf-calc__range { bottom: calc(-1 * var(--gf-space-500)); height: 44px; }
 
 /* ── Кнопка внизу экрана на телефоне ── */
 .m-mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: var(--gf-space-300) var(--gf-space-400) calc(var(--gf-space-300) + env(safe-area-inset-bottom)); background: var(--gf-bg-page); }
@@ -157,6 +161,13 @@ b, strong { font-weight: 600; }
 @media (max-width: 767.98px) { .m-cm .gf-menu { left: var(--gf-space-400); right: var(--gf-space-400); bottom: var(--gf-space-400); width: auto; } }
 .m-toast { position: fixed; z-index: 50; }
 .m-pop { position: fixed; left: var(--gf-space-400); bottom: var(--gf-space-400); z-index: 35; }
+.m-skip { position: fixed; z-index: 100; top: var(--gf-space-400); left: var(--gf-space-400); transform: translateY(calc(-100% - var(--gf-space-800))); }
+.m-skip:focus { transform: none; }
+.gf-faq__q, [data-remind] { min-height: 44px; }
+.gf-footer__social { grid-template-columns: repeat(3, 44px); gap: var(--gf-space-100); }
+.gf-footer__social a { display: grid; place-items: center; width: 44px; height: 44px; }
+.gf-footer__social img { width: 32px; height: 32px; }
+@media (max-width: 767.98px) { .gf-footer__social { grid-template-columns: repeat(6, 44px); } }
 
 /* ── Слой движения (отступление от кита №3). Включается классом m-motion на <html>, только если посетитель
       не просил уменьшить движение. Выключить целиком: MOTION = false в начале скрипта. ── */
@@ -196,13 +207,12 @@ b, strong { font-weight: 600; }
 .m-center { display: flex; justify-content: center; }
 /* 3.11: план в PDF — карточка файла кита (Cards/File) */
 .m-plan-take { min-height: 280px; }
-.m-plan-take .gf-banner__body { max-width: 620px; }
 .m-plan-take .gf-banner__text { max-width: 540px; color: var(--gf-white-70); font: var(--gf-type-body-big); }
 .m-plan-take .gf-btn-row { align-items: flex-end; }
 .m-plan-take .gf-btn { min-width: 280px; }
 .m-plan-take .gf-btn > svg { color: var(--gf-color-blue-primary); }
 @media (max-width: 767.98px) {
-  .m-plan-take { min-height: 280px; padding: var(--gf-space-600); }
+  .m-plan-take { padding: var(--gf-space-600); }
   .m-plan-take .gf-banner__body { padding: 0; }
   .m-plan-take .gf-btn-row { margin-top: 0; }
   .m-plan-take .gf-btn-row > .gf-btn { min-width: 0; font: 600 16px/22px var(--gf-font); }
@@ -216,25 +226,22 @@ b, strong { font-weight: 600; }
 .m-go .gf-btn--tertiary:hover { color: var(--gf-white-70); }
 /* 6: проверка телефона — на 320 px ссылка точного расчёта переносится, а не вылезает за карточку */
 .m-hcalc-foot .gf-btn--tertiary { height: auto; min-height: 32px; white-space: normal; text-align: left; }
-/* 5: варианты блока доверия */
-.m-variant { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gf-space-300) var(--gf-space-500); margin-bottom: var(--gf-space-600); }
-.m-tv-a { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gf-gutter); }
-.m-tv-a .gf-card--icon { min-height: 0; gap: var(--gf-space-400); padding: var(--gf-space-500); }
-.m-tv-a .gf-card__title { font: var(--gf-type-title-3); }
-@media (max-width: 1139.98px) { .m-tv-a { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 767.98px) { .m-tv-a { grid-template-columns: repeat(2, minmax(0, 1fr)); } .m-tv-a > :last-child { grid-column: 1 / -1; } }
-.m-tv-b { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: var(--gf-space-800) 0; background: var(--gf-fill-2); }
-.m-tv-b > div { display: flex; flex-direction: column; gap: var(--gf-space-200); padding: 0 var(--gf-space-600); border-left: 1px solid var(--gf-stroke-black-10); }
-.m-tv-b > div:first-child { border-left: 0; }
-.m-tv-num { font: var(--gf-type-headline-3); color: var(--gf-color-dark-blue); white-space: nowrap; }
-@media (max-width: 1139.98px) { .m-tv-b { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--gf-space-600); padding: var(--gf-space-600) 0; } .m-tv-b > div:nth-child(odd) { border-left: 0; } }
-@media (max-width: 767.98px) { .m-tv-b { grid-template-columns: minmax(0, 1fr); padding: var(--gf-space-200) var(--gf-space-400); row-gap: 0; } .m-tv-b > div { padding: var(--gf-space-400) 0; border-left: 0; border-top: 1px solid var(--gf-stroke-black-10); } .m-tv-b > div:first-child { border-top: 0; } }
-.m-tv-c { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gf-space-1000); margin: 0; padding: var(--gf-space-400) var(--gf-space-800); list-style: none; background: var(--gf-fill-2); }
-.m-tv-c li { display: flex; align-items: flex-start; gap: var(--gf-space-400); padding: var(--gf-space-400) 0; border-top: 1px solid var(--gf-stroke-black-10); }
-.m-tv-c li:nth-child(-n+2) { border-top: 0; }
-.m-tv-c li > svg { flex: none; margin-top: var(--gf-space-50); color: var(--gf-color-blue-primary); }
-.m-tv-c li > div { display: flex; flex-direction: column; gap: var(--gf-space-50); }
-@media (max-width: 767.98px) { .m-tv-c { grid-template-columns: minmax(0, 1fr); padding: var(--gf-space-100) var(--gf-space-400); } .m-tv-c li:nth-child(2) { border-top: 1px solid var(--gf-stroke-black-10); } }
+/* Блок доверия: выбранная компоновка B, одна панель с фактами. */
+.m-trust-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: var(--gf-space-800) 0; background: var(--gf-fill-2); }
+.m-trust-facts > div { display: flex; flex-direction: column; gap: var(--gf-space-200); padding: 0 var(--gf-space-600); border-left: 1px solid var(--gf-stroke-black-10); }
+.m-trust-facts > div:first-child { border-left: 0; }
+.m-trust-fact__value { font: var(--gf-type-headline-3); color: var(--gf-color-dark-blue); white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1139.98px) {
+  .m-trust-facts { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: var(--gf-space-600) 0; }
+  .m-trust-facts > div { grid-column: span 2; }
+  .m-trust-facts > div:nth-child(n+4) { grid-column: span 3; padding-top: var(--gf-space-600); border-top: 1px solid var(--gf-stroke-black-10); }
+  .m-trust-facts > div:nth-child(4) { border-left: 0; }
+}
+@media (max-width: 767.98px) {
+  .m-trust-facts { grid-template-columns: minmax(0, 1fr); padding: var(--gf-space-200) var(--gf-space-400); }
+  .m-trust-facts > div { padding: var(--gf-space-400) 0; border-left: 0; border-top: 1px solid var(--gf-stroke-black-10); }
+  .m-trust-facts > div:first-child { border-top: 0; }
+}
 
 .v17-legal { padding-block:var(--gf-space-800); color:var(--gf-color-dark); }
 .v17-legal__details { overflow:clip; }
@@ -249,9 +256,11 @@ b, strong { font-weight: 600; }
 .plan-note > p { color:var(--gf-color-gray-1); }
 .plan-note a { justify-self:start; color:var(--gf-color-blue-primary); }
 .plan-note.is-revealed { outline:2px solid var(--gf-color-blue-tertiary); outline-offset:var(--gf-space-100); background:var(--gf-fill-1); }
-.plan-note a,.note-ref { text-decoration:underline; text-underline-offset:2px; }
-.note-marker { position:relative; top:-.42em; margin-left:1px; font-size:12px; line-height:0; vertical-align:baseline; }
-.note-ref { padding-inline:.12em; color:inherit; }
+.plan-note a { text-decoration:underline; text-underline-offset:2px; }
+.note-marker { position:static; display:inline; margin-inline-start:2px; font:500 10px/0 var(--gf-font); vertical-align:super; }
+.note-ref { padding:0; color:inherit; text-decoration:none; }
+.note-ref:hover { text-decoration:underline; text-underline-offset:1px; }
+.note-ref:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 /* Верх херо остаётся однотонным в охранном поле логотипа и плавно переходит в штатный градиент. */
 .gf-hero {
   background:var(--gf-gradient-hero-logo-safe);
@@ -269,6 +278,7 @@ b, strong { font-weight: 600; }
 </style>
 </head>
 <body>
+<a class="gf-btn gf-btn--primary m-skip" href="#main">К&nbsp;основному содержанию</a>
 <div class="gf-page">
 
 <!-- ═══ Первый экран: синий герой кита. Главное — огромная цифра цели и калькулятор с крупным результатом ═══ -->
@@ -329,7 +339,7 @@ b, strong { font-weight: 600; }
         <div class="m-mx" id="mx">
           <span class="gf-calc__label">Из&nbsp;чего сложится миллион</span>
           <div class="m-mx-track m-mx-track--brace">
-            <div class="m-brace" id="mxBrace" aria-hidden="true"><span class="m-brace-t" id="mxBraceT">+ 554&nbsp;986&nbsp;₽ по расчёту</span><svg id="mxBraceS" preserveAspectRatio="none"><path id="mxBraceP" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="m-brace" id="mxBrace" aria-hidden="true"><span class="m-brace-t" id="mxBraceT">+ 554&nbsp;986&nbsp;₽ по&nbsp;расчёту</span><svg id="mxBraceS" preserveAspectRatio="none"><path id="mxBraceP" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="m-bar"><i class="m-c-you" id="mxYou"><span class="gf-caption-1 gf-semibold" id="mxYouV">455&nbsp;000&nbsp;₽</span></i><i class="m-c-gov" id="mxGov"></i><i class="m-c-tax" id="mxTax"></i><i class="m-c-fund" id="mxFund"></i></div>
           </div>
           <div class="m-key">
@@ -348,7 +358,7 @@ b, strong { font-weight: 600; }
   </div>
 </section>
 
-<main class="gf-main">
+<main class="gf-main" id="main">
 
   <!-- ═══ Ваш план ═══ -->
   <section class="gf-section gf-container" id="calc" aria-labelledby="calcH">
@@ -425,9 +435,9 @@ b, strong { font-weight: 600; }
         <div class="m-field">
           <span class="gf-calc__label">Официальный доход в&nbsp;месяц</span>
           <div class="gf-segmented m-eq" id="incomeSeg" role="group" aria-label="Среднемесячный доход">
-            <button class="gf-segmented__item" type="button" data-k="1" aria-pressed="false">до&nbsp;80&nbsp;тыс.</button>
-            <button class="gf-segmented__item is-active" type="button" data-k="0.5" aria-pressed="true">80–150&nbsp;тыс.</button>
-            <button class="gf-segmented__item" type="button" data-k="0.25" aria-pressed="false">свыше 150&nbsp;тыс.</button>
+            <button class="gf-segmented__item" type="button" data-k="1" aria-pressed="false" aria-label="До 80 тысяч рублей"><span class="m-income-wide">до&nbsp;80&nbsp;тыс.</span><span class="m-income-compact" aria-hidden="true">до&nbsp;80</span></button>
+            <button class="gf-segmented__item is-active" type="button" data-k="0.5" aria-pressed="true" aria-label="От 80 до 150 тысяч рублей"><span class="m-income-wide">80–150&nbsp;тыс.</span><span class="m-income-compact" aria-hidden="true">80–150</span></button>
+            <button class="gf-segmented__item" type="button" data-k="0.25" aria-pressed="false" aria-label="Свыше 150 тысяч рублей"><span class="m-income-wide">свыше 150&nbsp;тыс.</span><span class="m-income-compact" aria-hidden="true">150+</span></button>
           </div>
           <!-- ТЗ 3.5: господдержка короткими соотношениями под кнопками дохода -->
           <div class="m-ratio" aria-hidden="true"><span>1&nbsp;:&nbsp;1</span><span>1&nbsp;:&nbsp;2</span><span>1&nbsp;:&nbsp;4</span></div>
@@ -470,7 +480,7 @@ b, strong { font-weight: 600; }
         <div class="gf-stack">
           <div class="gf-stack gf-stack--8">
             <h3 class="gf-h5" id="bdHead">Из&nbsp;чего сложится 1&nbsp;000&nbsp;000&nbsp;₽</h3>
-            <p class="gf-h3 gf-c-dark-blue" id="bAdd">+ 0&nbsp;₽ по расчёту</p>
+            <p class="gf-h3 gf-c-dark-blue" id="bAdd">+ 0&nbsp;₽ по&nbsp;расчёту</p>
           </div>
           <div class="m-bd">
             <div class="gf-stack gf-stack--8"><span class="gf-caption"><span class="m-dot m-c-you"></span>Ваши взносы</span><span class="gf-h5" id="bContrib">0&nbsp;₽</span></div>
@@ -511,7 +521,7 @@ b, strong { font-weight: 600; }
         <span class="gf-card__arrow"></span>
       </a>
       <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v17" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
-        <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 2</span><h3 class="gf-card__title">Проверьте анкету и условия договора</h3></div>
+        <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 2</span><h3 class="gf-card__title">Проверьте анкету и&nbsp;условия договора</h3></div>
         <span class="gf-card__arrow"></span>
       </a>
       <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v17" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
@@ -524,7 +534,7 @@ b, strong { font-weight: 600; }
       <img src="kit/assets/3d/primary/hourglass.webp" alt="" width="160" height="160">
       <div class="gf-stack gf-stack--8">
         <h3 class="gf-h2">Взнос до&nbsp;конца года</h3>
-        <p class="gf-lead gf-c-secondary">Для учёта в текущем году взнос должен поступить на счёт фонда до конца декабря<sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
+        <p class="gf-lead gf-c-secondary">Для&nbsp;учёта в&nbsp;текущем году взнос должен поступить на&nbsp;счёт фонда до&nbsp;конца декабря<sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
       </div>
       <div class="gf-stack gf-stack--8">
         <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v17" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
@@ -539,39 +549,13 @@ b, strong { font-weight: 600; }
     <div class="gf-section__head">
       <h2 class="gf-h2" id="trustH">Почему фонду можно доверять</h2>
     </div>
-    <!-- ТЗ 5: три компоновки на выбор, информация та же; переключатель временный -->
-    <div class="m-variant" id="trustPick">
-      <span class="gf-caption">Вариант блока для&nbsp;согласования: A&nbsp;карточки, B&nbsp;строка цифр, C&nbsp;список. Переключатель уберём после выбора</span>
-      <div class="gf-segmented m-fit" id="trustSeg" role="group" aria-label="Вариант блока доверия">
-        <button class="gf-segmented__item is-active" type="button" data-tv="a" aria-pressed="true">Вариант A</button>
-        <button class="gf-segmented__item" type="button" data-tv="b" aria-pressed="false">Вариант B</button>
-        <button class="gf-segmented__item" type="button" data-tv="c" aria-pressed="false">Вариант C</button>
-      </div>
+    <div class="gf-panel m-trust-facts">
+      <div><span class="m-trust-fact__value">2,8&nbsp;млн&nbsp;₽<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></span><span class="gf-text gf-c-secondary">Защита АСВ. Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</span></div>
+      <div><span class="m-trust-fact__value">6,7&nbsp;млн</span><span class="gf-text gf-c-secondary">клиентов доверяют фонду свои накопления</span></div>
+      <div><span class="m-trust-fact__value">№&nbsp;430</span><span class="gf-text gf-c-secondary">Бессрочная лицензия Банка России с&nbsp;2014&nbsp;года</span></div>
+      <div><span class="m-trust-fact__value">2025</span><span class="gf-text gf-c-secondary">Премия «Финансовая элита России»</span></div>
+      <div><span class="m-trust-fact__value">Госуслуги</span><span class="gf-text gf-c-secondary">Договор онлайн, без&nbsp;визита в&nbsp;офис</span></div>
     </div>
-    <!-- A: пять одинаковых компактных карточек Cards/GF_Icon -->
-    <div class="m-tv m-tv-a" data-tv="a">
-      <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">2,8&nbsp;млн&nbsp;₽<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></h3><p class="gf-card__text">Защита АСВ. Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</p></div></div>
-      <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">6,7&nbsp;млн</h3><p class="gf-card__text">клиентов доверяют фонду свои накопления</p></div></div>
-      <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">Лицензия №&nbsp;430</h3><p class="gf-card__text">Бессрочная лицензия Банка России с&nbsp;2014&nbsp;года</p></div></div>
-      <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /><path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /><path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">«Финансовая элита России»</h3><p class="gf-card__text">Премия 2025&nbsp;года</p></div></div>
-      <div class="gf-card gf-card--icon"><svg class="gf-icon gf-card__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></svg><div class="gf-stack gf-stack--8"><h3 class="gf-card__title">Госуслуги</h3><p class="gf-card__text">Договор онлайн, без&nbsp;визита в&nbsp;офис</p></div></div>
-    </div>
-    <!-- B: одна белая панель, пять фактов в ряд через разделители -->
-    <div class="gf-panel m-tv m-tv-b" data-tv="b" hidden>
-      <div><span class="m-tv-num">2,8&nbsp;млн&nbsp;₽<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></span><span class="gf-text gf-c-secondary">Защита АСВ. Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</span></div>
-      <div><span class="m-tv-num">6,7&nbsp;млн</span><span class="gf-text gf-c-secondary">клиентов доверяют фонду свои накопления</span></div>
-      <div><span class="m-tv-num">№&nbsp;430</span><span class="gf-text gf-c-secondary">Бессрочная лицензия Банка России с&nbsp;2014&nbsp;года</span></div>
-      <div><span class="m-tv-num">2025</span><span class="gf-text gf-c-secondary">Премия «Финансовая элита России»</span></div>
-      <div><span class="m-tv-num">Госуслуги</span><span class="gf-text gf-c-secondary">Договор онлайн, без&nbsp;визита в&nbsp;офис</span></div>
-    </div>
-    <!-- C: одна панель, пять равных строк в две колонки -->
-    <ul class="gf-panel m-tv m-tv-c" data-tv="c" hidden>
-      <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg><div><b class="gf-lead gf-semibold">2,8&nbsp;млн&nbsp;₽ · Защита АСВ<sup class="note-marker"><a class="note-ref" href="#note-5" aria-label="Условия, сноска 5">5</a></sup></b><span class="gf-text gf-c-secondary">Взносы и&nbsp;начисленный доход застрахованы государством в&nbsp;лице Агентства по&nbsp;страхованию вкладов</span></div></li>
-      <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><div><b class="gf-lead gf-semibold">6,7&nbsp;млн клиентов</b><span class="gf-text gf-c-secondary">доверяют фонду свои накопления</span></div></li>
-      <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></svg><div><b class="gf-lead gf-semibold">Лицензия №&nbsp;430</b><span class="gf-text gf-c-secondary">Бессрочная лицензия Банка России с&nbsp;2014&nbsp;года</span></div></li>
-      <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /><path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /><path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></svg><div><b class="gf-lead gf-semibold">«Финансовая элита России»</b><span class="gf-text gf-c-secondary">Премия 2025&nbsp;года</span></div></li>
-      <li><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></svg><div><b class="gf-lead gf-semibold">Госуслуги</b><span class="gf-text gf-c-secondary">Договор онлайн, без&nbsp;визита в&nbsp;офис</span></div></li>
-    </ul>
   </section>
 
   <!-- ═══ Вопросы: Cards/FAQ ═══ -->
@@ -580,10 +564,10 @@ b, strong { font-weight: 600; }
     <div class="gf-faq-list">
       <details class="gf-faq"><summary class="gf-faq__q">Что такое ПДС?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Программа долгосрочных сбережений (ПДС) помогает копить с&nbsp;поддержкой государства. Её&nbsp;запустили Минфин и&nbsp;Банк России в&nbsp;2024&nbsp;году. Вы&nbsp;делаете взносы, государство добавляет софинансирование, фонд инвестирует средства и&nbsp;начисляет доход, а&nbsp;со&nbsp;взносов можно получить налоговый вычет.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Как учитывается дата взноса?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Господдержка и&nbsp;налоговый вычет считаются по&nbsp;календарному году. Чтобы получить господдержку за&nbsp;<span class="yr">2026</span>&nbsp;год, взносы в&nbsp;этом году должны составить не&nbsp;менее 2&nbsp;000&nbsp;₽. Государство перечислит её в&nbsp;следующем году. Вычет за&nbsp;<span class="yr">2026</span>&nbsp;год тоже считается от&nbsp;взносов, сделанных до&nbsp;31&nbsp;декабря.</p></div></details>
-      <details class="gf-faq"><summary class="gf-faq__q">Можно ли перевести пенсионные накопления (ОПС) в&nbsp;ПДС?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Да, накопления обязательного пенсионного страхования можно перевести в&nbsp;программу долгосрочных сбережений, их учтут как единовременный взнос. Эти средства не включают в базу господдержки и налогового вычета. Условия и&nbsp;порядок перевода уточните у&nbsp;специалистов фонда по&nbsp;телефону 8&nbsp;800&nbsp;700-85-85.</p></div></details>
-      <details class="gf-faq"><summary class="gf-faq__q">Когда можно забрать деньги?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>По&nbsp;общему правилу через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет (женщины) и&nbsp;60&nbsp;лет (мужчины). В&nbsp;особых жизненных ситуациях (дорогостоящее лечение, потеря кормильца) можно получить до&nbsp;100&nbsp;% средств без&nbsp;потери условий. При&nbsp;досрочном расторжении выплачивается выкупная сумма, которая может быть меньше взносов; возможны налоговые последствия и прекращение права на господдержку.</p><p><b class="gf-semibold">Миллион может появиться на&nbsp;счёте раньше, чем откроется доступ к&nbsp;выплатам</b><sup class="note-marker"><a class="note-ref" href="#note-4" aria-label="Условия, сноска 4">4</a></sup>: до&nbsp;этого деньги остаются на&nbsp;счёте.</p></div></details>
+      <details class="gf-faq"><summary class="gf-faq__q">Можно ли перевести пенсионные накопления (ОПС) в&nbsp;ПДС?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Да, накопления обязательного пенсионного страхования можно перевести в&nbsp;программу долгосрочных сбережений, их учтут как единовременный взнос. Эти средства не&nbsp;включают в&nbsp;базу господдержки и&nbsp;налогового вычета. Условия и&nbsp;порядок перевода уточните у&nbsp;специалистов фонда по&nbsp;телефону 8&nbsp;800&nbsp;700-85-85.</p></div></details>
+      <details class="gf-faq"><summary class="gf-faq__q">Когда можно забрать деньги?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>По&nbsp;общему правилу через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет (женщины) и&nbsp;60&nbsp;лет (мужчины). В&nbsp;особых жизненных ситуациях (дорогостоящее лечение, потеря кормильца) можно получить до&nbsp;100&nbsp;% средств без&nbsp;потери условий. При&nbsp;досрочном расторжении выплачивается выкупная сумма, которая может быть меньше взносов; возможны налоговые последствия и&nbsp;прекращение права на&nbsp;господдержку.</p><p><b class="gf-semibold">Миллион может появиться на&nbsp;счёте раньше, чем откроется доступ к&nbsp;выплатам</b><sup class="note-marker"><a class="note-ref" href="#note-4" aria-label="Условия, сноска 4">4</a></sup>: до&nbsp;этого деньги остаются на&nbsp;счёте.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Обязательно ли вносить одну и&nbsp;ту&nbsp;же сумму каждый месяц?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Нет. Размер и&nbsp;периодичность взносов вы&nbsp;определяете сами: можно увеличить, уменьшить или&nbsp;пропустить месяц. Договор от&nbsp;этого не&nbsp;расторгается. Господдержка начисляется за&nbsp;те&nbsp;годы, в&nbsp;которых взносы составили не&nbsp;менее 2&nbsp;000&nbsp;₽. Автоплатёж удобен, но&nbsp;не&nbsp;обязателен.</p></div></details>
-      <details class="gf-faq"><summary class="gf-faq__q">Как считается господдержка?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Если сумма личных взносов за календарный год составила не менее 2&nbsp;000&nbsp;₽, государство может добавить до 36&nbsp;000&nbsp;₽ в следующем году. При среднемесячном доходе до 80&nbsp;000&nbsp;₽ включительно оно добавляет рубль на каждый рубль взноса. При доходе свыше 80&nbsp;000 и до 150&nbsp;000&nbsp;₽ включительно — рубль на два, при доходе свыше 150&nbsp;000&nbsp;₽ — рубль на четыре. <a class="legal-ref" href="#note-1">Подробные условия</a>.</p></div></details>
+      <details class="gf-faq"><summary class="gf-faq__q">Как считается господдержка?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Если сумма личных взносов за&nbsp;календарный год составила не&nbsp;менее 2&nbsp;000&nbsp;₽, государство может добавить до&nbsp;36&nbsp;000&nbsp;₽ в&nbsp;следующем году. При&nbsp;среднемесячном доходе до&nbsp;80&nbsp;000&nbsp;₽ включительно оно добавляет рубль на&nbsp;каждый рубль взноса. При&nbsp;доходе свыше 80&nbsp;000 и&nbsp;до&nbsp;150&nbsp;000&nbsp;₽ включительно государство добавляет рубль на&nbsp;два. При&nbsp;доходе свыше 150&nbsp;000&nbsp;₽ государство добавляет рубль на&nbsp;четыре. <a class="legal-ref" href="#note-1">Подробные условия</a>.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Налоговый вычет приходит на&nbsp;счёт сам?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Нет. Вычет возвращает ФНС по&nbsp;вашему заявлению на&nbsp;ваш банковский счёт. Это от&nbsp;13 до&nbsp;22&nbsp;% от&nbsp;взносов, в&nbsp;зависимости от&nbsp;ставки НДФЛ, но&nbsp;не&nbsp;более чем с&nbsp;400&nbsp;000&nbsp;₽ взносов в&nbsp;год. Фонд эту сумму не&nbsp;начисляет. В&nbsp;расчёте на&nbsp;странице мы&nbsp;берём 13&nbsp;% и&nbsp;предполагаем, что вы&nbsp;вносите возвращённый налог на&nbsp;счёт ПДС. Это можно отключить в&nbsp;расчёте «Ваш план».</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Откуда доход от&nbsp;фонда и&nbsp;гарантирован&nbsp;ли он?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Фонд размещает средства в&nbsp;облигации, акции и&nbsp;другие разрешённые инструменты и&nbsp;по&nbsp;итогам года распределяет доход по&nbsp;счетам. Доход не&nbsp;гарантирован, может увеличиваться и&nbsp;уменьшаться; результаты прошлого не&nbsp;определяют будущие. Ставка 10&nbsp;% на&nbsp;этой странице взята только для&nbsp;наглядности.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Насколько защищены сбережения?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Средства застрахованы государством в&nbsp;лице АСВ на&nbsp;сумму до&nbsp;2,8&nbsp;млн&nbsp;₽. Накопления наследуются: их&nbsp;получат правопреемники по&nbsp;договору или&nbsp;по&nbsp;закону (кроме случая, когда уже назначена пожизненная выплата).</p></div></details>
@@ -603,14 +587,14 @@ b, strong { font-weight: 600; }
       <span class="gf-faq__icon" aria-hidden="true"></span>
     </summary>
     <div class="gf-faq__a v17-legal__body">
-      <p class="gf-text v17-legal__intro" data-plan-intro>Калькулятор показывает один из&nbsp;возможных сценариев и&nbsp;не&nbsp;гарантирует срок, сумму накоплений или размер выплаты. Расчёт носит информационный характер и&nbsp;не&nbsp;является публичной офертой. Перед заключением договора ознакомьтесь с&nbsp;его условиями и&nbsp;правилами формирования долгосрочных сбережений фонда.</p>
+      <p class="gf-text v17-legal__intro" data-plan-intro>Калькулятор показывает один из&nbsp;возможных сценариев и&nbsp;не&nbsp;гарантирует срок, сумму накоплений или&nbsp;размер выплаты. Расчёт носит информационный характер и&nbsp;не&nbsp;является публичной офертой. Перед заключением договора ознакомьтесь с&nbsp;его условиями и&nbsp;правилами формирования долгосрочных сбережений фонда.</p>
       <div class="v17-footnotes">
-<section class="plan-note" id="note-1" data-plan-note><h3 class="gf-text gf-semibold">1. Государственное софинансирование</h3><p class="gf-text">Для&nbsp;господдержки сумма личных сберегательных взносов за&nbsp;календарный год должна составить не&nbsp;менее 2 000&nbsp;₽. Общий предел по&nbsp;договорам вкладчика — 36 000&nbsp;₽ за&nbsp;год. Десятилетний период начинается в&nbsp;году, следующем за&nbsp;годом первого личного взноса. Размер определяют ежегодно по&nbsp;сумме взносов и&nbsp;среднемесячному доходу по&nbsp;данным ФНС России. При&nbsp;доходе до&nbsp;80 000&nbsp;₽ включительно государство добавляет 1&nbsp;₽ на&nbsp;1&nbsp;₽ личного взноса, свыше 80 000 до&nbsp;150 000&nbsp;₽ включительно — 1&nbsp;₽ на&nbsp;2&nbsp;₽, свыше 150 000&nbsp;₽ — 1&nbsp;₽ на&nbsp;4&nbsp;₽. Средства зачисляют в&nbsp;следующем году. Перевод пенсионных накоплений по&nbsp;ОПС не&nbsp;входит в&nbsp;базу софинансирования.</p><a class="gf-caption" href="https://www.cbr.ru/RSCI/activity_npf/program/">Банк России о ПДС</a></section>
-<section class="plan-note" id="note-2" data-plan-note><h3 class="gf-text gf-semibold">2. Доход от&nbsp;размещения средств</h3><p class="gf-text">Ставка 10&nbsp;% годовых принята для&nbsp;примера. Фактический доход от&nbsp;размещения пенсионных резервов может увеличиваться или уменьшаться. Результаты прошлых периодов не&nbsp;определяют будущий доход. Государство не&nbsp;гарантирует доходность размещения пенсионных резервов. Суммы в&nbsp;калькуляторе номинальные, без&nbsp;поправки на&nbsp;инфляцию. Внутри года модель учитывает расчётный доход, в&nbsp;том числе ещё не&nbsp;отражённый на&nbsp;счёте.</p><a class="gf-caption" href="https://promo.gazfond-pn.ru/?v=landing-pds">Условия программы фонда</a></section>
-<section class="plan-note" id="note-3" data-plan-note><h3 class="gf-text gf-semibold">3. Возврат НДФЛ</h3><p class="gf-text">Для&nbsp;личного плана действует общий лимит базы вычета 400 000&nbsp;₽ в&nbsp;год по&nbsp;учитываемым взносам ПДС, НПО, ИИС нового типа и&nbsp;добровольного страхования жизни. Возврат зависит от&nbsp;применимой ставки НДФЛ, облагаемого дохода, уплаченного налога и&nbsp;условий статьи 219.2 НК РФ. В&nbsp;этом примере ставка 13&nbsp;%. При&nbsp;включённой опции предполагается, что вы оформили вычет через ФНС и&nbsp;внесли возвращённый налог самостоятельно. Фонд не&nbsp;зачисляет его автоматически. Для&nbsp;договоров 2024–2026 годов минимальный срок для&nbsp;вычета по&nbsp;общему правилу составляет пять лет.</p><a class="gf-caption" href="https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/long_term_savings/">ФНС России о вычетах</a></section>
-<section class="plan-note" id="note-4" data-plan-note><h3 class="gf-text gf-semibold">4. Доступ к&nbsp;выплатам</h3><p class="gf-text">Достижение цели на&nbsp;графике не&nbsp;даёт права получить всю сумму. По&nbsp;общему правилу за&nbsp;периодическими выплатами можно обратиться через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет для&nbsp;женщин и&nbsp;60&nbsp;лет для&nbsp;мужчин. Вид и&nbsp;размер выплаты зависят от&nbsp;договора. При&nbsp;досрочном расторжении фонд рассчитывает выкупную сумму по&nbsp;договору. Она может оказаться меньше личных взносов, возможны налоговые последствия и&nbsp;прекращение права на&nbsp;господдержку. При&nbsp;дорогостоящем лечении из&nbsp;установленного перечня или потере кормильца действуют отдельные основания выплат.</p><a class="gf-caption" href="https://promo.gazfond-pn.ru/?v=landing-pds">Условия выплат фонда</a></section>
-<section class="plan-note" id="note-5" data-plan-note><h3 class="gf-text gf-semibold">5. Гарантии в&nbsp;период накопления</h3><p class="gf-text">При&nbsp;гарантийном случае средства по&nbsp;всем договорам участника в&nbsp;одном фонде на&nbsp;этапе накопления защищены в&nbsp;пределах 2,8&nbsp;млн ₽. Лимит дополнительно увеличивается на&nbsp;переведённые пенсионные накопления и&nbsp;полученную господдержку. Гарантии после назначения периодических выплат определяются отдельно. Порядок установлен Федеральным законом № 555-ФЗ.</p><a class="gf-caption" href="https://www.cbr.ru/RSCI/activity_npf/program/">Гарантии по программе</a></section>
-<section class="plan-note" id="note-6" data-plan-note><h3 class="gf-text gf-semibold">6. Зачисление взноса и&nbsp;действие договора</h3><p class="gf-text">Для&nbsp;учёта личного взноса в&nbsp;2026&nbsp;году фонд рекомендует внести его до&nbsp;25 декабря 2026&nbsp;года. Значение имеет дата поступления средств на&nbsp;расчётный счёт пенсионных резервов фонда. Банковский перевод может занять до&nbsp;трёх рабочих дней со дня списания. По&nbsp;п. 8.1 типовой формы договор вступает в&nbsp;силу при&nbsp;поступлении первого сберегательного взноса, в&nbsp;том числе выкупной суммы из&nbsp;другого НПФ, либо при&nbsp;перечислении пенсионных накоплений в&nbsp;качестве единовременного взноса.</p><a class="gf-caption" href="https://gazfond-pn.ru/doc-link/sample-agreement">Типовая форма договора</a></section>
+<section class="plan-note" id="note-1" data-plan-note><h3 class="gf-text gf-semibold">1. Государственное софинансирование</h3><p class="gf-text">Для&nbsp;господдержки сумма личных сберегательных взносов за&nbsp;календарный год должна составить не&nbsp;менее 2&nbsp;000&nbsp;₽. Общий предел по&nbsp;договорам вкладчика: 36&nbsp;000&nbsp;₽ за&nbsp;год. Десятилетний период начинается в&nbsp;году, следующем за&nbsp;годом первого личного взноса. Размер определяют ежегодно по&nbsp;сумме взносов и&nbsp;среднемесячному доходу по&nbsp;данным ФНС России. При&nbsp;доходе до&nbsp;80&nbsp;000&nbsp;₽ включительно государство добавляет 1&nbsp;₽ на&nbsp;1&nbsp;₽ личного взноса. При&nbsp;доходе свыше 80&nbsp;000 и&nbsp;до&nbsp;150&nbsp;000&nbsp;₽ включительно государство добавляет 1&nbsp;₽ на&nbsp;2&nbsp;₽. При&nbsp;доходе свыше 150&nbsp;000&nbsp;₽ государство добавляет 1&nbsp;₽ на&nbsp;4&nbsp;₽. Средства зачисляют в&nbsp;следующем году. Перевод пенсионных накоплений по&nbsp;ОПС не&nbsp;входит в&nbsp;базу софинансирования.</p><a class="gf-caption" href="https://www.cbr.ru/RSCI/activity_npf/program/">Банк России о&nbsp;ПДС</a></section>
+<section class="plan-note" id="note-2" data-plan-note><h3 class="gf-text gf-semibold">2. Доход от&nbsp;размещения средств</h3><p class="gf-text">Ставка 10&nbsp;% годовых принята для&nbsp;примера. Фактический доход от&nbsp;размещения пенсионных резервов может увеличиваться или&nbsp;уменьшаться. Результаты прошлых периодов не&nbsp;определяют будущий доход. Государство не&nbsp;гарантирует доходность размещения пенсионных резервов. Суммы в&nbsp;калькуляторе номинальные, без&nbsp;поправки на&nbsp;инфляцию. Внутри года модель учитывает расчётный доход, в&nbsp;том числе ещё не&nbsp;отражённый на&nbsp;счёте.</p><a class="gf-caption" href="https://promo.gazfond-pn.ru/?v=landing-pds">Условия программы фонда</a></section>
+<section class="plan-note" id="note-3" data-plan-note><h3 class="gf-text gf-semibold">3. Возврат НДФЛ</h3><p class="gf-text">Для&nbsp;личного плана действует общий лимит базы вычета 400&nbsp;000&nbsp;₽ в&nbsp;год по&nbsp;учитываемым взносам ПДС, НПО, ИИС нового типа и&nbsp;добровольного страхования жизни. Возврат зависит от&nbsp;применимой ставки НДФЛ, облагаемого дохода, уплаченного налога и&nbsp;условий статьи 219.2 НК РФ. В&nbsp;этом примере ставка 13&nbsp;%. При&nbsp;включённой опции предполагается, что вы&nbsp;оформили вычет через ФНС и&nbsp;внесли возвращённый налог самостоятельно. Фонд не&nbsp;зачисляет его автоматически. Для&nbsp;договоров 2024–2026 годов минимальный срок для&nbsp;вычета по&nbsp;общему правилу составляет пять лет.</p><a class="gf-caption" href="https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/long_term_savings/">ФНС России о&nbsp;вычетах</a></section>
+<section class="plan-note" id="note-4" data-plan-note><h3 class="gf-text gf-semibold">4. Доступ к&nbsp;выплатам</h3><p class="gf-text">Достижение цели на&nbsp;графике не&nbsp;даёт права получить всю сумму. По&nbsp;общему правилу за&nbsp;периодическими выплатами можно обратиться через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет для&nbsp;женщин и&nbsp;60&nbsp;лет для&nbsp;мужчин. Вид и&nbsp;размер выплаты зависят от&nbsp;договора. При&nbsp;досрочном расторжении фонд рассчитывает выкупную сумму по&nbsp;договору. Она может оказаться меньше личных взносов, возможны налоговые последствия и&nbsp;прекращение права на&nbsp;господдержку. При&nbsp;дорогостоящем лечении из&nbsp;установленного перечня или&nbsp;потере кормильца действуют отдельные основания выплат.</p><a class="gf-caption" href="https://promo.gazfond-pn.ru/?v=landing-pds">Условия выплат фонда</a></section>
+<section class="plan-note" id="note-5" data-plan-note><h3 class="gf-text gf-semibold">5. Гарантии в&nbsp;период накопления</h3><p class="gf-text">При&nbsp;гарантийном случае средства по&nbsp;всем договорам участника в&nbsp;одном фонде на&nbsp;этапе накопления защищены в&nbsp;пределах 2,8&nbsp;млн&nbsp;₽. Лимит дополнительно увеличивается на&nbsp;переведённые пенсионные накопления и&nbsp;полученную господдержку. Гарантии после назначения периодических выплат определяются отдельно. Порядок установлен Федеральным законом №&nbsp;555-ФЗ.</p><a class="gf-caption" href="https://www.cbr.ru/RSCI/activity_npf/program/">Гарантии по&nbsp;программе</a></section>
+<section class="plan-note" id="note-6" data-plan-note><h3 class="gf-text gf-semibold">6. Зачисление взноса и&nbsp;действие договора</h3><p class="gf-text">Для&nbsp;учёта личного взноса в&nbsp;2026&nbsp;году фонд рекомендует внести его до&nbsp;25&nbsp;декабря 2026&nbsp;года. Значение имеет дата поступления средств на&nbsp;расчётный счёт пенсионных резервов фонда. Банковский перевод может занять до&nbsp;трёх рабочих дней со&nbsp;дня списания. По&nbsp;п. 8.1 типовой формы договор вступает в&nbsp;силу при&nbsp;поступлении первого сберегательного взноса, в&nbsp;том числе выкупной суммы из&nbsp;другого НПФ, либо при&nbsp;перечислении пенсионных накоплений в&nbsp;качестве единовременного взноса.</p><a class="gf-caption" href="https://gazfond-pn.ru/doc-link/sample-agreement">Типовая форма договора</a></section>
       </div>
     </div>
   </details>
@@ -764,6 +748,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   /* ---------------- КНОПКА ВНИЗУ ЭКРАНА НА ТЕЛЕФОНЕ: появляется, когда калькулятор первого экрана ушёл вверх ---------------- */
   /* на телефоне главная кнопка видна всегда: когда кнопка калькулятора первого экрана не в окне, показываем её внизу */
   var heroCta = $("#heroCta"), mbar = $("#mbar"), mbBtn = $("#mbBtn"), mbShown = false;
+  var mqMbar = window.matchMedia("(max-width: 47.99rem)"), mbarBlockers = [$("#calc"), $("#go"), $("#trust"), $("#faq"), $("#legal"), $("footer")];
   var mbSpring = new Spring({ from: 1, precision: 0.002, onUpdate: function (p) {
     mbar.style.transform = "translate3d(0," + (p * 110).toFixed(1) + "%,0)";
     mbar.classList.toggle("is-shown", p < 0.995);
@@ -772,7 +757,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   function mbSlide(show) { if (motionOn()) mbSpring.to(show ? 0 : 1, { damping: 1, response: 0.42 }); else mbSpring.set(show ? 0 : 1); }
   function onScroll() {
     var y = window.scrollY, vh = window.innerHeight, r = heroCta.getBoundingClientRect();
-    var nearEnd = y > root.scrollHeight - vh - 260, show = (r.bottom < 0 || r.top > vh) && !nearEnd && !cmOpenNow() && !legalOpenNow();
+    var blocked = mbarBlockers.some(function (el) { if (!el) return false; var b = el.getBoundingClientRect(); return b.top < vh && b.bottom > 0; });
+    var nearEnd = y > root.scrollHeight - vh - 260, show = mqMbar.matches && (r.bottom < 0 || r.top > vh) && !blocked && !nearEnd && !cmOpenNow() && !legalOpenNow();
     if (show !== mbShown) { mbShown = show; mbSlide(show); mbar.setAttribute("aria-hidden", show ? "false" : "true"); mbBtn.tabIndex = show ? 0 : -1; }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -980,7 +966,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   var chartMeta = null;
   function niceStep(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
   function drawChart(sim, g, gw, p, po, animate) {
-    var Wc = Math.round(ui.svg.parentNode.clientWidth || 640), small = Wc < 520;
+    var Wc = Math.round(ui.svg.parentNode.clientWidth || 640), small = Wc < 520, compact = Wc < 330;
     var fs = small ? 12 : 14, fsB = small ? 14 : 16;
     var Hc = small ? Math.round(clamp(Wc * 0.9, 260, 340)) : 320, padL = small ? 64 : 76, padR = 16, padT = 44, padB = 34, T = p.target;
     ui.svg.setAttribute("viewBox", "0 0 " + Wc + " " + Hc); ui.svg.setAttribute("width", Wc); ui.svg.setAttribute("height", Hc);
@@ -1014,11 +1000,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       s += '<circle cx="' + x1 + '" cy="' + yT + '" r="7" fill="var(--gf-color-blue-primary)" stroke="var(--gf-fill-2)" stroke-width="3"/>';
       if (gw <= horizon) s += '<circle cx="' + x2 + '" cy="' + yT + '" r="5.5" fill="var(--gf-color-gray-2)" stroke="var(--gf-fill-2)" stroke-width="2.5"/>';
       put(lab("ПДС: " + approx(g).replace("около ", "≈ "), x1, yT - 16, anc(x1), fsB, 600, "var(--gf-color-blue-primary)"));
-      var jt = "копилка: " + approx(gw).replace("около ", "≈ ") + (gw <= horizon ? "" : " →"), jx = gw <= horizon ? x2 : Wc - padR, ja = gw <= horizon ? anc(x2) : "end";
-      var jl = lab(jt, jx, yT - 14, ja, fs, 400, "var(--gf-color-gray-1)");
-      if (hit(jl)) { jl.y = yT + fs + 12; if (jl.anc === "middle" && jl.x + jl.w / 2 > Wc - padR) jl.anc = "end"; }
-      put(jl);
-      if (gw > g && x2 - x1 > 70) { var gl = lab("на " + halfTxt(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 600, "var(--gf-color-dark-blue)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
+      if (!compact) {
+        var jt = "копилка: " + approx(gw).replace("около ", "≈ ") + (gw <= horizon ? "" : " →"), jx = gw <= horizon ? x2 : Wc - padR, ja = gw <= horizon ? anc(x2) : "end";
+        var jl = lab(jt, jx, yT - 14, ja, fs, 400, "var(--gf-color-gray-1)");
+        if (hit(jl)) { jl.y = yT + fs + 12; if (jl.anc === "middle" && jl.x + jl.w / 2 > Wc - padR) jl.anc = "end"; }
+        put(jl);
+        if (gw > g && x2 - x1 > 70) { var gl = lab("на " + halfTxt(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 600, "var(--gf-color-dark-blue)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
+      }
     }
     var tl = lab("Цель: " + shortRub(T), padL + 6, yT - 9, "start", fs, 600, "var(--gf-color-dark)");
     if (hit(tl)) tl.y = yT + fs + 10;
@@ -1218,7 +1206,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     cmOpen = true; cmFrom = btn; cmPos = btn.getAttribute("data-pos") || "";
     var d = remindDate();
     $("#cmWhen").textContent = d.getDate() + " " + MONTHS_R[d.getMonth()] + ", 10:00" + (d.getMonth() === 11 && d.getDate() === 1 ? ", за месяц до конца года" : "");
-    calMenu.hidden = false; mbShown = false; mbSpring.set(1);
+    calMenu.hidden = false; $(".gf-page").inert = true; mbar.inert = true; mbShown = false; mbSpring.set(1);
     if (!mqCm.matches) {
       var r = btn.getBoundingClientRect(), w = cmPanel.offsetWidth, h = cmPanel.offsetHeight;
       var left = clamp(r.left + r.width / 2 - w / 2, 16, window.innerWidth - w - 16), below = r.bottom + 8 + h < window.innerHeight;
@@ -1227,10 +1215,19 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     setTimeout(function () { var f = $(".cm-item", calMenu); if (f) f.focus({ preventScroll: true }); }, 30);
     track("remind_open", { pos: cmPos });
   }
-  function cmHide() { if (!cmOpen) return; cmOpen = false; calMenu.hidden = true; onScroll(); if (cmFrom) cmFrom.focus({ preventScroll: true }); }
+  function cmHide() { if (!cmOpen) return; cmOpen = false; calMenu.hidden = true; $(".gf-page").inert = false; mbar.inert = false; onScroll(); if (cmFrom) cmFrom.focus({ preventScroll: true }); }
   $$("[data-remind]").forEach(function (b) { b.addEventListener("click", function () { cmShow(b); }); });
   $$("[data-cm-close]", calMenu).forEach(function (el) { el.addEventListener("click", cmHide); });
-  doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && cmOpen) cmHide(); });
+  doc.addEventListener("keydown", function (e) {
+    if (!cmOpen) return;
+    if (e.key === "Escape") { cmHide(); return; }
+    if (e.key !== "Tab") return;
+    var items = Array.prototype.slice.call(cmPanel.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter(function (el) { return el.getClientRects().length; });
+    if (!items.length) { e.preventDefault(); return; }
+    var first = items[0], lastItem = items[items.length - 1], activeEl = doc.activeElement;
+    if (e.shiftKey && (activeEl === first || !cmPanel.contains(activeEl))) { e.preventDefault(); lastItem.focus(); }
+    else if (!e.shiftKey && (activeEl === lastItem || !cmPanel.contains(activeEl))) { e.preventDefault(); first.focus(); }
+  });
   window.addEventListener("resize", function () { if (cmOpen) cmHide(); });
   function icsText(d) {
     var pad = function (n) { return String(n).padStart(2, "0"); };
@@ -1497,16 +1494,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     var el = $("#heroMega"); if (!el || !motionOn()) return;
     var s = new Spring({ from: 0, precision: 500, onUpdate: function (x) { el.textContent = fmt(Math.round(x / 1000) * 1000); } });
     s.set(0); setTimeout(function () { s.to(1000000, { damping: 1, response: 0.9 }); }, 250);
-  })();
-
-  /* Блок доверия: временный переключатель вариантов A, B, C (ТЗ 5). Вариант можно передать ссылкой: ?trust=b */
-  (function () {
-    var seg = $("#trustSeg"); if (!seg) return;
-    function show(v) { $$("#trust .m-tv").forEach(function (el) { el.hidden = el.getAttribute("data-tv") !== v; }); pressed(seg, "data-tv", v); }
-    seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var v = b.getAttribute("data-tv"); show(v); track("trust_variant", { v: v });
-      try { var u = new URL(location.href); u.searchParams.set("trust", v); history.replaceState(null, "", u); } catch (er) {} });
-    var q = null; try { q = new URLSearchParams(location.search).get("trust"); } catch (er) {}
-    if (q === "a" || q === "b" || q === "c") show(q);
   })();
 
   /* ---------------- START ---------------- */

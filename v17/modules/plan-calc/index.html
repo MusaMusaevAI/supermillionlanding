@@ -255,6 +255,8 @@ html.js .reveal[data-d="3"]{transition-delay:.24s}
 .seg-thumb{position:absolute;z-index:0;top:.125rem;bottom:.125rem;left:0;width:0;border-radius:.4375rem;background:var(--thumb-bg);box-shadow:var(--thumb-shadow);will-change:transform,width;transition:opacity .2s}
 .seg.none .seg-thumb{opacity:0}
 .seg.lg button{min-height:2.5rem;font-size:.9375rem}
+.m-income-compact{display:none}
+@media (max-width:399.98px){.m-income-wide{display:none}.m-income-compact{display:inline}}
 
 /* слайдер в стиле iOS */
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.25rem;background:transparent;margin:0;--p:50%;touch-action:pan-y}
@@ -316,8 +318,10 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
 :root[data-theme="dark"] .bd{background:#2C2C2E}
 .bd .l{display:flex;align-items:center;gap:.375rem;font-size:.75rem;line-height:1.3;color:var(--muted);letter-spacing:.005em;min-height:2em}
 .bd .l::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--c)}
-.note-marker{position:relative;top:-.42em;margin-left:1px;font-size:12px;line-height:0;vertical-align:baseline}
-.note-ref{padding-inline:.12em;color:inherit;text-decoration:underline;text-underline-offset:.12em}
+.note-marker{position:static;display:inline;margin-inline-start:2px;font:500 10px/0 var(--font);vertical-align:super}
+.note-ref{padding:0;color:inherit;text-decoration:none}
+.note-ref:hover{text-decoration:underline;text-underline-offset:1px}
+.note-ref:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .bd .v{font:600 1.0625rem/1 var(--font-display);letter-spacing:-.015em;margin-top:.375rem;white-space:nowrap}
 .assume{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.5rem}
 .assume li{position:relative;padding-left:1.25rem;font-size:.8125rem;line-height:1.45;color:var(--muted);letter-spacing:0}
@@ -1244,9 +1248,9 @@ body.mod{background:var(--bg)}
         <div class="field">
           <div class="lab"><span>Официальный доход в месяц</span></div>
           <div class="seg" id="incomeSeg" role="group" aria-label="Среднемесячный доход">
-            <button type="button" data-k="1">до 80 тыс.</button>
-            <button type="button" data-k="0.5" aria-pressed="true">80–150 тыс.</button>
-            <button type="button" data-k="0.25">свыше 150 тыс.</button>
+            <button type="button" data-k="1" aria-label="До 80 тысяч рублей"><span class="m-income-wide">до&nbsp;80&nbsp;тыс.</span><span class="m-income-compact" aria-hidden="true">до&nbsp;80</span></button>
+            <button type="button" data-k="0.5" aria-pressed="true" aria-label="От 80 до 150 тысяч рублей"><span class="m-income-wide">80–150&nbsp;тыс.</span><span class="m-income-compact" aria-hidden="true">80–150</span></button>
+            <button type="button" data-k="0.25" aria-label="Свыше 150 тысяч рублей"><span class="m-income-wide">свыше 150&nbsp;тыс.</span><span class="m-income-compact" aria-hidden="true">150+</span></button>
           </div>
           <p class="hint">Господдержка: до 80 тыс. — 1 ₽ на каждый ваш рубль, 80–150 тыс. — на каждые 2 ₽, выше — на каждые 4 ₽. До 36 000 ₽ в год, первые 10 лет.</p>
         </div>
@@ -1605,7 +1609,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   var chartMeta = null;
   function niceStep(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
   function drawChart(sim, g, gw, p, po, animate) {
-    var Wc = Math.round(ui.svg.parentNode.clientWidth || 640), small = Wc < 520;
+    var Wc = Math.round(ui.svg.parentNode.clientWidth || 640), small = Wc < 520, compact = Wc < 330;
     var fs = small ? 13 : 14, fsB = small ? 14 : 15;
     var Hc = small ? Math.round(clamp(Wc * 0.9, 260, 340)) : 320, padL = small ? 52 : 60, padR = 16, padT = 44, padB = 34, T = p.target;
     ui.svg.setAttribute("viewBox", "0 0 " + Wc + " " + Hc); ui.svg.setAttribute("width", Wc); ui.svg.setAttribute("height", Hc);
@@ -1640,11 +1644,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       s += '<circle cx="' + x1 + '" cy="' + yT + '" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="3"/>';
       if (gw <= horizon) s += '<circle cx="' + x2 + '" cy="' + yT + '" r="5.5" fill="var(--faint)" stroke="var(--card)" stroke-width="2.5"/>';
       put(lab("ПДС: " + approx(g).replace("около ", "≈ "), x1, yT - 16, anc(x1), fsB, 700, "var(--accent)"));
-      var jt = "копилка: " + approx(gw).replace("около ", "≈ ") + (gw <= horizon ? "" : " →"), jx = gw <= horizon ? x2 : Wc - padR, ja = gw <= horizon ? anc(x2) : "end";
-      var jl = lab(jt, jx, yT - 14, ja, fs, 400, "var(--muted)");
-      if (hit(jl)) { jl.y = yT + fs + 12; if (jl.anc === "middle" && jl.x + jl.w / 2 > Wc - padR) jl.anc = "end"; }
-      put(jl);
-      if (gw > g && x2 - x1 > 70) { var gl = lab("на " + halfTxt(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 700, "var(--green)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
+      if (!compact) {
+        var jt = "копилка: " + approx(gw).replace("около ", "≈ ") + (gw <= horizon ? "" : " →"), jx = gw <= horizon ? x2 : Wc - padR, ja = gw <= horizon ? anc(x2) : "end";
+        var jl = lab(jt, jx, yT - 14, ja, fs, 400, "var(--muted)");
+        if (hit(jl)) { jl.y = yT + fs + 12; if (jl.anc === "middle" && jl.x + jl.w / 2 > Wc - padR) jl.anc = "end"; }
+        put(jl);
+        if (gw > g && x2 - x1 > 70) { var gl = lab("на " + halfTxt(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 700, "var(--green)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
+      }
     }
     var tl = lab("Цель: " + shortRub(T), padL + 6, yT - 9, "start", fs, 600, "var(--warm)");
     if (hit(tl)) tl.y = yT + fs + 10;
