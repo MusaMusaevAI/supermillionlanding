@@ -266,40 +266,86 @@ b, strong { font-weight: 600; }
   background:var(--gf-gradient-hero-logo-safe);
 }
 html {
-  --m-header-height:calc(76px + var(--gf-space-800) + var(--gf-space-400));
-  scroll-padding-top:var(--m-header-height);
+  --m-header-rest-height:124px;
+  --m-header-compact-height:72px;
+  scroll-padding-top:var(--m-header-compact-height);
 }
 .m-site-header {
-  --m-header-bg:transparent;
+  --m-header-height:var(--m-header-rest-height);
+  --m-header-top-padding:var(--gf-space-400);
   --m-header-text:var(--gf-color-white);
-  --m-logo-white:block;
-  --m-logo-blue:none;
+  --m-header-white:0;
+  --m-logo-width:117px;
+  --m-logo-height:76px;
+  --m-logo-compact-width:80px;
   position:fixed;
   z-index:20;
   inset:0 0 auto;
-  background:var(--m-header-bg);
+  height:var(--m-header-rest-height);
 }
-.m-site-header:is(.is-scrolled, :has(:focus-visible)) {
-  --m-header-bg:var(--gf-color-white);
+.m-site-header.is-scrolled { height:var(--m-header-compact-height); }
+.m-site-header:is(.is-scrolled, .is-hovered, :has(:focus-visible)) {
+  --m-header-height:var(--m-header-compact-height);
+  --m-header-top-padding:0;
   --m-header-text:var(--gf-color-dark);
-  --m-logo-white:none;
-  --m-logo-blue:block;
+  --m-header-white:1;
+  --m-logo-width:var(--m-logo-compact-width);
+  --m-logo-height:calc(var(--m-header-compact-height) - var(--gf-space-600));
 }
-@media (hover:hover) {
-  .m-site-header:hover {
-    --m-header-bg:var(--gf-color-white);
-    --m-header-text:var(--gf-color-dark);
-    --m-logo-white:none;
-    --m-logo-blue:block;
+.m-site-header::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 auto;
+  height:var(--m-header-compact-height);
+  background:var(--gf-color-white);
+  opacity:var(--m-header-white);
+  transition:opacity .2s ease-out;
+}
+.m-site-header .gf-header {
+  box-sizing:border-box;
+  height:var(--m-header-height);
+  padding-block:var(--m-header-top-padding) 0;
+  transition:height .24s ease-out, padding-top .24s ease-out;
+}
+.m-site-header .gf-header__logo {
+  position:relative;
+  width:var(--m-logo-width);
+  height:var(--m-logo-height);
+  transition:width .24s ease-out, height .24s ease-out;
+}
+.m-site-header .gf-header__logo img {
+  position:absolute;
+  inset:0;
+  object-fit:contain;
+  object-position:left center;
+  transition:opacity .2s ease-out;
+}
+.m-site-header .gf-header__phone, .m-site-header .gf-header__hint {
+  color:var(--m-header-text);
+  transition:color .2s ease-out;
+}
+.m-header-logo-white { opacity:calc(1 - var(--m-header-white)); }
+.m-header-logo-blue { opacity:var(--m-header-white); }
+#hero { padding-top:var(--m-header-rest-height); }
+@media (max-width:767.98px) {
+  html {
+    --m-header-rest-height:106px;
+    --m-header-compact-height:64px;
+  }
+  .m-site-header {
+    --m-logo-width:90px;
+    --m-logo-height:58px;
+    --m-logo-compact-width:68px;
   }
 }
-.m-site-header .gf-header { padding-block:var(--gf-space-800) var(--gf-space-400); }
-.m-site-header .gf-header__phone, .m-site-header .gf-header__hint { color:var(--m-header-text); }
-.m-header-logo-white { display:var(--m-logo-white); }
-.m-header-logo-blue { display:var(--m-logo-blue); object-fit:contain; object-position:left center; }
-#hero { padding-top:var(--m-header-height); }
-@media (max-width:767.98px) {
-  html { --m-header-height:calc(58px + var(--gf-space-800) + var(--gf-space-400)); }
+@media (prefers-reduced-motion:reduce) {
+  .m-site-header::before,
+  .m-site-header .gf-header,
+  .m-site-header .gf-header__logo,
+  .m-site-header .gf-header__logo img,
+  .m-site-header .gf-header__phone,
+  .m-site-header .gf-header__hint { transition:none; }
 }
 @media (max-width:767.98px) {
   .v17-legal { padding-block:var(--gf-space-600); }
@@ -318,7 +364,7 @@ html {
     <div class="gf-header">
       <a class="gf-header__logo" href="https://gazfond-pn.ru/" target="_blank" rel="noopener" aria-label="ГАЗФОНД пенсионные накопления" data-goal="site_link">
         <img class="m-header-logo-white" src="kit/assets/logo/gf-logo-white.svg" alt="" width="117" height="76">
-        <img class="m-header-logo-blue" src="img/logo-blue.webp" alt="" width="120" height="69">
+        <img class="m-header-logo-blue" src="kit/assets/logo/gf-logo-blue.png" alt="" width="703" height="452">
       </a>
       <div class="gf-header__contacts">
         <a class="gf-header__phone" href="tel:88007008585" data-goal="call" data-pos="header">8 800 700-85-85</a>
@@ -686,6 +732,12 @@ html {
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
   window.addEventListener("pageshow", updateHeader);
+  header.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "mouse") header.classList.add("is-hovered");
+  });
+  header.addEventListener("pointerleave", function () {
+    header.classList.remove("is-hovered");
+  });
 })();
 
 /* Движок расчёта «Цель — миллион» (ПДС). Портирован с calc.js текущего сайта; v12 — цель задаётся параметром target. */
@@ -1112,7 +1164,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     function setFace(f) {
       if (!mq.matches) return; face = f; pP.style.visibility = ""; pR.style.visibility = "";
       if (f === 1) render(true);
-      var headerHeight = $("#siteHeader").offsetHeight;
+      var headerHeight = parseFloat(window.getComputedStyle(doc.documentElement).scrollPaddingTop) || 0;
       var y = clip.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
       if (Math.abs(window.scrollY - y) > 8) window.scrollTo({ top: y, behavior: motionOn() ? "smooth" : "auto" });
       if (motionOn()) sp.to(f, { damping: 1, response: 0.45 }); else { sp.set(f); }
