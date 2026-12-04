@@ -265,9 +265,41 @@ b, strong { font-weight: 600; }
 .gf-hero {
   background:var(--gf-gradient-hero-logo-safe);
 }
-.gf-hero .gf-header {
-  position:relative;
-  padding-block:var(--gf-space-400);
+html {
+  --m-header-height:calc(76px + var(--gf-space-800) + var(--gf-space-400));
+  scroll-padding-top:var(--m-header-height);
+}
+.m-site-header {
+  --m-header-bg:transparent;
+  --m-header-text:var(--gf-color-white);
+  --m-logo-white:block;
+  --m-logo-blue:none;
+  position:fixed;
+  z-index:20;
+  inset:0 0 auto;
+  background:var(--m-header-bg);
+}
+.m-site-header:is(.is-scrolled, :has(:focus-visible)) {
+  --m-header-bg:var(--gf-color-white);
+  --m-header-text:var(--gf-color-dark);
+  --m-logo-white:none;
+  --m-logo-blue:block;
+}
+@media (hover:hover) {
+  .m-site-header:hover {
+    --m-header-bg:var(--gf-color-white);
+    --m-header-text:var(--gf-color-dark);
+    --m-logo-white:none;
+    --m-logo-blue:block;
+  }
+}
+.m-site-header .gf-header { padding-block:var(--gf-space-800) var(--gf-space-400); }
+.m-site-header .gf-header__phone, .m-site-header .gf-header__hint { color:var(--m-header-text); }
+.m-header-logo-white { display:var(--m-logo-white); }
+.m-header-logo-blue { display:var(--m-logo-blue); object-fit:contain; object-position:left center; }
+#hero { padding-top:var(--m-header-height); }
+@media (max-width:767.98px) {
+  html { --m-header-height:calc(58px + var(--gf-space-800) + var(--gf-space-400)); }
 }
 @media (max-width:767.98px) {
   .v17-legal { padding-block:var(--gf-space-600); }
@@ -281,16 +313,24 @@ b, strong { font-weight: 600; }
 <a class="gf-btn gf-btn--primary m-skip" href="#main">К&nbsp;основному содержанию</a>
 <div class="gf-page">
 
-<!-- ═══ Первый экран: синий герой кита. Главное — огромная цифра цели и калькулятор с крупным результатом ═══ -->
-<section class="gf-hero gf-on-accent" id="hero">
+<header class="m-site-header" id="siteHeader">
   <div class="gf-container">
-    <header class="gf-header">
-      <a class="gf-header__logo" href="https://gazfond-pn.ru/" target="_blank" rel="noopener" data-goal="site_link"><img src="kit/assets/logo/gf-logo-white.svg" alt="ГАЗФОНД пенсионные накопления" width="117" height="76"></a>
+    <div class="gf-header">
+      <a class="gf-header__logo" href="https://gazfond-pn.ru/" target="_blank" rel="noopener" aria-label="ГАЗФОНД пенсионные накопления" data-goal="site_link">
+        <img class="m-header-logo-white" src="kit/assets/logo/gf-logo-white.svg" alt="" width="117" height="76">
+        <img class="m-header-logo-blue" src="img/logo-blue.webp" alt="" width="120" height="69">
+      </a>
       <div class="gf-header__contacts">
         <a class="gf-header__phone" href="tel:88007008585" data-goal="call" data-pos="header">8 800 700-85-85</a>
         <span class="gf-header__hint">Звонок по&nbsp;России бесплатный</span>
       </div>
-    </header>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ Первый экран: синий герой кита. Главное — огромная цифра цели и калькулятор с крупным результатом ═══ -->
+<section class="gf-hero gf-on-accent" id="hero">
+  <div class="gf-container">
     <div class="gf-hero__grid m-hero-grid">
       <!-- Левая колонка: одна мысль и одно действие (замечания 7, 9, 10) -->
       <div class="gf-hero__body m-hero-body">
@@ -638,6 +678,16 @@ b, strong { font-weight: 600; }
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
 <script>
+(function () {
+  var header = document.getElementById("siteHeader");
+  function updateHeader() {
+    header.classList.toggle("is-scrolled", window.scrollY > 0);
+  }
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("pageshow", updateHeader);
+})();
+
 /* Движок расчёта «Цель — миллион» (ПДС). Портирован с calc.js текущего сайта; v12 — цель задаётся параметром target. */
 var CALC = (function () {
   "use strict";
@@ -1062,7 +1112,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     function setFace(f) {
       if (!mq.matches) return; face = f; pP.style.visibility = ""; pR.style.visibility = "";
       if (f === 1) render(true);
-      var y = clip.getBoundingClientRect().top + window.scrollY - 16;
+      var headerHeight = $("#siteHeader").offsetHeight;
+      var y = clip.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
       if (Math.abs(window.scrollY - y) > 8) window.scrollTo({ top: y, behavior: motionOn() ? "smooth" : "auto" });
       if (motionOn()) sp.to(f, { damping: 1, response: 0.45 }); else { sp.set(f); }
       (f ? back : go).blur(); setTimeout(function () { (f ? back : $("button.gf-segmented__item", pP)).focus({ preventScroll: true }); }, 60);
