@@ -1180,6 +1180,8 @@ body.mod{background:var(--bg)}
   .mod .seg button { font-size:.75rem; }
   .mod .seg.lg button { font-size:.875rem; }
 }
+.mod #hValue { white-space:normal; text-wrap:balance; font-size:clamp(1.25rem,5vw,1.875rem); line-height:1.13; }
+.mod .mx-lab { flex-wrap:wrap; }
 </style>
 </head>
 <body class="mod mod-hero">
@@ -1213,7 +1215,7 @@ body.mod{background:var(--bg)}
     <div class="hcalc" id="hcalc">
       <div class="hc-who"><svg class="i"><use href="#i-info"/></svg><span><b>Пример расчёта</b> для женщины 35 лет с доходом 100 тыс. ₽ в месяц</span></div>
       <div class="hc-q"><label for="hMonthly">Сколько комфортно копить в месяц?</label><output class="num" id="hMonthlyOut" for="hMonthly">5 000 ₽</output></div>
-      <input type="range" id="hMonthly" min="1000" max="50000" step="500" value="5000" aria-label="Взнос в месяц, рублей">
+      <input type="range" id="hMonthly" min="500" max="50000" step="100" value="5000" aria-label="Взнос в месяц, рублей">
       <div class="seg" id="hPresets" role="group" aria-label="Быстрый выбор взноса">
         <button type="button" data-v="2000">2 000</button>
         <button type="button" data-v="3000">3 000</button>
@@ -1251,7 +1253,7 @@ body.mod{background:var(--bg)}
         <p class="mx-cap" id="mxCap">Обе полосы через 9 лет, когда в ПДС миллион.</p>
       </div>
       <a class="btn btn-primary btn-lg hc-cta" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=widget_hero&amp;utm_campaign=pds_million_v19" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="hero"><svg class="i"><use href="#i-gov"/></svg>Оформить через Госуслуги</a>
-      <button type="button" class="hc-remind" data-remind data-pos="hero"><svg class="i"><use href="#i-bell"/></svg>Не готовы? <b>Напомнить до 31 декабря</b></button>
+      <button type="button" class="hc-remind" data-remind data-pos="hero"><svg class="i"><use href="#i-bell"/></svg><b>Напомнить о взносе</b></button>
       <a class="hc-plan" href="#" data-plan-link data-goal="calc_detail_open" data-pos="hero"><span><b>Рассчитать свой план</b><small>по вашему возрасту, доходу и цели</small></span><svg class="i"><use href="#i-chevr"/></svg></a>
     </div>
 <p class="mod-legal" id="legal"><b>* Предварительный расчёт, не гарантия дохода.</b> Пример: женщина 35 лет, официальный доход 100 000 ₽ в месяц, без стартового взноса, налоговый вычет 13 % вносится на счёт. Ставка 10 % годовых взята для примера, доход от фонда не гарантирован. Господдержка до 36 000 ₽ в год в первые 10 лет при взносах от 2 000 ₽ в год, размер зависит от официального дохода. Копилка без процентов означает те же взносы без господдержки, вычета и дохода. АО «НПФ ГАЗФОНД пенсионные накопления», лицензия Банка России № 430.</p>
@@ -1471,11 +1473,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
 
   function withoutGoal(p) { var need = p.target - p.first; return need <= 0 ? 1 : Math.ceil(need / p.monthly); }
    
-  function yrsCeil(months) {
+  function exactTerm(months) {
     if (months == null) return "больше 40 лет";
     if (months < 12) return months + NB + plural(months, ["месяц", "месяца", "месяцев"]);
-    var y = Math.ceil(months / 12);
-    return y + NB + plural(y, ["год", "года", "лет"]);
+    var y = Math.floor(months / 12), m = months % 12;
+    return y + NB + plural(y, ["год", "года", "лет"]) + (m ? " " + m + NB + "мес." : "");
   }
   var nums = { mkGov: numSpring($("#mkGov"), "+ "), mkTax: numSpring($("#mkTax"), "+ "), mkInc: numSpring($("#mkInc"), "+ ") };
    
@@ -1485,7 +1487,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     var p = exParams(state.monthly), sim = CALC.simulate(p), g = sim.goalMonths, gw = withoutGoal(p);
     var h = g ? sim.hist[g - 1] : sim.hist[sim.hist.length - 1];
     var inc = Math.max(0, h.value - h.contrib - h.cofin - h.dedRe), add = h.value - h.contrib, tot = h.value || 1;
-    var gT = g ? "через " + yrsCeil(g) : "больше чем через 40 лет";
+    var gT = g ? "через " + exactTerm(g) : "больше чем через 40 лет";
      
     $("#hValue").firstChild.nodeValue = gT;
      
@@ -1503,11 +1505,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     $("#mxBraceT").textContent = "+ " + rub(add) + " по расчёту";
     $("#mxJar").style.width = w(h.contrib); $("#mxJarV").textContent = rub(h.contrib);
     var gapV = rub(Math.max(0, TARGET - h.contrib)), gapT = $("#mxGapT"); gapT.dataset.full = "не хватает " + gapV; gapT.dataset.short = "ещё " + gapV;
-    $("#mxJarT").textContent = "через " + yrsCeil(gw);
-    $("#mxCap").textContent = g ? "Обе полосы " + gT + ", когда в ПДС миллион." : "";
+    $("#mxJarT").textContent = "через " + exactTerm(gw);
+    $("#mxCap").textContent = g ? "Суммы на дату достижения цели в ПДС " + gT + "." : "";
     numTo(nums.mkGov, h.cofin); numTo(nums.mkTax, h.dedRe); numTo(nums.mkInc, inc);
     requestAnimationFrame(fitBars);
-    var mbT = $("#mbTitle"); if (mbT) { mbT.textContent = "Миллион " + gT; $("#mbSub").textContent = rub(p.monthly) + " в месяц · до 31 декабря"; }
+    var mbT = $("#mbTitle"); if (mbT) { mbT.textContent = "Миллион " + gT; $("#mbSub").textContent = rub(p.monthly) + " в месяц"; }
   }
    
   function fitBars() {
@@ -1556,7 +1558,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   function say(t) { $("#toastT").textContent = t; toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("show"); }, 2400); }
   function planText() {
     var p = exParams(state.monthly), sim = CALC.simulate(p), g = sim.goalMonths, h = g ? sim.hist[g - 1] : sim.hist[sim.hist.length - 1];
-    return "Цель миллион (ПДС): по " + rub(p.monthly) + " в месяц миллион будет на счёте " + (g ? "через " + yrsCeil(g) : "больше чем через 40 лет") + ". Ваши взносы к этому сроку " + rub(h.contrib) + ".\n" +
+    return "При взносе " + rub(p.monthly) + " в месяц по расчёту можно накопить миллион " + (g ? "через " + exactTerm(g) : "больше чем через 40 лет") + ". Ваши взносы к этому сроку " + rub(h.contrib) + ".\n" +
       "Дата зачисления взноса влияет на расчёт господдержки и вычета за " + startYear + " год.\n" +
       "Пример: женщина 35 лет, доход 100 тыс. ₽, доходность 10 % годовых для примера, доход не гарантирован. АО «НПФ ГАЗФОНД пенсионные накопления».";
   }
@@ -1586,6 +1588,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     if (d.getTime() - now.getTime() < 3 * 864e5) d = new Date(startYear, now.getMonth(), now.getDate() + 1, 10);
     var lastMorning = new Date(startYear, 11, 31, 10);
     if (d > lastMorning) d = now < lastMorning ? lastMorning : new Date(Math.ceil((now.getTime() + 5 * 6e4) / 6e4) * 6e4);
+    if (d.getFullYear() > startYear) d = new Date(startYear + 1, 0, 1, 10);
     return d;
   }
   var MONTHS_R = MONTHS_G, reminder;

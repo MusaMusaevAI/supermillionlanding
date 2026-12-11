@@ -1193,6 +1193,7 @@ body.mod{background:var(--bg)}
 .plan-format button svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; flex:none; }
 @media (max-width:460px) { .plan-format button { font-size:13px; padding-inline:2px; gap:4px; } .plan-format button svg { display:none; } }
 .plan-format { background:#e4eafb; margin:14px 0 8px; } .plan-format button { color:#283069; } .plan-format button[aria-pressed=true] { background:#0051ff; color:white; }
+.mod #termOut { font-size:clamp(1.35rem,4vw,2rem); white-space:normal; text-wrap:balance; }
 </style>
 </head>
 <body class="mod mod-plan">
@@ -1248,8 +1249,8 @@ body.mod{background:var(--bg)}
             <button type="button" data-v="10000">10 000</button>
             <button type="button" data-v="15000">15 000</button>
           </div>
-          <input type="range" id="monthly" min="1000" max="50000" step="500" value="5000" aria-label="Ежемесячный взнос, рублей">
-          <div class="range-ticks num"><span>1 000 ₽</span><span>25 000 ₽</span><span>50 000 ₽</span></div>
+          <input type="range" id="monthly" min="500" max="50000" step="100" value="5000" aria-label="Ежемесячный взнос, рублей">
+          <div class="range-ticks num" id="monthlyTicks"><span>500 ₽</span><span>50 000 ₽</span></div>
           <label class="numin"><span>Своя сумма</span><input type="number" id="monthlyNum" min="500" max="500000" step="100" value="5000" inputmode="numeric" aria-label="Своя сумма взноса в месяц"><span>₽</span></label>
         </div>
         <div class="field" id="fieldTerm" hidden>
@@ -1346,7 +1347,7 @@ body.mod{background:var(--bg)}
 </div>
             <button type="button" class="pdf-btn" data-pdf data-pos="calc"><span class="pdf-ic" aria-hidden="true"><svg class="i doc"><use href="#i-doc"/></svg><svg class="i ok"><use href="#i-check"/></svg></span><span class="pdf-t">Скачать план в PDF</span></button>
         <div class="later">
-          <button type="button" class="hc-remind" data-remind data-pos="calc"><svg class="i"><use href="#i-bell"/></svg>Не готовы? <b>Напомнить до 31 декабря</b></button>
+          <button type="button" class="hc-remind" data-remind data-pos="calc"><svg class="i"><use href="#i-bell"/></svg><b>Напомнить о взносе</b></button>
         </div>
         <a class="res-disc" href="#legal">*Предварительный расчёт</a>
       </div>
@@ -1465,7 +1466,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   var MONTHS_G = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   var now = new Date(), startYear = now.getFullYear(), startMonth = now.getMonth();
   function updateDeadline() {
-    if (startYear !== 2026) $$("[data-year-2026]").forEach(function (item) { item.remove(); });
+    $$("[data-year-2026]").forEach(function (item) {
+      if (!item.dataset.original) item.dataset.original = item.textContent;
+      var late = now.getMonth() === 11 && now.getDate() >= 25;
+      item.textContent = late
+        ? "Расчёт предполагает зачисление взноса в декабре. Если деньги поступят в январе, сумма господдержки и вычета может измениться. "
+        : now.getFullYear() === 2026 ? item.dataset.original : "";
+    });
   }
   updateDeadline();
   function calDate(i, form) { var cal = startMonth + i; var arr = form === "d" ? MONTHS_D : form === "g" ? MONTHS_G : form === "p" ? MONTHS_P : MONTHS_N; return arr[cal % 12] + " " + (startYear + Math.floor(cal / 12)); }
@@ -1581,6 +1588,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     if (!dragging) input.max = v > 50000 ? 500000 : 50000;
     input.value = v;
     input.setAttribute("aria-valuetext", rub(v));
+    var ticks = $("#monthlyTicks");
+    ticks.firstElementChild.textContent = rub(+input.min);
+    ticks.lastElementChild.textContent = rub(+input.max);
   }
   function setMonthly(v, from) {
     v = clamp(Math.round(v / 100) * 100, 500, 500000); state.monthly = v;
@@ -1645,7 +1655,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   function payout() { var payAge = state.sex === "m" ? 60 : 55, byAge = Math.max(0, (payAge - state.age) * 12), m = Math.min(180, byAge); return { m: m, payAge: payAge, basis: byAge <= 0 ? "now" : (byAge < 180 ? "age" : "15y") }; }
 
    
-  function yrsCeil(months) { if (months == null) return "больше 40 лет"; var y = Math.max(1, Math.ceil(months / 12)); return y + NB + plural(y, ["год", "года", "лет"]); }
+  function exactTerm(months) {
+    if (months == null) return "больше 40 лет";
+    if (months < 12) return months + NB + plural(months, ["месяц", "месяца", "месяцев"]);
+    var y = Math.floor(months / 12), m = months % 12;
+    return y + NB + plural(y, ["год", "года", "лет"]) + (m ? " " + m + NB + "мес." : "");
+  }
   function halfTxt(months) { if (months < 12) return months + NB + plural(months, ["месяц", "месяца", "месяцев"]); return halfYears(months); }
    
   function render(animate) {
@@ -1653,13 +1668,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
      
     var dedOk = po.basis !== "now" && po.m >= 60;
     if (!dedOk) p.reinvest = false;
-    if (state.mode === "term") { p.monthly = requiredMonthly(p, state.years * 12); ui.needOut.textContent = "Копить нужно около " + rub(p.monthly) + " в месяц"; }
+    if (state.mode === "term") { p.monthly = requiredMonthly(p, state.years * 12); ui.needOut.textContent = p.first >= p.target ? "Для цели достаточно стартового взноса" : "Взнос по расчёту " + rub(p.monthly) + " в месяц"; }
     var sim = CALC.simulate(p), g = sim.goalMonths, gw = withoutGoal(p);
-    var goalTxt = rub(p.target);
+    var goalTxt = rub(p.target), covered = p.first >= p.target;
+    var termHint = covered ? "Для цели достаточно стартового взноса."
+      : "Вы выбрали " + exactTerm(state.years * 12) + (g ? ". По расчёту цель достижима в " + calDate(g - 1, "p") + "." : ".");
     var termMode = state.mode === "term";
-    ui.resLabel.textContent = termMode ? "Взнос в месяц для цели " + goalTxt : "Расчётный срок до цели " + goalTxt;
-    ui.term.textContent = termMode ? rub(p.monthly) : termRound(g);
-    ui.termSub.textContent = (termMode ? "копить " + yearsTxt(state.years * 12).replace("через ", "") + ", " : "") + (g ? "ориентир: " + calDate(g - 1) : "при таком взносе");
+    ui.resLabel.textContent = termMode && covered ? "Взнос в месяц для прогноза" : termMode ? "Взнос в месяц для цели " + goalTxt : "Расчётный срок до цели " + goalTxt;
+    ui.term.textContent = termMode ? rub(p.monthly) : exactTerm(g);
+    ui.termSub.textContent = termMode || covered ? termHint : g ? "ориентир: " + calDate(g - 1) : "при таком взносе";
     var poVal = null;
     if (po.basis === "now") { ui.payOut.textContent = "уже доступны"; ui.paySub.textContent = "по возрасту, с " + po.payAge + " лет"; }
     else { poVal = sim.hist[po.m - 1].value; ui.payOut.textContent = "с " + calYear(po.m) + " года"; ui.paySub.textContent = po.basis === "15y" ? "через 15 лет договора" : "по возрасту, с " + po.payAge + " лет"; }
@@ -1669,7 +1686,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     else if (po.basis === "now") { note = "Основание для выплат по возрасту уже есть. " + goalTxt + " на счёте по расчёту в " + calDate(g - 1, "p") + "."; more = "Порядок и сроки выплат определяет договор."; }
     else if (g > po.m) { note = "Выплаты станут доступны <b>раньше цели</b>, в " + calDate(po.m, "p") + ". На счёте будет около <b>" + rub(poVal) + "</b>."; more = "Копить можно и дальше: счёт не закрывается."; cls = "ok"; }
     else { note = "Получить деньги можно <b>с " + calDate(po.m, "g") + "</b>. К этому времени на счёте будет около <b>" + rub(poVal) + "</b>."; more = "До этого сумма остаётся на счёте и продолжает расти. При досрочном расторжении выплачивается выкупная сумма, она может быть меньше внесённого."; cls = (po.m - g >= 36) ? "" : "ok"; }
-    if (state.mode === "term" && g && po.basis !== "now" && state.years * 12 < po.m) note = "<b>Срок короче, чем до выплат.</b> " + note;
+    if (!covered && state.mode === "term" && g && po.basis !== "now" && state.years * 12 < po.m) note = "<b>Срок короче, чем до выплат.</b> " + note;
+    if (p.first) note += " Учтён стартовый взнос " + rub(p.first) + ".";
     ui.noteT.innerHTML = note; ui.note.className = "res-note " + cls;
     var mBtn = $("#resMoreBtn"), mTxt = $("#resMore");
     mTxt.textContent = more; mBtn.hidden = !more;
@@ -1683,7 +1701,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
      
     var hg = g ? sim.hist[g - 1] : hp, gInc = Math.max(0, hg.value - hg.contrib - hg.cofin - hg.dedRe), gAdd = hg.value - hg.contrib, gt = hg.value || 1;
     numTo(nums.c, hg.contrib); numTo(nums.g, hg.cofin); numTo(nums.d, hg.dedRe); numTo(nums.i, gInc);
-    $("#bdHead").textContent = "Из чего сложатся " + rub(hg.value) + " к " + calDate(g ? g - 1 : pm, "d");
+    $("#bdHead").textContent = "Из чего сложатся " + rub(hg.value) + " к " + calDate(g ? g - 1 : pm - 1, "d");
     $("#bAdd").textContent = "+ " + rub(gAdd) + " по расчёту";
     $("#apSum").textContent = rub(p.monthly);
     last = { sim: sim, g: g, gw: gw, p: p, h: hg, po: po, poVal: poVal, hp: hp, pm: pm };
@@ -1741,7 +1759,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
         var jl = lab(jt, jx, yT - 14, ja, fs, 400, "var(--muted)");
         if (hit(jl)) { jl.y = yT + fs + 12; if (jl.anc === "middle" && jl.x + jl.w / 2 > Wc - padR) jl.anc = "end"; }
         put(jl);
-        if (gw > g && x2 - x1 > 70) { var gl = lab("на " + halfTxt(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 700, "var(--green)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
+        if (gw > g && x2 - x1 > 70) { var gl = lab("на " + exactTerm(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 700, "var(--green)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
       }
     }
     var tl = lab("Цель: " + (T % 100000 ? rub(T) : shortRub(T)), padL + 6, yT - 9, "start", fs, 600, "var(--warm)");
@@ -1776,7 +1794,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     var sl = $("#scrubLine", ui.svg); sl.setAttribute("x1", X); sl.setAttribute("x2", X);
     var a = $("#scrubA", ui.svg); a.setAttribute("cx", X); a.setAttribute("cy", Math.max(chartMeta.Y(q.value), chartMeta.top));
     var b = $("#scrubB", ui.svg); b.setAttribute("cx", X); b.setAttribute("cy", Math.max(chartMeta.Y(vb), chartMeta.top));
-    ui.tip.innerHTML = '<span>' + calDate(i) + " · " + termRound(i + 1) + '</span><b class="num">' + rub(q.value) + '</b><span>в копилке: <span class="num">' + rub(vb) + '</span></span>';
+    ui.tip.innerHTML = '<span>' + calDate(i) + " · " + exactTerm(i + 1) + '</span><b class="num">' + rub(q.value) + '</b><span>в копилке: <span class="num">' + rub(vb) + '</span></span>';
     var px = X / chartMeta.Wc * r.width;
     var tipWidth = ui.tip.offsetWidth;
     var tipLeft = px + tipWidth + 14 <= r.width ? px + 14 : px - tipWidth - 14;
@@ -1902,7 +1920,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     flushPlan();
     var L = last;
     var summary = L.g ? "Цель " + rub(L.p.target) + " достижима по расчёту в " + calDate(L.g - 1, "p") + "."
-      : "За 40 лет цель " + rub(L.p.target) + " не достигнута. К " + calDate(L.pm, "d") + " расчётная сумма — " + rub(L.hp.value) + ".";
+      : "За 40 лет цель " + rub(L.p.target) + " не достигнута. К концу " + calDate(L.pm - 1, "g") + " расчётная сумма — " + rub(L.hp.value) + ".";
     return "Мой план ПДС — по " + rub(L.p.monthly) + " в месяц" + (L.p.first ? ", дополнительно на старте " + rub(L.p.first) : "") + ".\n" +
       summary + " Личные взносы к этому сроку — " + rub(L.h.contrib) + ".\n" +
       "Важна дата зачисления взноса в фонд. Уточните срок банковского перевода.\n" +
@@ -1921,6 +1939,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   })();
   function refreshDate() {
     now = new Date();
+    updateDeadline();
     if (now.getFullYear() === startYear && now.getMonth() === startMonth) return;
     startYear = now.getFullYear();
     startMonth = now.getMonth();
@@ -1935,6 +1954,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     if (d.getTime() - now.getTime() < 3 * 864e5) d = new Date(startYear, now.getMonth(), now.getDate() + 1, 10);
     var lastMorning = new Date(startYear, 11, 31, 10);
     if (d > lastMorning) d = now < lastMorning ? lastMorning : new Date(Math.ceil((now.getTime() + 5 * 6e4) / 6e4) * 6e4);
+    if (d.getFullYear() > startYear) d = new Date(startYear + 1, 0, 1, 10);
     return d;
   }
   var MONTHS_R = MONTHS_G, reminder;
@@ -2032,7 +2052,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     });
   }
   function planData() {
-    refreshDate(); updateDeadline(); flushPlan();
+    refreshDate(); flushPlan();
     var L = last, p = L.p, hp = L.hp, po = L.po, g = L.g, pm = L.pm, sim = L.sim, V = hp.value;
     var end = new Date(startYear, 11, 31, 23, 59, 59), dl = Math.max(0, Math.ceil((end - Date.now()) / 864e5));
     var incomeTxt = { "1": "доход до 80 тыс. ₽ включительно", "0.5": "доход свыше 80 тыс. и до 150 тыс. ₽ включительно", "0.25": "доход свыше 150 тыс. ₽" }[String(state.k)] || "";

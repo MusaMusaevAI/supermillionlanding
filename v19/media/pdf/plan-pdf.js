@@ -104,7 +104,7 @@
     }
     function marked(s,no,x,y,size=11,bold=false,max=W,c=C.ink){
       const dx=text(s,x,y,size,bold,c,"left",max-7);
-      text(no,x+dx+1.6,y-1,size*0.63,true,C.blue);
+      text(no,x+dx+2.5,y-1,Math.min(8,size*0.63),true,C.blue);
       doc.link(x,y-2,dx+8,size+5,{pageNumber:[0,3,4,2,5,5,6][no]});
     }
     function footnotes(ids){
@@ -181,10 +181,11 @@
       else asset("column",R-336,47,310);
       text("Моя цель",m,phone?95:108,phone?19:25,true,C.navy);
       text(money(D.target),m,phone?125:146,phone?48:71,true,C.blue,"left",phone?W:505);
-      const when="Расчётный срок до цели";
+      const covered = D.first >= D.target;
+      const when=covered?"Цель покрыта стартовым взносом":"Расчётный срок до цели";
       text(when,m,phone?211:246,phone?12:14,false,C.muted);
       text(D.g?upper(goalDate):"Больше 40 лет",m,phone?234:268,phone?23:27,true,C.ink,"left",phone?188:444);
-      if(D.g)text(duration(D.g),m,phone?266:305,phone?12:14,false,C.muted,"left",phone?180:450);
+      if(D.g)text(covered?"В первый месяц":duration(D.g),m,phone?266:305,phone?12:14,false,C.muted,"left",phone?180:450);
       else para("Попробуйте увеличить взнос или снизить цель.",m,phone?271:305,phone?160:450,12);
       if(phone) {
         text("Взнос в месяц",m,327,12,false,C.muted);
@@ -202,7 +203,7 @@
         else text(label,x,y,phone?11.8:12,false,C.muted);
         text(v,x,y+20,phone?23:24,true,i===facts.length-1?C.blue:C.navy,"left",phone?W:W/3-24);
       });
-      const reason=D.now15?"Расчёт на 15 лет предполагает, что вы продолжаете копить и не оформляете выплаты.":!D.g||D.g>monthCount?
+      const reason=covered?"Для цели достаточно стартового взноса. В прогнозе учтены и ежемесячные взносы. Срок выплат зависит от условий договора.":D.now15?"Расчёт на 15 лет предполагает, что вы продолжаете копить и не оформляете выплаты.":!D.g||D.g>monthCount?
         "К дате обращения за выплатами цель ещё не достигнута. Расчёт до цели предполагает, что вы продолжаете копить.":
         "Достижение цели само по себе не даёт права получить всю сумму. Для выплат важны возраст и срок договора.";
       const t=phone?570:453;
@@ -221,7 +222,7 @@
         ["growth","Доход фонда","inc",2]
       ];
       const first=D.g?S:A, compare=!!D.g && D.g!==monthCount;
-      const label=D.g?"При достижении цели":"На конец расчёта";
+      const label=D.first>=D.target?"В конце первого месяца":D.g?"При достижении цели":"На конец расчёта";
       const at=D.g?goalDate:cut;
       const top=phone?121:126, b=phone?W:310;
       rr(m,top,b,phone?114:288,19,C.paper);
@@ -233,7 +234,7 @@
       const share=(Math.round(first.contrib/first.value*1000)/10).toString().replace(".",",");
       if(!phone){
         text(share+" %",x,top+182,34,true,C.navy);
-        para("от расчётной суммы внесёте вы. Остальное добавят другие источники.",x,top+227,b-42,11.4);
+        para("от расчётной суммы составят ваши личные взносы.",x,top+227,b-42,11.4);
       }
       const tx=phone?m:m+344,bw=R-tx,sy=phone?259:top+4;
       const cols=compare?2:1,colW=phone?92:118;
@@ -258,7 +259,7 @@
         if(compare)end(money(A[id]),R,yy,size,true,C.navy,colW-7);
       });
       const tax=D.reinvest?"Вычет учтён, если вы сами внесёте его на счёт.":"Возврат налога в накоплениях не учтён.";
-      const why=!D.g?"При текущем взносе цель выходит за пределы 40 лет.":D.g>monthCount?
+      const why=D.first>=D.target?"В первом месяце учтены стартовый и ежемесячный взносы.":!D.g?"При текущем взносе цель выходит за пределы 40 лет.":D.g>monthCount?
         "Дата цели позже конца расчёта. Чтобы её достичь, нужно продолжить взносы.":"Взнос за последний месяц учтён целиком, поэтому итог может превысить цель.";
       const summary=phone?share+" % суммы составят ваши взносы. "+tax+" "+why:why+" "+tax+" Суммы округлены до рубля.";
       para(summary,m,phone?494:439,W,phone?11.3:11.5,C.muted);
@@ -267,8 +268,7 @@
       const step=D.stepMonths, short=step<12, Y=short?D.checkpoints:D.years, n=Y.length;
       const title=({1:"По месяцам",3:"Каждые три месяца",6:"Каждые полгода",12:"Накопления по годам"})[step];
       const bottom=page(title,[1]);
-      const summary=short?"Взносы и итог на счёте с начала накоплений. Последний месяц расчёта — "+cut+".":
-        "Итоги с начала накоплений на конец декабря. Последний месяц расчёта — "+cut+".";
+      const summary=(short?"Взносы и сумма на счёте с начала накоплений.":"Итоги на конец каждого календарного года.")+" Расчёт по "+cut+" года включительно.";
       para(summary,m,phone?115:113,W,phone?11.3:11.5);
       const top=phone?159:154, tx=phone?m:m+390, tableW=R-tx;
       const targetIndex=Y.findIndex(a=>a.v>=D.target);
@@ -309,7 +309,9 @@
         const dt=(row.date||String(row.y)).split(" ");
         const period=short||dt.length===2&&dt[0]!=="декабрь"?dateFor(row.months):String(row.y);
         text(period,tx,t,10.6,isGoal||isLast,C.navy,"left",58);
-        if(phone){
+        if(phone&&isGoal){
+          text("Цель",tx+64,t,9.5,true,C.navy,"left",v1-tx-156);
+        }else if(phone){
           const width=v1-tx-155;
           rect(tx+62,t+2,width,6,C.line);
           rect(tx+62,t+2,width*row.v/A.value,6,isGoal?C.orange:C.blue);
@@ -391,7 +393,9 @@
       const steps=[
         ["Проверьте условия договора","Войдите через Госуслуги и проверьте данные в анкете перед подписанием."],
         ["Сделайте первый взнос",money(D.monthly+D.first)+(D.first?" с учётом стартовой суммы":" в первый месяц")+". Дальше по "+money(D.monthly)+" в месяц."],
-        ["Проверьте зачисление","Убедитесь в личном кабинете, что деньги поступили. При желании подключите автоплатёж."]
+        ["Проверьте зачисление",D.startMonth===11 && D.daysLeft<=7
+          ? "Проверьте дату в личном кабинете. Если деньги поступят в январе, расчёт изменится."
+          : "Убедитесь в личном кабинете, что деньги поступили. При желании подключите автоплатёж."]
       ];
       steps.forEach(([label,txt],i)=>{
         const y=top+i*(phone?76:86),cx=m+(phone?13:15);

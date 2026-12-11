@@ -496,7 +496,7 @@ html { --m-header:76px; scroll-padding-top:calc(var(--m-header) + 12px); }
             <label class="gf-calc__label" for="hOwn">Сколько готовы откладывать в&nbsp;месяц?</label>
             <span class="gf-calc__field">
               <input class="gf-calc__value" id="hOwn" type="text" inputmode="numeric" autocomplete="off" value="5 000 ₽" aria-label="Взнос в месяц, рублей">
-              <input class="gf-calc__range" type="range" id="hMonthly" min="1000" max="50000" step="500" value="5000" aria-label="Взнос в месяц, ползунок">
+              <input class="gf-calc__range" type="range" id="hMonthly" min="500" max="50000" step="100" value="5000" aria-label="Взнос в месяц, ползунок">
             </span>
           </div>
           <div class="gf-segmented m-fit" id="hPresets" role="group" aria-label="Быстрый выбор взноса">
@@ -565,7 +565,7 @@ html { --m-header:76px; scroll-padding-top:calc(var(--m-header) + 12px); }
             <label class="gf-calc__label" for="monthlyNum">Взнос в&nbsp;месяц</label>
             <span class="gf-calc__field">
               <input class="gf-calc__value" id="monthlyNum" type="text" inputmode="numeric" autocomplete="off" value="5 000 ₽" aria-label="Взнос в месяц, рублей">
-              <input class="gf-calc__range" type="range" id="monthly" min="1000" max="50000" step="500" value="5000" aria-label="Взнос в месяц, ползунок">
+              <input class="gf-calc__range" type="range" id="monthly" min="500" max="50000" step="100" value="5000" aria-label="Взнос в месяц, ползунок">
             </span>
           </div>
           <div class="gf-segmented m-fit" id="presetSeg" role="group" aria-label="Быстрый выбор взноса">
@@ -686,7 +686,7 @@ html { --m-header:76px; scroll-padding-top:calc(var(--m-header) + 12px); }
             </div>
           </div>
           <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=calc&amp;utm_campaign=pds_million_v19" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc">Оформить через Госуслуги</a>
-          <div class="m-center"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="calc"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе до&nbsp;31&nbsp;декабря</button></div>
+          <div class="m-center"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="calc"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе</button></div>
         </div>
         <a class="gf-caption" href="#legal">Условия и допущения расчёта</a>
       </div>
@@ -724,7 +724,7 @@ html { --m-header:76px; scroll-padding-top:calc(var(--m-header) + 12px); }
       <div class="gf-stack gf-stack--8">
         <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v19" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
         <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M12 17v-6" /><path d="M9.5 14.5l2.5 2.5l2.5 -2.5" /></svg><span class="pdf-t">Скачать план в&nbsp;PDF</span></button>
-        <div class="m-center"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе до&nbsp;31&nbsp;декабря</button></div>
+        <div class="m-center"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе</button></div>
       </div>
     </div>
   </section>
@@ -915,7 +915,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   var MONTHS_G = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   var now = new Date(), startYear = now.getFullYear(), startMonth = now.getMonth();
   function updateDeadline() {
-    if (startYear !== 2026) $$("[data-year-2026]").forEach(function (item) { item.remove(); });
+    $$("[data-year-2026]").forEach(function (item) {
+      if (!item.dataset.original) item.dataset.original = item.textContent;
+      var late = now.getMonth() === 11 && now.getDate() >= 25;
+      item.textContent = late
+        ? "Расчёт предполагает зачисление взноса в декабре. Если деньги поступят в январе, сумма господдержки и вычета может измениться. "
+        : now.getFullYear() === 2026 ? item.dataset.original : "";
+    });
   }
   updateDeadline();
   function calDate(i, form) { var cal = startMonth + i; var arr = form === "d" ? MONTHS_D : form === "g" ? MONTHS_G : form === "p" ? MONTHS_P : MONTHS_N; return arr[cal % 12] + " " + (startYear + Math.floor(cal / 12)); }
@@ -1152,11 +1158,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   function payout() { var payAge = state.sex === "m" ? 60 : 55, byAge = Math.max(0, (payAge - state.age) * 12), m = Math.min(180, byAge); return { m: m, payAge: payAge, basis: byAge <= 0 ? "now" : (byAge < 180 ? "age" : "15y") }; }
 
    
-  function yrsCeil(months) {
+  function exactTerm(months) {
     if (months == null) return "больше 40 лет";
     if (months < 12) return months + NB + plural(months, ["месяц", "месяца", "месяцев"]);
-    var y = Math.ceil(months / 12);
-    return y + NB + plural(y, ["год", "года", "лет"]);
+    var y = Math.floor(months / 12), m = months % 12;
+    return y + NB + plural(y, ["год", "года", "лет"]) + (m ? " " + m + NB + "мес." : "");
   }
   function halfTxt(months) { if (months < 12) return months + NB + plural(months, ["месяц", "месяца", "месяцев"]); return halfYears(months); }
 
@@ -1168,18 +1174,20 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     if (!dedOk) p.reinvest = false;
     if (state.mode === "term") { p.monthly = requiredMonthly(p, state.years * 12); }
     var sim = CALC.simulate(p), g = sim.goalMonths, gw = withoutGoal(p);
-    var goalTxt = rub(p.target);
+    var goalTxt = rub(p.target), covered = p.first >= p.target;
+    var termHint = covered ? "Для цели достаточно стартового взноса."
+      : "Вы выбрали " + exactTerm(state.years * 12) + (g ? ". По расчёту цель достижима в " + calDate(g - 1, "p") + "." : ".");
     if (state.mode === "term") {
        
-      ui.resLabel.textContent = "Взнос в месяц, чтобы накопить " + goalTxt;
+      ui.resLabel.textContent = covered ? "Взнос в месяц для прогноза" : "Взнос в месяц, чтобы накопить " + goalTxt;
       ui.termNum.textContent = fmt(p.monthly); ui.termUnit.textContent = "₽";
-      ui.termSub.textContent = "копить " + state.years + NB + plural(state.years, ["год", "года", "лет"]) + (g ? ", ориентир: " + calDate(g - 1) : "");
+      ui.termSub.textContent = termHint;
     } else {
       ui.resLabel.textContent = "Расчётный срок до цели " + goalTxt;
        
       var ap = g ? (g < 12 ? halfTxt(g).replace(NB, " ") : Math.floor(g / 12) + " " + plural(Math.floor(g / 12), ["год", "года", "лет"]) + (g % 12 ? " " + (g % 12) + NB + "мес." : "")) : "40+ лет", sp = ap.indexOf(" ");
       ui.termNum.textContent = ap.slice(0, sp); ui.termUnit.textContent = ap.slice(sp + 1);
-      ui.termSub.textContent = g ? "ориентир: " + calDate(g - 1) : "при таком взносе";
+      ui.termSub.textContent = covered ? termHint : g ? "ориентир: " + calDate(g - 1) : "при таком взносе";
     }
     var poVal = null;
     if (po.basis === "now") { ui.payNum.textContent = "уже"; ui.payUnit.textContent = "доступны"; ui.paySub.textContent = "по возрасту, с " + po.payAge + " лет"; }
@@ -1195,7 +1203,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     numTo(nums.c, hg.contrib); numTo(nums.g, hg.cofin); numTo(nums.d, hg.dedRe); numTo(nums.i, gInc);
     $("#bdHead").textContent = "Состав накоплений на " + calDate(g ? g - 1 : pm - 1) + " · " + rub(hg.value);
     $("#bAdd").textContent = "+ " + rub(gAdd) + " сверх ваших взносов";
-    $("#calcProjection").textContent = "При взносе " + rub(p.monthly) + " в месяц за " + (pm / 12) + NB + plural(pm / 12, ["год","года","лет"]) + " можно накопить около " + rub(hp.value) + ".";
+    var deposit = p.first ? "Если внести " + rub(p.first) + " на старте и ещё по " : "Если вносить по ";
+    $("#calcProjection").textContent = deposit + rub(p.monthly) + " в месяц, за " + exactTerm(pm) + " можно накопить около " + rub(hp.value) + ".";
     $("#payExplain").textContent = po.basis === "now" ? "Расчёт предполагает, что вы продолжаете копить и пока не обращаетесь за выплатами."
       : g && g <= pm ? "Достичь цели и получить право на выплаты можно в разное время."
       : "К этой дате накоплений ещё не хватит для цели. Можно увеличить взнос или продолжить копить.";
@@ -1210,7 +1219,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     var p = exParams(state.monthly), sim = CALC.simulate(p), g = sim.goalMonths, gw = withoutGoal(p);
     var h = g ? sim.hist[g - 1] : sim.hist[sim.hist.length - 1];
     var inc = Math.max(0, h.value - h.contrib - h.cofin - h.dedRe), add = h.value - h.contrib, tot = h.value || 1;
-    var gT = g ? "через " + termRound(g).replace("≈ ", "") : "больше чем через 40 лет";
+    var gT = g ? "через " + exactTerm(g) : "больше чем через 40 лет";
      
      
     var gy = g ? (g < 12 ? g : Math.floor(g / 12)) : 0;
@@ -1232,7 +1241,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
      
     numTo(nums.mkYou, h.contrib); numTo(nums.mkGov, h.cofin); numTo(nums.mkTax, h.dedRe); numTo(nums.mkInc, inc);
     requestAnimationFrame(fitBars);
-    var mbT = $("#mbTitle"); if (mbT) { mbT.textContent = "Миллион " + gT; $("#mbSub").textContent = rub(p.monthly) + " в месяц · до 31 декабря"; }
+    var mbT = $("#mbTitle"); if (mbT) { mbT.textContent = "Миллион " + gT; $("#mbSub").textContent = rub(p.monthly) + " в месяц"; }
   }
    
   function fitBars() {
@@ -1308,7 +1317,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
         var jl = lab(jt, jx, yT - 14, ja, fs, 400, "var(--gf-color-gray-1)");
         if (hit(jl)) { jl.y = yT + fs + 12; if (jl.anc === "middle" && jl.x + jl.w / 2 > Wc - padR) jl.anc = "end"; }
         put(jl);
-        if (gw > g && x2 - x1 > 70) { var gl = lab("на " + halfTxt(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 600, "var(--gf-color-dark-blue)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
+        if (gw > g && x2 - x1 > 70) { var gl = lab("на " + exactTerm(gw - g) + " раньше", (x1 + x2) / 2, yT + fsB + 12, "middle", fsB, 600, "var(--gf-color-dark-blue)"); while (hit(gl) && gl.y < yT + 4 * fsB) gl.y += fs + 6; put(gl); }
       }
     }
     var tl = lab("Цель: " + (T % 100000 ? rub(T) : shortRub(T)), padL + 6, yT - 9, "start", fs, 600, "var(--gf-color-dark)");
@@ -1343,7 +1352,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     var sl = $("#scrubLine", ui.svg); sl.setAttribute("x1", X); sl.setAttribute("x2", X);
     var a = $("#scrubA", ui.svg); a.setAttribute("cx", X); a.setAttribute("cy", Math.max(chartMeta.Y(q.value), chartMeta.top));
     var b = $("#scrubB", ui.svg); b.setAttribute("cx", X); b.setAttribute("cy", Math.max(chartMeta.Y(vb), chartMeta.top));
-    ui.tip.innerHTML = '<span class="gf-callout__head"><span class="gf-callout__title">' + rub(q.value) + '</span><span class="gf-callout__caption">' + calDate(i) + " · " + termRound(i + 1) + '</span></span><span class="gf-callout__text">в копилке: ' + rub(vb) + '</span>';
+    ui.tip.innerHTML = '<span class="gf-callout__head"><span class="gf-callout__title">' + rub(q.value) + '</span><span class="gf-callout__caption">' + calDate(i) + " · " + exactTerm(i + 1) + '</span></span><span class="gf-callout__text">в копилке: ' + rub(vb) + '</span>';
     var px = X / chartMeta.Wc * r.width;
     var tipWidth = ui.tip.offsetWidth;
     var tipLeft = px + tipWidth + 14 <= r.width ? px + 14 : px - tipWidth - 14;
@@ -1550,7 +1559,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     flushPlan();
     var L = last;
     var summary = L.g ? "Цель " + rub(L.p.target) + " достижима по расчёту в " + calDate(L.g - 1, "p") + "."
-      : "За 40 лет цель " + rub(L.p.target) + " не достигнута. К " + calDate(L.pm, "d") + " расчётная сумма — " + rub(L.hp.value) + ".";
+      : "За 40 лет цель " + rub(L.p.target) + " не достигнута. К концу " + calDate(L.pm - 1, "g") + " расчётная сумма — " + rub(L.hp.value) + ".";
     return "Мой план ПДС — по " + rub(L.p.monthly) + " в месяц" + (L.p.first ? ", дополнительно на старте " + rub(L.p.first) : "") + ".\n" +
       summary + " Личные взносы к этому сроку — " + rub(L.h.contrib) + ".\n" +
       "Важна дата зачисления взноса в фонд. Уточните срок банковского перевода.\n" +
@@ -1568,6 +1577,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   })();
   function refreshDate() {
     now = new Date();
+    updateDeadline();
     if (now.getFullYear() === startYear && now.getMonth() === startMonth) return;
     startYear = now.getFullYear();
     startMonth = now.getMonth();
@@ -1582,6 +1592,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     if (d.getTime() - now.getTime() < 3 * 864e5) d = new Date(startYear, now.getMonth(), now.getDate() + 1, 10);
     var lastMorning = new Date(startYear, 11, 31, 10);
     if (d > lastMorning) d = now < lastMorning ? lastMorning : new Date(Math.ceil((now.getTime() + 5 * 6e4) / 6e4) * 6e4);
+    if (d.getFullYear() > startYear) d = new Date(startYear + 1, 0, 1, 10);
     return d;
   }
   var MONTHS_R = MONTHS_G, reminder;
@@ -1672,7 +1683,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     });
   }
   function planData() {
-    refreshDate(); updateDeadline(); flushPlan();
+    refreshDate(); flushPlan();
     var L = last, p = L.p, hp = L.hp, po = L.po, g = L.g, pm = L.pm, sim = L.sim, V = hp.value;
     var end = new Date(startYear, 11, 31, 23, 59, 59), dl = Math.max(0, Math.ceil((end - Date.now()) / 864e5));
     var incomeTxt = { "1": "доход до 80 тыс. ₽ включительно", "0.5": "доход свыше 80 тыс. и до 150 тыс. ₽ включительно", "0.25": "доход свыше 150 тыс. ₽" }[String(state.k)] || "";
