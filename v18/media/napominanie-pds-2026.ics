@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GAZFOND PN//PDS//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pds-remind-2026@gazfond-pn.ru
+DTSTAMP:20261006T000000Z
+DTSTART:20261224T100000
+DTEND:20261224T103000
+SUMMARY:Проверить зачисление личного взноса в ПДС
+DESCRIPTION:Для учёта взноса за 2026 год фонд рекомендует внести его до 25 декабря.
+URL:https://million.gazfond-pn.com/v17/
+BEGIN:VALARM
+TRIGGER:-PT0M
+ACTION:DISPLAY
+DESCRIPTION:Взнос в ПДС до 31 декабря
+END:VALARM
+END:VEVENT
+END:VCALENDAR
