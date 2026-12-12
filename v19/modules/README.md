@@ -21,7 +21,7 @@
 ## Что настроить перед публикацией
 
 1. `hero-calc/index.html`: `PLAN_URL` — куда ведёт «Рассчитать свой план». Сейчас `https://million.gazfond-pn.com/v19/#calc`, можно указать адрес модуля `plan-calc`.
-2. `plan-calc/index.html`: `PAGE_URL` — адрес, который попадает в напоминание в календаре. Сейчас `https://million.gazfond-pn.com/v19/`.
+2. `plan-calc/index.html`: `PAGE_URL` — адрес, который попадает в напоминание в календаре. Сейчас `https://million.gazfond-pn.com/v19/#calc`.
 3. В обоих файлах `METRIKA_ID` — номер счётчика Яндекс Метрики; код счётчика вставить в `<head>`. Цели те же, что на лендинге, плюс `widget_hero_view`.
 4. `plan-calc/index.html`: `COUNTER_URL` — адрес счётчика реальных расчётов (см. `counter/README.md` лендинга). Пока поле пустое, ничего не отправляется.
 
