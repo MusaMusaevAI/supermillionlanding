@@ -60,6 +60,9 @@ def open_page(browser, module='', mobile=False, changed=None, test_id=False, dat
         page.locator('.__gf-cookies-notification button').click()
         assert page.locator('.m-estimate, a[href="#legal"].gf-caption').count() == 0
         assert page.locator('#legal .plan-note').count() == 6
+        ratios = page.locator('.m-ratio span')
+        assert ratios.all_text_contents() == [f'1 ₽ : {d} ₽' for d in (1, 2, 4)]
+        assert ratios.evaluate_all('items => items.every(el => el.scrollWidth <= el.clientWidth)')
     assert page.locator('#legal').count() == 1
     assert not page.errors, page.errors
     return page
@@ -159,6 +162,7 @@ def example(browser, mobile, initial):
     total = money(sum(components))
     expect(page.locator('#bdTotal')).to_have_text(total)
     pages = check_pdf(download(page, '[data-pdf]:visible'), mobile, '')
+    assert '1 ₽ : 2 ₽' in pages[1]
     assert month in pages[0] and count in pages[1]
     assert all(total in pages[i] for i in (0, 1, 3))
     assert all(money(x) in pages[1] for x in components)
@@ -182,6 +186,8 @@ def edge(browser, *, mobile, age, goal, monthly, expected, date='2026-12-15', in
     if mobile:
         page.locator('#calcGo').click()
     pages = check_pdf(download(page, '[data-pdf]:visible'), mobile, '')
+    if tier in ('1', '0.25'):
+        assert ('1 ₽ : 1 ₽' if tier == '1' else '1 ₽ : 4 ₽') in pages[1]
     assert expected in ' '.join(pages), pages[0]
     assert 'Первый миллион' not in pages[3]
     assert not page.errors, page.errors

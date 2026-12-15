@@ -48,7 +48,7 @@ const buildPlanPdf = (function () {
     const date = D.calDate, goalDate = date(n - 1), eligible = D.po.basis === "now";
     const income = D.k === 1 ? "до 80 000 ₽ включительно" :
       D.k === 0.5 ? "свыше 80 000 до 150 000 ₽ включительно" : "свыше 150 000 ₽";
-    const share = D.k === 1 ? "1 ₽ на каждый рубль" : "1 ₽ на каждые " + 1 / D.k + " ₽";
+    const share = rub(1) + NB + ":" + NB + rub(1 / D.k);
     const payments = count => count + NB + D.plural(count, ["платёж", "платежа", "платежей"]);
     function duration(months) {
       const years = Math.floor(months / 12), rest = months % 12;
@@ -162,7 +162,7 @@ const buildPlanPdf = (function () {
           "В этом месяце сумма достигнет цели.");
       const items = [
         ["Ваши взносы", payments(n) + " по " + monthly + (D.first ? " и ещё " + rub(D.first) + " на старте" : ""), own, C.ink2],
-        ["Господдержка", gov ? share + " взносов, до 36 000 ₽ в год" : "К этой дате ещё нет поступлений", gov, C.blue],
+        ["Господдержка", gov ? share + ", до 36 000 ₽ в год" : "К этой дате ещё нет поступлений", gov, C.blue],
         ["Возврат НДФЛ", D.reinvest ? tax ? "Вы снова вносите возвращённый налог" : "К этой дате ещё нет возврата" :
           "Возврат на счёт в расчёт не включён", tax, C.sky],
         ["Доход от фонда", "В расчёте принята доходность " + rate + " годовых", earned, "#6ADCF5"]
