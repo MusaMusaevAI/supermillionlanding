@@ -118,8 +118,14 @@ const buildPlanPdf = (function () {
       else art("goal", right - 280, 91, 280);
       text("Ваша цель в ПДС", m, size(113, 262), size(21, 17), true, C.ink2);
       label(target, m - 2, size(153, 295), l, size(77, 54), true, C.blue);
-      text(reached ? "Когда вы достигнете цели" : "За 40 лет цель не достигнута",
-        m, size(266, 380), size(16, 14), false, C.muted);
+      const covered = D.first >= D.target;
+      const late = D.requestedMonths && n > D.requestedMonths;
+      const early = D.requestedMonths && n < D.requestedMonths;
+      const timing = !reached ? "За 40 лет цель не достигнута" :
+        covered ? "Стартовый взнос уже покрывает цель" :
+        late ? "Цель достижима позже выбранного срока" :
+        early ? "Цель достижима раньше выбранного срока" : "Когда вы достигнете цели";
+      label(timing, m, size(266, 380), l, size(16, 14), false, C.muted);
       label(reached ? titleCase(goalDate) : "Не хватает " + rub(D.target - total),
         m, size(294, 404), l, size(37, 29), true);
       const rows = [
@@ -145,8 +151,11 @@ const buildPlanPdf = (function () {
       }
       const y = size(512, 677);
       box(m, y, W, size(52, 72), 12, C.card);
-      const summary = reached ? "С " + date(0, "g") + " года — " + payments(n) + ". По расчёту накопится " + rub(total) + "." :
-        "По плану получится " + rub(total) + ". Увеличьте взнос или пересмотрите цель.";
+      const summary = !reached ? "По плану получится " + rub(total) + ". Увеличьте взнос или пересмотрите цель." :
+        covered ? "С учётом первого ежемесячного взноса и дохода на счёте будет " + rub(total) + "." :
+        late ? "За " + duration(D.requestedMonths) + " цель не достигнута. При максимальном взносе за " +
+          payments(n) + " накопится " + rub(total) + "." :
+        "С " + date(0, "g") + " года — " + payments(n) + ". По расчёту накопится " + rub(total) + ".";
       paragraph(summary, m + 16, y + size(17, 12), W - 32, size(13, 12), C.ink2, true);
     }
 

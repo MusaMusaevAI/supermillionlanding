@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-E9rdHT82i53oJDKcPb13pbSH1sWalgdFKCoKAGzv1K9bOLSwK/c1HbBQccxup/rG'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-s6YsNrULcxlb/Pilw2xG/Y9LsTsJDCJ4sBMad+O7I9DPDqUEfhJ43RVMHO/h2n5y'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
@@ -899,7 +899,7 @@ html {
 })();
 </script>
 
-<script src="export-guard.js" integrity="sha384-cEK8+SPrUfwzSopUHgUAveSHtxLgpnxt6VMqp24KK7/J5mIfd22FZfVUu27W09uO" data-profile="landing"></script>
+<script src="export-guard.js" integrity="sha384-PKYgNfq6vtIPhdPyuE7I82QHocLxVm1/jh2pzKZhNlmC6ZHnUEcSghfwYERwwwS0" data-profile="landing"></script>
 <script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
@@ -981,9 +981,20 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   var MONTHS_P = ["январе", "феврале", "марте", "апреле", "мае", "июне", "июле", "августе", "сентябре", "октябре", "ноябре", "декабре"];
   var MONTHS_D = ["январю", "февралю", "марту", "апрелю", "маю", "июню", "июлю", "августу", "сентябрю", "октябрю", "ноябрю", "декабрю"];
   var MONTHS_G = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
-  var now = new Date(), startYear = now.getFullYear(), startMonth = now.getMonth();
-  function calDate(i, form) { var cal = startMonth + i; var arr = form === "d" ? MONTHS_D : form === "g" ? MONTHS_G : form === "p" ? MONTHS_P : MONTHS_N; return arr[cal % 12] + " " + (startYear + Math.floor(cal / 12)); }
-  function calYear(i) { return startYear + Math.floor((startMonth + i) / 12); }
+  var startYear, startMonth, calDate, calYear;
+  // Если во время загрузки PDF сменится месяц, у плана останется свой календарь.
+  function setCalendar(date) {
+    var year = date.getFullYear(), month = date.getMonth();
+    startYear = year;
+    startMonth = month;
+    calYear = function (i) { return year + Math.floor((month + i) / 12); };
+    calDate = function (i, form) {
+      var arr = form === "d" ? MONTHS_D : form === "g" ? MONTHS_G : form === "p" ? MONTHS_P : MONTHS_N;
+      var cal = month + i;
+      return arr[cal % 12] + " " + (year + Math.floor(cal / 12));
+    };
+  }
+  setCalendar(new Date());
   $$("[data-year]").forEach(function (el) { el.textContent = startYear; });
 
   doc.addEventListener("touchstart", function () {}, { passive: true });
@@ -1159,11 +1170,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       ui.resLabel.textContent = "Взнос в месяц для цели " + goalTxt;
       ui.termNum.textContent = fmt(p.monthly); ui.termUnit.textContent = "₽";
       var period = state.years + NB + plural(state.years, ["год", "года", "лет"]);
-      if (g && g <= state.years * 12) {
-        ui.termSub.textContent = "копить " + period + ", ориентир: " + calDate(g - 1);
-      } else {
+      if (p.first >= p.target) {
+        ui.resLabel.textContent = "Минимальный взнос в месяц в калькуляторе";
+        ui.termSub.textContent = "Стартовый взнос уже покрывает цель.";
+      } else if (!g || g > state.years * 12) {
         ui.resLabel.textContent = "Максимальный взнос в месяц в калькуляторе";
-        ui.termSub.textContent = "За " + period + " цель не достигается. Увеличьте срок или уменьшите цель.";
+        ui.termSub.textContent = "За " + period + " цель не достигается. " +
+          (g ? "Ориентир — " + calDate(g - 1) + "." : "Увеличьте срок или уменьшите цель.");
+      } else {
+        ui.termSub.textContent = (g < state.years * 12 ? "Раньше срока — " : "Ориентир — ") + calDate(g - 1);
       }
     } else {
       ui.resLabel.textContent = "Срок до цели " + goalTxt;
@@ -1453,6 +1468,21 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     return lines.join("\n");
   }
 
+  function updateMonth(date) {
+    $("#recommendation2026").hidden = date.getFullYear() !== 2026;
+    var yearEnd = date.getMonth() >= 10;
+    $("#seasonTitle").textContent = yearEnd ? "Взнос до конца года" : "Первый взнос";
+    $("#seasonText").textContent = yearEnd
+      ? "Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря."
+      : "Выберите удобную сумму и настройте автоплатёж на день после зарплаты.";
+    $("#seasonImage").src = "kit/assets/3d/primary/" + (yearEnd ? "hourglass" : "safe") + ".webp";
+    if (startMonth === date.getMonth() && startYear === date.getFullYear()) return;
+    setCalendar(date);
+    state.startMonth = startMonth;
+    $$("[data-year], .yr").forEach(function (el) { el.textContent = startYear; });
+    schedule(false);
+  }
+
   function exportFailed(btn) {
     say("Не удалось проверить файл. Обновите страницу и попробуйте ещё раз.", btn);
   }
@@ -1462,22 +1492,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     state: state,
     failed: exportFailed,
     plan: reminderPlan,
-    monthChanged: function (date) {
-      $("#recommendation2026").hidden = date.getFullYear() !== 2026;
-      var yearEnd = date.getMonth() >= 10;
-      $("#seasonTitle").textContent = yearEnd ? "Взнос до конца года" : "Первый взнос";
-      $("#seasonText").textContent = yearEnd
-        ? "Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря."
-        : "Выберите удобную сумму и настройте автоплатёж на день после зарплаты.";
-      $("#seasonImage").src = "kit/assets/3d/primary/" + (yearEnd ? "hourglass" : "safe") + ".webp";
-      if (startMonth === date.getMonth() && startYear === date.getFullYear()) return;
-      now = date;
-      startYear = now.getFullYear();
-      startMonth = now.getMonth();
-      state.startMonth = startMonth;
-      $$("[data-year], .yr").forEach(function (el) { el.textContent = startYear; });
-      schedule(false);
-    },
+    monthChanged: updateMonth,
     downloaded: function (btn) {
       track("remind_calendar", { pos: btn.getAttribute("data-pos"), cal: "ics" });
       haptic(10);
@@ -1487,12 +1502,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
 
   // Один помесячный расчёт для графика, цели и прогноза в PDF.
   function planData() {
+    var now = new Date();
+    if (now.getMonth() !== startMonth || now.getFullYear() !== startYear) updateMonth(now);
     render(false);
     var p = last.p;
     return {
       monthly: p.monthly, first: p.first, target: p.target, k: p.k, reinvest: p.reinvest,
       age: state.age, sex: state.sex, rate: CALC.RATE, startYear: startYear, startMonth: startMonth,
       dateTxt: now.getDate() + " " + MONTHS_G[now.getMonth()] + " " + now.getFullYear(),
+      requestedMonths: state.mode === "term" ? state.years * 12 : null,
       g: last.g, without: last.gw, po: last.po, pm: last.pm,
       hist: last.sim.hist, rub: rub, plural: plural, calDate: calDate, calYear: calYear
     };
