@@ -115,7 +115,7 @@ ul.m-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1
 .m-bd-total { flex-wrap:wrap; gap:4px 12px; color:var(--gf-color-dark-blue); }
 .m-bd-total h3 { font:600 19px/1.25 var(--gf-font-display); }
 .m-bd-total strong { font:700 26px/1.12 var(--gf-font-display); }
-.m-composition { display:flex; overflow:hidden; border-radius:5px; height:14px; }
+.m-composition { display:flex; overflow:hidden; border-radius:var(--gf-radius-micro); height:var(--gf-space-800); }
 .m-extra { background:var(--gf-fill-1); border-radius:16px; display:grid; gap:10px; margin-inline:-16px; padding:16px; }
 .m-extra > :first-child { color:var(--gf-color-blue-primary); font-weight:600; padding-bottom:12px; border-bottom:1px solid #DCE1F7; }
 .m-extra > :not(:first-child) { font-size:14px; color:#424A67; }
@@ -126,6 +126,7 @@ ul.m-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1
   ul.m-legend { font-size:13px; line-height:1.3; gap:12px; }
   .m-legend li { align-items:flex-start; gap:6px; }
   .m-legend i { width:18px; margin-top:7px; }
+  .m-composition { height:var(--gf-space-600); }
   .m-extra { margin-inline:-8px; padding:14px 8px; }
   .m-bd-line { font-size:14px; gap:8px; }
   .m-bd-line .m-dot { margin-right:5px; width:8px; height:8px; }
