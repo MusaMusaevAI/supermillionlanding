@@ -58,6 +58,7 @@ const buildPlanPdf = (function () {
       return parts.join(" и ");
     }
     const titleCase = text => text[0].toUpperCase() + text.slice(1);
+    const milestone = titleCase(goalDate) + " — " + rub(total);
     const size = (desktop, mobile) => phone ? mobile : desktop;
 
     // Суммы, даты и короткие предлоги не разрываются при переносе.
@@ -144,8 +145,7 @@ const buildPlanPdf = (function () {
       }
       const y = size(512, 677);
       box(m, y, W, size(52, 72), 12, C.card);
-      const summary = reached ? "За " + duration(n) + " по плану накопится " + rub(total) +
-        ". Первый взнос — в " + date(0, "p") + " года." :
+      const summary = reached ? "С " + date(0, "g") + " года — " + payments(n) + ". По расчёту накопится " + rub(total) + "." :
         "По плану получится " + rub(total) + ". Увеличьте взнос или пересмотрите цель.";
       paragraph(summary, m + 16, y + size(17, 12), W - 32, size(13, 12), C.ink2, true);
     }
@@ -200,8 +200,7 @@ const buildPlanPdf = (function () {
       const inFirstYear = D.hist[Math.min(n, untilYearEnd) - 1].contrib;
       const firstGov = D.hist[untilYearEnd + 6].cofin;
       const firstTax = D.hist[untilYearEnd + 3].dedRe;
-      const intro = reached ? target + " к " + date(n - 1, "d") + " года" :
-        "Взносы и льготы в начале накоплений";
+      const intro = reached ? milestone : "За 40 лет — " + rub(total) + ". Цель не достигнута.";
       label(intro, m, size(144, 128), size(W - 108, W), size(15, 13), false, C.muted);
       const steps = [
         ["Заключите договор", first,
@@ -238,56 +237,57 @@ const buildPlanPdf = (function () {
       });
       const y = size(488, 651), earlier = reached && D.without > n && D.without <= D.hist.length;
       const benefit = earlier ? "С ПДС на " + duration(D.without - n) + " раньше" : "Сверх ваших взносов — " + rub(total - own);
-      const detail = earlier ? "При тех же взносах в копилке без процентов будет " + target +
-        " в " + date(D.without - 1, "p") + " года." :
-        "При тех же взносах без процентов и поддержки к " + date(n - 1, "d") + " года у вас будет " + rub(own) + ".";
+      const detail = earlier ? "В копилке без процентов вы достигнете цели в " + date(D.without - 1, "p") +
+        " года. К этому моменту вы внесёте " + rub(D.hist[D.without - 1].contrib) + "." :
+        "При тех же взносах без процентов и поддержки к концу " + date(n - 1, "g") + " года у вас будет " + rub(own) + ".";
       box(m, y, W, size(78, 105), 13, C.card);
       label(benefit, m + 16, y + 14, W - 32, size(20, 16), true, C.blue);
       paragraph(detail, m + 16, y + size(44, 40), W - 32, size(13, 12), C.ink2);
     }
 
-    // 4. Для года достижения цели в таблице показываем именно этот месяц.
-    // Дату права на выплаты считаем с начала договора, после последнего взноса.
+    // 4. Право на выплаты не останавливает взносы до цели. Если цель достигнута
+    // раньше, показываем и отдельный прогноз при продолжении взносов.
     function timeline() {
-      const shortTerm = D.pm < 60;
-      heading(eligible ? "Если продолжать копить" : shortTerm ? "Накопления до выплат" : "Год за годом до выплат", "map");
-      const goalHere = reached && n <= D.pm;
-      const end = D.pm - 1, finalValue = rub(D.V);
+      const months = Math.max(n, D.pm), end = months - 1;
+      const continuation = months > n;
+      const shortTerm = months < 60;
+      const yearStep = Math.max(1, Math.ceil((D.calYear(end) - D.startYear) / 15));
+      const title = !reached ? "Прогноз на 40 лет" :
+        !continuation ? (shortTerm || yearStep > 1 ? "Как вы достигнете цели" : "Год за годом до цели") :
+        eligible ? "Если продолжать копить" : shortTerm ? "Накопления до выплат" : "Год за годом до выплат";
+      heading(title, "map");
       const rows = [];
-      // На коротких сроках даём промежуточные точки каждые три или шесть месяцев.
-      const checkpoints = new Set([end]);
+      const checkpoints = new Set([n - 1, end]);
       if (shortTerm) {
-        const step = D.pm < 36 ? 3 : 6;
+        const step = months < 36 ? 3 : 6;
         checkpoints.add(0);
         for (let i = step - 1; i < end; i += step) checkpoints.add(i);
-        if (goalHere) checkpoints.add(n - 1);
       } else {
-        for (let i = 11 - D.startMonth; i < end; i += 12) {
-          if (!goalHere || D.calYear(i) !== D.calYear(n - 1)) checkpoints.add(i);
+        // На длинных сроках оставляем место для точных дат цели и прогноза.
+        for (let i = 11 - D.startMonth; i < end; i += 12 * yearStep) {
+          if (D.calYear(i) !== D.calYear(n - 1)) checkpoints.add(i);
         }
-        if (goalHere && n - 1 !== end && D.calYear(n - 1) === D.calYear(end)) {
-          // Если обе даты приходятся на один год, итог останется в заголовке под таблицей.
-          checkpoints.delete(end);
-        }
-        if (goalHere) checkpoints.add(n - 1);
       }
       let prev = 0;
       for (const index of Array.from(checkpoints).sort((a, b) => a - b)) {
-        const year = D.calYear(index), isGoal = goalHere && index === n - 1;
+        const year = D.calYear(index), isGoal = reached && index === n - 1;
         const h = D.hist[index], last = index === end, count = Math.floor(h.value / 1e6);
         let note = "";
         if (isGoal) note = (million ? "Первый миллион" : "Цель достигнута") + " · " + goalDate.split(" ")[0];
-        else if (last) note = "Итог · " + date(end).split(" ")[0];
+        else if (last) note = "Прогноз · " + date(end).split(" ")[0];
         else if (shortTerm) note = titleCase(date(index).split(" ")[0]);
         else if (year === D.startYear) note = "Первые взносы";
         else if (year === D.startYear + 1 && h.cofin) note = "Первая господдержка";
         else if (year === D.startYear + 10 && h.cofin) note = "Последний год поддержки";
         else if (count > Math.floor(prev / 1e6)) note = "Рубеж " + count + " млн ₽";
-        else if (prev < D.target / 2 && h.value >= D.target / 2) note = "Половина цели";
+        else if (prev < D.target / 2 && h.value >= D.target / 2) {
+          note = Math.round(h.value) > D.target / 2 ? "Больше половины цели" : "Половина цели";
+        }
         rows.push({year, note, amount: rub(h.value), isGoal, last});
         prev = h.value;
       }
       const sub = shortTerm ? "Суммы на конец указанных месяцев. Отмечайте пройденные этапы." :
+        yearStep > 1 ? "Суммы на конец отдельных лет. Для выделенных строк указан месяц расчёта." :
         "Суммы на конец года. Для выделенных строк указан месяц расчёта.";
       paragraph(sub, m, size(141, 122), size(W - 112, W), size(13.5, 12));
       const columns = !phone && rows.length > 8 ? 2 : 1;
@@ -314,28 +314,24 @@ const buildPlanPdf = (function () {
       rule(y);
       const when = eligible ? "По возрасту вы уже можете обратиться за периодическими выплатами." :
         D.po.basis === "age" ? "За периодическими выплатами можно обратиться с " + D.po.payAge +
-        " лет. Дата ориентировочная и зависит от вашего дня рождения." :
-        "В вашем случае за выплатами можно обратиться через 15 лет с начала договора. Достижение цели само по себе такого права не даёт.";
-      const extra = D.hist[end].contrib - own;
-      let why;
-      if (goalHere && extra > 0) {
-        const growth = Math.round(D.V) - total - extra;
-        const growthParts = ["доход"];
-        if (D.hist[end].cofin > goal.cofin) growthParts.push("господдержка");
-        if (D.hist[end].dedRe > goal.dedRe) growthParts.push("возврат НДФЛ");
-        const lastSource = growthParts.pop();
-        const growthLabel = growthParts.length ? growthParts.join(", ") + " и " + lastSource : lastSource;
-        why = "После цели вы продолжаете вносить по " + monthly + " в месяц. Это ещё " + rub(extra) +
-          " взносов. " + titleCase(growthLabel) + (growthParts.length ? " добавят " : " добавит ") + rub(growth) + ".";
-      } else if (goalHere) {
-        why = "Цель и конец расчётного периода совпадают. Для назначения выплаты подайте заявление в фонд.";
+        " лет. Точная дата зависит от дня рождения." :
+        "За периодическими выплатами можно обратиться через 15 лет с начала договора, в " + date(D.pm, "p") + " года.";
+      let explanation;
+      if (!reached) {
+        explanation = "До цели не хватает " + rub(D.target - total) + ". Попробуйте увеличить ежемесячный взнос.";
+      } else if (continuation) {
+        const final = D.hist[end], extra = final.contrib - own;
+        const growth = Math.round(final.value) - total - extra;
+        explanation = "Если продолжать вносить по " + monthly + " в месяц, к концу " + date(end, "g") +
+          " года накопится " + rub(final.value) + ". После цели это ещё " + rub(extra) + " взносов и " +
+          rub(growth) + " за счёт дохода" +
+          (final.cofin > goal.cofin || final.dedRe > goal.dedRe ? " и других поступлений." : ".");
       } else {
-        why = (reached ? "Цель ожидается позже, в " + date(n - 1, "p") + " года. " : "") +
-          "План предполагает, что вы продолжите вносить по " + monthly + " в месяц без снятия средств.";
+        explanation = "Взнос за " + goalDate + " года включён в расчёт. Чтобы достичь цели, вносите по " +
+          monthly + " в месяц и не снимайте деньги до этого срока.";
       }
-      label((eligible ? "Через 15 лет" : "К " + date(D.pm, "d") + " года") + " — " + finalValue,
-        m, y + 14, W, size(21, 17), true, C.ink2);
-      paragraph(when + " " + why, m, y + size(45, 43), W, size(13, 12), C.ink2);
+      label(milestone, m, y + 14, W, size(21, 17), true, C.ink2);
+      paragraph(explanation + " " + when, m, y + size(45, 43), W, size(13, 12), C.ink2);
     }
 
     // 5. Выбор способа выплаты отделён от гарантий и условий расторжения.

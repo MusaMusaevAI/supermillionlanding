@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-665RpX6f4q2R5dPBB/02kfe5fRwiKJVlf2T+v3gwpYp54EjlTWCV31pNqkXtfZga'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-E9rdHT82i53oJDKcPb13pbSH1sWalgdFKCoKAGzv1K9bOLSwK/c1HbBQccxup/rG'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
@@ -899,7 +899,7 @@ html {
 })();
 </script>
 
-<script src="export-guard.js" integrity="sha384-32nlvE/fzoFp4jGIBNBXJa2c0gFBejKAni1gniUEwrcjAxVEedNS8vWtxWYG+9R/" data-profile="landing"></script>
+<script src="export-guard.js" integrity="sha384-cEK8+SPrUfwzSopUHgUAveSHtxLgpnxt6VMqp24KK7/J5mIfd22FZfVUu27W09uO" data-profile="landing"></script>
 <script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
@@ -1172,9 +1172,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       ui.termNum.textContent = ap.slice(0, sp); ui.termUnit.textContent = ap.slice(sp + 1);
       ui.termSub.textContent = g ? "ориентир: " + calDate(g - 1) : "при таком взносе";
     }
-    var poVal = null;
     if (po.basis === "now") { ui.payNum.textContent = "уже"; ui.payUnit.textContent = "доступны"; ui.paySub.textContent = "по возрасту, с " + po.payAge + " лет"; }
-    else { var poFull = CALC.simulate(Object.assign({}, p, { maxMonths: po.m })); poVal = poFull.hist[poFull.hist.length - 1].value; ui.payNum.textContent = String(calYear(po.m)); ui.payUnit.textContent = "год"; ui.paySub.textContent = (po.basis === "15y" ? "через 15 лет договора" : "по возрасту, с " + po.payAge + " лет") + ", " + calDate(po.m, "n"); }
+    else { ui.payNum.textContent = String(calYear(po.m)); ui.payUnit.textContent = "год"; ui.paySub.textContent = (po.basis === "15y" ? "через 15 лет договора" : "по возрасту, с " + po.payAge + " лет") + ", " + calDate(po.m, "n"); }
     $(".m-stats").classList.toggle("has-long-number", ui.termNum.textContent.length > 5 || po.basis === "now");
     $("#gapLegend").hidden = !g || gw <= g;
     var hint = $("#resHint");
@@ -1182,16 +1181,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     else hint.hidden = true;
     drawChart(sim, g, gw, p, po, animate);
 
-    var pm = po.basis === "now" ? 180 : po.m, snap = CALC.simulate(Object.assign({}, p, { maxMonths: Math.max(1, pm) })).hist, hp = snap[snap.length - 1];
-
-    var hg = g ? sim.hist[g - 1] : hp, gInc = Math.max(0, hg.value - hg.contrib - hg.cofin - hg.dedRe), gAdd = hg.value - hg.contrib, gt = hg.value || 1;
+    var pm = po.basis === "now" ? 180 : po.m;
+    var hg = sim.hist[(g || sim.hist.length) - 1], gInc = Math.max(0, hg.value - hg.contrib - hg.cofin - hg.dedRe), gAdd = hg.value - hg.contrib, gt = hg.value || 1;
     numTo(nums.c, hg.contrib); numTo(nums.g, hg.cofin); numTo(nums.d, hg.dedRe); numTo(nums.i, gInc);
-    $("#bdHead").textContent = "На счёте к " + calDate((g || pm) - 1, "d") + " г.";
+    $("#bdHead").textContent = "На счёте к " + calDate((g || sim.hist.length) - 1, "d") + " г.";
     $("#bAdd").textContent = "+ " + rub(gAdd);
     $("#bdTotal").textContent = rub(hg.value);
     var amounts = [hg.contrib, hg.cofin, hg.dedRe, gInc];
     $$(".m-composition i").forEach(function (part, i) { part.style.width = amounts[i] / gt * 100 + "%"; });
-    last = { sim: sim, g: g, gw: gw, p: p, h: hg, po: po, poVal: poVal, hp: hp, pm: pm };
+    last = { sim: sim, g: g, gw: gw, p: p, h: hg, po: po, pm: pm };
   }
 
   var TARGET = 1000000, EX = { k: 0.5, age: 35, sex: "f" };
@@ -1495,7 +1493,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       monthly: p.monthly, first: p.first, target: p.target, k: p.k, reinvest: p.reinvest,
       age: state.age, sex: state.sex, rate: CALC.RATE, startYear: startYear, startMonth: startMonth,
       dateTxt: now.getDate() + " " + MONTHS_G[now.getMonth()] + " " + now.getFullYear(),
-      g: last.g, without: last.gw, po: last.po, pm: last.pm, V: last.hp.value,
+      g: last.g, without: last.gw, po: last.po, pm: last.pm,
       hist: last.sim.hist, rub: rub, plural: plural, calDate: calDate, calYear: calYear
     };
   }

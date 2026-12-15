@@ -164,13 +164,42 @@ def example(browser, mobile, initial):
     pages = check_pdf(download(page, '[data-pdf]:visible'), mobile, '')
     assert '1 ₽ : 2 ₽' in pages[1]
     assert month in pages[0] and count in pages[1]
-    assert all(total in pages[i] for i in (0, 1, 3))
+    assert all(total in text for text in pages[:4])
     assert all(money(x) in pages[1] for x in components)
     assert all(money(x) in pages[2] for x in (first, gov, tax))
-    assert 'Первый миллион' in pages[3] and 'декабрю 2041' in pages[3]
+    assert 'Первый миллион' in pages[3] and 'в декабре 2041' in pages[3] and 'ноября 2041' in pages[3]
     assert [i for i, s in enumerate(pages) if money(balance) in s] == [3]
     assert not page.errors, page.errors
     print('OK', month, total, 'mobile' if mobile else 'desktop')
+    page.close()
+
+
+def december_goal(browser, mobile=False, module=''):
+    """85 payments from December 2026. Eligibility starts about 84 months after signing."""
+    page = open_page(browser, module, mobile)
+    page.locator('#monthlyNum').fill('5500')
+    page.locator('#monthlyNum').blur()
+    page.locator('#age').fill('48')
+    if mobile:
+        page.locator('#calcGo').click()
+    total = '1 011 931 ₽'
+    if module:
+        expect(page.locator('#resNoteT')).to_contain_text(total)
+        expect(page.locator('#bdHead')).to_contain_text(total)
+    else:
+        expect(page.locator('#bdTotal')).to_have_text(total)
+    pages = check_pdf(download(page, '[data-pdf]:visible'), mobile, module)
+    assert all(total in s and '2033' in s for s in pages[:4])
+    assert '998 720' not in ' '.join(pages) and 'Цель ожидается позже' not in pages[3]
+    assert 'Декабрь 2033' in pages[0] and '85 платежей' in pages[0]
+    assert 'декабре 2033' in pages[1] and '85 платежей по 5 500 ₽' in pages[1]
+    assert all(x in pages[1] for x in ('467 500 ₽', '200 750 ₽', '52 195 ₽', '291 486 ₽', '544 431 ₽', '1 280 ₽', '11 931 ₽'))
+    assert all(x in pages[2] for x in ('84 платежа', '2 750 ₽', '715 ₽', 'январе 2042', '1 001 000 ₽'))
+    assert '2033 Первый миллион · декабрь ' + total in pages[3]
+    assert all('Декабрь 2033 — ' + total in s for s in pages[2:4])
+    assert 'с 55 лет' in pages[3] and '48 лет' in pages[5]
+    assert not page.errors, page.errors
+    print('OK 85 payments', module or 'landing', 'mobile' if mobile else 'desktop')
     page.close()
 
 
@@ -189,7 +218,11 @@ def edge(browser, *, mobile, age, goal, monthly, expected, date='2026-12-15', in
     if tier in ('1', '0.25'):
         assert ('1 ₽ : 1 ₽' if tier == '1' else '1 ₽ : 4 ₽') in pages[1]
     assert expected in ' '.join(pages), pages[0]
-    assert 'Первый миллион' not in pages[3]
+    if goal == 1000000:
+        assert 'Первый миллион' in pages[3]
+        assert all(expected in text for text in pages[:4])
+    else:
+        assert 'Первый миллион' not in pages[3]
     assert not page.errors, page.errors
     print('OK', expected, goal, date)
     page.close()
@@ -212,7 +245,9 @@ if __name__ == '__main__':
         success(browser, mobile=True)
         success(browser, 'plan')
         success(browser, 'hero')
+        december_goal(browser, module='plan')
         for mobile in (False, True):
+            december_goal(browser, mobile)
             for initial in (False, True):
                 example(browser, mobile, initial)
         edge(browser, mobile=True, age=35, goal=50000000, monthly=500, tier='0.25',
@@ -220,7 +255,11 @@ if __name__ == '__main__':
         edge(browser, mobile=True, age=55, goal=100000, monthly=500000, initial=100000,
              expected='уже можете обратиться', date='2027-01-01')
         edge(browser, mobile=False, age=54, goal=2000000, monthly=15000, tier='1',
-             expected='Цель ожидается позже')
+             expected='Цель достигнута')
+        edge(browser, mobile=True, age=54, goal=1000000, monthly=500, tier='0.25',
+             expected='1 007 651 ₽')
+        edge(browser, mobile=True, age=48, goal=1000000, monthly=5600, expected='1 003 473 ₽')
+        edge(browser, mobile=False, age=48, goal=1000000, monthly=5400, expected='1 006 549 ₽')
         edge(browser, mobile=True, age=35, goal=50000000, monthly=500000, initial=100000,
              expected='Цель достигнута', date='2026-09-10')
         for asset in ('qr.json', 'goal.webp', 'font-inter-500.js', 'jspdf.umd.min.js', 'plan-pdf.js', 'reminders.js', 'export-guard.js'):

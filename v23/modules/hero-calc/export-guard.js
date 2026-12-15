@@ -24,7 +24,7 @@ const PdsGuard = (function () {
     "media/pdf/font-inter-display-500.js": "sha384-cvxNdzZ/U/im2p5Z6lzuklLSq3TGBkIVGoVX+oBY8ea2p8VOUk+Mu+fTEK+Xvksx",
     "media/pdf/font-inter-display-700.js": "sha384-7Iy9ZiBZdE1zNEkSK2tYLFLnKfNQhzn+eUPW2pAOMacBs9wllOSrWGnbvCEU1jKF",
     "media/pdf/jspdf.umd.min.js": "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3",
-    "media/pdf/plan-pdf.js": "sha384-GvSjDnzcMPKBKEZrWrybx8WL6ZmJ2X2qwRcWQfrINBkvklshd37sf1+X6IiFAeef",
+    "media/pdf/plan-pdf.js": "sha384-Qz+b7JmdId3f/mpZ62+C0LOhVlnbLPnr9/GCdmXitFvMGLOVJZ4lrKQHlh8ME0AQ",
     "media/pdf/qr.json": "sha384-jpauHpHeAyYUXWIKM44h1gTmqcL/Ru/ECxd+haCbiJ0HNwkV99GxmIoz5GM/igVE",
     "kit/assets/logo/gf-logo-blue.png": "sha384-udedrY/BwFLc/wsxbPwBSekAU2l/Q2ppXolahFMTcUSg/Rr+DWyDNlP9ndinQj3x",
     "img/gf-logo-blue.png": "sha384-udedrY/BwFLc/wsxbPwBSekAU2l/Q2ppXolahFMTcUSg/Rr+DWyDNlP9ndinQj3x"
@@ -224,7 +224,10 @@ const PdsGuard = (function () {
   }
 
   async function savePdf(data, phone) {
-    check(data && Number.isFinite(data.V) && data.V > 0 && data.hist.length === 480 && data.pm >= 1 && data.pm <= 180);
+    check(data && data.hist.length === 480 && Number.isInteger(data.pm) && data.pm >= 1 && data.pm <= 180);
+    check(data.hist.every(h => Number.isFinite(h.value) && h.value > 0));
+    const firstHit = data.hist.findIndex(h => h.value >= data.target);
+    check(data.g === (firstHit === -1 ? null : firstHit + 1));
     if (!template) template = loadTemplate().catch(error => { template = null; throw error; });
     const assets = await template;
     const blob = buildPlanPdf(data, phone, assets, pdfContract);
