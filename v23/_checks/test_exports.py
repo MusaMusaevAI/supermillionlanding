@@ -98,6 +98,11 @@ def check_pdf(data, mobile, module):
         assert 'Что сделать и что получить' in pages[2]
         assert all(text in pages[4] for text in ('Единовременно', '10 %', 'Правопреемство', '2,8 млн ₽'))
         assert 'Начните сейчас' in pages[-1]
+        assert [i for i, text in enumerate(pages) if 'Дата расчёта' in text] == [5]
+        for number, text in enumerate(pages, 1):
+            assert f'{number} / 6' in text
+            if number < 6:
+                assert text.startswith(f'{number} / 6 ')
         assert '8 800 700-85-85' in ' '.join(doc[-1].get_text().split())
         links = [link['uri'] for p in doc for link in p.get_links()]
         assert len(links) == 2 and links[0] == CONTRACT, links
@@ -129,7 +134,12 @@ def success(browser, module='', mobile=False):
     page.locator('[data-remind]').first.evaluate('b=>b.click()')
     page.wait_for_timeout(100)
     assert not page.downloads
-    data = download(page, '[data-remind]:visible')
+    menu = page.locator('.pds-calendar')
+    expect(menu).to_be_hidden()
+    page.locator('[data-remind]:visible').last.click()
+    expect(menu).to_be_visible()
+    data = download(page, '.pds-cal-ics')
+    expect(menu).to_be_hidden()
     assert all(len(line) <= 75 for line in data.split(b'\r\n'))
     events = Calendar.from_ical(data).walk('VEVENT')
     assert [str(e['URL']) for e in events] == [SITE + x for x in ('#calc', '#go', '#go')]

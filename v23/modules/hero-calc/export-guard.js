@@ -27,7 +27,7 @@ const PdsGuard = (function () {
     "media/pdf/font-inter-display-500.js": "sha384-cvxNdzZ/U/im2p5Z6lzuklLSq3TGBkIVGoVX+oBY8ea2p8VOUk+Mu+fTEK+Xvksx",
     "media/pdf/font-inter-display-700.js": "sha384-7Iy9ZiBZdE1zNEkSK2tYLFLnKfNQhzn+eUPW2pAOMacBs9wllOSrWGnbvCEU1jKF",
     "media/pdf/jspdf.umd.min.js": "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3",
-    "media/pdf/plan-pdf.js": "sha384-qnoAdlFchuYxBkDEc/6EKWaaK4QXRF6qYQYoeaX/guiDeFimeZ94bL+N0/P94ybQ",
+    "media/pdf/plan-pdf.js": "sha384-HadwikzM20EGZIXuaPwpe5ZNt/KweJ5/arfoPOY8o1v/csLQpritbiNmB1EUwnRe",
     "media/pdf/qrcode.min.js": "sha384-KUkTC4/k14BY4fH4LfeuHJWk8JzSpPEnTWOlmxl0CzBTr6hll7eRZvho+I93TyMJ",
     "kit/assets/logo/gf-logo-blue.png": "sha384-udedrY/BwFLc/wsxbPwBSekAU2l/Q2ppXolahFMTcUSg/Rr+DWyDNlP9ndinQj3x",
     "img/gf-logo-blue.png": "sha384-udedrY/BwFLc/wsxbPwBSekAU2l/Q2ppXolahFMTcUSg/Rr+DWyDNlP9ndinQj3x"
@@ -116,7 +116,7 @@ const PdsGuard = (function () {
     finally { setTimeout(() => URL.revokeObjectURL(url), 10000); }
   }
 
-  function saveCalendar(text) {
+  function saveCalendar(text, preview) {
     check(typeof text === "string" && text.length <= 16000);
     const unfolded = text.replace(/\r\n /g, "");
     const lines = unfolded.split("\r\n");
@@ -135,7 +135,12 @@ const PdsGuard = (function () {
       const urls = lines[row + 6].match(/https?:[^\s\\]+/gi) || [];
       check(urls.length === 1 && urls[0] === page + hash);
     });
-    download(new Blob([text], {type: "text/calendar;charset=utf-8"}), "napominanie-pds.ics");
+    const blob = new Blob([text], {type: "text/calendar;charset=utf-8"});
+    if (!preview) return download(blob, "napominanie-pds.ics");
+    // Браузер может передать календарь системному просмотрщику без атрибута download.
+    const url = URL.createObjectURL(blob);
+    try { window.open(url, "_blank", "noopener,noreferrer"); }
+    finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
   }
 
   // Шаблон и библиотека проходят SRI до исполнения.

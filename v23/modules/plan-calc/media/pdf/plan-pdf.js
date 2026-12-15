@@ -96,7 +96,10 @@ const buildPlanPdf = (function () {
       if (pageNo++) doc.addPage([G.w, G.h]);
       const h = size(36, 31);
       doc.addImage(img.logo, "PNG", m, 18, h * 703 / 452, h, "logo", "FAST");
-      text(D.dateTxt, right - size(76, 52), size(30, 28), size(11, 10), false, C.muted, "right");
+      if (pageNo === pages) {
+        label("Дата расчёта " + D.dateTxt, right - size(76, 52), size(30, 28),
+          W - size(170, 114), size(11, 10), false, C.muted, "right");
+      }
       text(pageNo + " / " + pages, right, size(29, 27), size(12, 11), true, C.blue, "right");
       rule(size(69, 63));
     }

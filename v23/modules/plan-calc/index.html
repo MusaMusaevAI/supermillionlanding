@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-YIM+dRn96fpRjLpGAi0n2+gy8GbB1OlD3Z9qdVQWFpr7+8UuRtBdeqMCsjmFs3n3'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-O83WfGwNcdfGNLb3mrneqirosT7QMoEgTFfxX45+1JB9DGdRzJ30oFV7YvzQ8BDo'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ваш план · Цель миллион · ГАЗФОНД пенсионные накопления</title>
@@ -245,6 +245,12 @@ html.js .reveal[data-d="3"]{transition-delay:.24s}
 .seg{position:relative;display:flex;padding:.125rem;border-radius:.5625rem;background:var(--fill);isolation:isolate}
 .seg + .seg,.seg + input,.seg + .numin,input + .range-ticks + .numin{margin-top:.75rem}
 .seg button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:2.125rem;padding:.25rem .375rem;border-radius:.4375rem;font-size:.8125rem;font-weight:500;letter-spacing:0;color:var(--ink);white-space:nowrap;transition:transform .1s ease-out}
+#goalSeg button{min-width:max-content;padding-inline:.25rem}
+@media (max-width: 460px) {
+  .mod .mod-wrap.wide{padding-inline:0}
+  #pParams .seg:not(.lg) button{padding-inline:.125rem}
+  #goalSeg button{font-size:clamp(.75rem,3.55vw,.8125rem)}
+}
 .seg button:active{transform:scale(.96)}
 .seg button[aria-pressed="true"]{font-weight:600}
 .seg button:not([aria-pressed="true"])::after{content:"";position:absolute;right:-1px;top:28%;bottom:28%;width:1px;background:var(--line-2);opacity:.7}
@@ -1135,6 +1141,7 @@ body.mod{background:var(--bg)}
 #planOrigin[hidden]{display:none}
 #planOrigin button{padding:.35rem 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 </style>
+<link rel="stylesheet" href="reminders.css" integrity="sha384-5pxrKDbkopNEnQiJznPDpwS8B9LgX/jv1yf7VDDFQc6TlLmr/M2PFtigvQhM53cl">
 </head>
 <body class="mod mod-plan">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1225,9 +1232,9 @@ body.mod{background:var(--bg)}
             <button type="button" data-v="500000">500 тыс.</button>
             <button type="button" data-v="1000000" aria-pressed="true">1 млн</button>
             <button type="button" data-v="2000000">2 млн</button>
-            <button type="button" data-v="custom">Своя</button>
+            <button type="button" data-v="custom">Ввести сумму</button>
           </div>
-          <label class="numin" id="goalCustom" hidden><span>Своя цель</span><input class="ym-disable-keys" type="number" id="goalNum" min="100000" max="50000000" step="50000" value="1000000" inputmode="numeric" aria-label="Своя сумма цели"><span>₽</span></label>
+          <label class="numin" id="goalCustom" hidden><span>Сумма цели</span><input class="ym-disable-keys" type="number" id="goalNum" min="100000" max="50000000" step="50000" value="1000000" inputmode="numeric" aria-label="Сумма цели"><span>₽</span></label>
         </div>
         <div class="field">
           <div class="lab"><span>Стартовый взнос</span><output id="firstOut" class="num">без стартового</output></div>
@@ -1308,9 +1315,9 @@ body.mod{background:var(--bg)}
 </footer>
 </main>
 
-<script src="export-guard.js" integrity="sha384-WNYYGZPr/OPSwUn9pppAEGIvtXxckDHlmmModS07mwoGQyvqSvTJ71dbmU1melZN" data-profile="plan"></script>
+<script src="export-guard.js" integrity="sha384-0c/LnKDDg2PAL3q+G72EvZBlGa3TuhHlT1UZwK9dKfJ4yKPN2aAcpO/U6evJe1X/" data-profile="plan"></script>
 <script src="plan-links.js" integrity="sha384-F4fVImHhXHMihrnI7tw7iYVExWyKbLf6IHB4FnQHud6jn2Bq9NUkuLs1I5b4P3Ju"></script>
-<script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
+<script src="reminders.js" integrity="sha384-3KeUKTAlxNgZ9QTVRAmr4+ueHcDu7gPrm654j6abbxX08xOvtmN3gkMvQvXmZXL4"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span id="toastT">Готово</span></div>
 
 <script>
@@ -1747,10 +1754,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     failed: exportFailed,
     plan: reminderPlan,
     monthChanged: updateMonth,
-    downloaded: function (btn) {
-      track("remind_calendar", { pos: btn.getAttribute("data-pos"), cal: "ics" });
+    selected: function (btn, cal) {
+      track("remind_calendar", { pos: btn.getAttribute("data-pos"), cal: cal });
       haptic(10);
-      say("Откройте файл .ics и добавьте напоминания в календарь", btn);
+      if (cal === "ics") say("Откройте файл .ics и добавьте напоминания в календарь", btn);
     }
   });
 

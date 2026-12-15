@@ -72,7 +72,9 @@ def verify(case, pages, screen):
     balance, *parts = history[count - 1]
     year, offset = divmod(month + count - 2, 12)
     date = f'{MONTHS[offset]} {2026 + year}'
-    assert all(text.startswith(f'15 {OF_MONTH[month - 1]} 2026 ') for text in pages)
+    stamp = f'15 {OF_MONTH[month - 1]} 2026'
+    assert all(stamp not in text for text in pages[:-1])
+    assert pages[-1].startswith(f'Дата расчёта {stamp} ')
     assert all(rub(balance) in text for text in pages[:4])
     if hit:
         assert all(date in pages[i].lower() for i in (0, 2, 3))

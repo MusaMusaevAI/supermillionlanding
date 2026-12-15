@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-umRV18yKi3ztUnET7WJeE6p32CWSmnmkPbL0JRFDyUasN9qAGRzN7RRfLArhh2gw'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-mnxqZqxQbrpfIivtPemJgRHRhQcjEXbocfCOTIe77a3tainrJT8w5CKc6miacOug'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
@@ -145,7 +145,15 @@ ul.m-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1
 .m-params { gap: var(--gf-space-800); }
 .m-field { display: flex; flex-direction: column; gap: var(--gf-space-200); }
 
-@media (max-width: 767.98px) { .m-fit { overflow: visible; } .m-fit .gf-segmented__item { flex: 1 1 0; min-width: 0; padding: 0 var(--gf-space-100); } }
+/* Все варианты видны сразу, включая ввод произвольной суммы. */
+@media (max-width: 767.98px) {
+  .m-params .gf-segmented { overflow: visible; }
+  .m-params .gf-segmented__item { flex: 1 1 0; min-width: 0; padding-inline: var(--gf-space-100); }
+}
+#goalSeg .gf-segmented__item { padding-inline: 4px; min-width: max-content; }
+@media (max-width: 359.98px) {
+  .m-params .gf-segmented__item { font-size: 13px; padding-inline: 2px; }
+}
 .m-income-compact { display: none; }
 @media (max-width: 399.98px) {
   .m-income-wide { display: none; }
@@ -541,6 +549,7 @@ html {
 #planOrigin[hidden]{display:none}
 #planOrigin button{padding:.35rem 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 </style>
+<link rel="stylesheet" href="reminders.css" integrity="sha384-5pxrKDbkopNEnQiJznPDpwS8B9LgX/jv1yf7VDDFQc6TlLmr/M2PFtigvQhM53cl">
 </head>
 <body>
 <a class="gf-btn gf-btn--primary m-skip" href="#main">К&nbsp;основному содержанию</a>
@@ -638,9 +647,9 @@ html {
             <button class="gf-segmented__item" type="button" data-v="500000" aria-pressed="false">500&nbsp;тыс.</button>
             <button class="gf-segmented__item is-active" type="button" data-v="1000000" aria-pressed="true">1&nbsp;млн</button>
             <button class="gf-segmented__item" type="button" data-v="2000000" aria-pressed="false">2&nbsp;млн</button>
-            <button class="gf-segmented__item" type="button" data-v="custom" aria-pressed="false">Своя</button>
+            <button class="gf-segmented__item" type="button" data-v="custom" aria-pressed="false">Ввести сумму</button>
           </div>
-          <label class="gf-input" id="goalCustom" hidden><input class="ym-disable-keys gf-input__control" id="goalNum" type="text" inputmode="numeric" autocomplete="off" value="1000000" placeholder="1 000 000"><span class="gf-input__label">Своя цель, ₽</span></label>
+          <label class="gf-input" id="goalCustom" hidden><input class="ym-disable-keys gf-input__control" id="goalNum" type="text" inputmode="numeric" autocomplete="off" value="1000000" placeholder="1 000 000"><span class="gf-input__label">Сумма цели, ₽</span></label>
         </div>
         <div class="m-field" id="fieldMonthly">
           <div class="gf-calc">
@@ -906,9 +915,9 @@ html {
 })();
 </script>
 
-<script src="export-guard.js" integrity="sha384-WNYYGZPr/OPSwUn9pppAEGIvtXxckDHlmmModS07mwoGQyvqSvTJ71dbmU1melZN" data-profile="landing"></script>
+<script src="export-guard.js" integrity="sha384-0c/LnKDDg2PAL3q+G72EvZBlGa3TuhHlT1UZwK9dKfJ4yKPN2aAcpO/U6evJe1X/" data-profile="landing"></script>
 <script src="plan-links.js" integrity="sha384-F4fVImHhXHMihrnI7tw7iYVExWyKbLf6IHB4FnQHud6jn2Bq9NUkuLs1I5b4P3Ju"></script>
-<script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
+<script src="reminders.js" integrity="sha384-3KeUKTAlxNgZ9QTVRAmr4+ueHcDu7gPrm654j6abbxX08xOvtmN3gkMvQvXmZXL4"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
 <script>
@@ -1508,10 +1517,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     failed: exportFailed,
     plan: reminderPlan,
     monthChanged: updateMonth,
-    downloaded: function (btn) {
-      track("remind_calendar", { pos: btn.getAttribute("data-pos"), cal: "ics" });
+    selected: function (btn, cal) {
+      track("remind_calendar", { pos: btn.getAttribute("data-pos"), cal: cal });
       haptic(10);
-      say("Откройте файл .ics и добавьте напоминания в календарь", btn);
+      if (cal === "ics") say("Откройте файл .ics и добавьте напоминания в календарь", btn);
     }
   });
 
