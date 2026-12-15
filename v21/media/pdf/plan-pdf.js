@@ -1,4 +1,4 @@
-(function () {
+const buildPlanPdf = (function () {
   "use strict";
   // Цвета и шрифты из kit/gazfond.css. Размеры макета в пунктах PDF.
   var C = {
@@ -7,20 +7,16 @@
     blue: "#0051FF", sky: "#67A9FF", warm: "#FF7D4A"
   };
 
-  window.buildPlanPdf = function (D, mode) {
-    return Promise.resolve().then(function () { return build(D, mode); });
-  };
-
-  function build(D, mode) {
-    var jsPDF = window.jspdf.jsPDF, phone = mode === "phone";
+  return function build(D, phone, assets, contractUrl) {
+    const { jsPDF, fonts, img, qr: code } = assets;
     var G = phone ? { w: 360, h: 780, m: 24 } : { w: 841.89, h: 595.28, m: 44 };
     var W = G.w - G.m * 2, MM = 2.8346, pages = phone ? 8 : 7, pageNo = 0;
     var doc = new jsPDF({ unit: "pt", format: [G.w, G.h], orientation: phone ? "portrait" : "landscape", compress: true });
-    doc.addFileToVFS("Inter-500.ttf", window.__PDF_FONT_500); doc.addFont("Inter-500.ttf", "Inter", "normal");
-    doc.addFileToVFS("Inter-700.ttf", window.__PDF_FONT_700); doc.addFont("Inter-700.ttf", "Inter", "bold");
+    doc.addFileToVFS("Inter-500.ttf", fonts[0]); doc.addFont("Inter-500.ttf", "Inter", "normal");
+    doc.addFileToVFS("Inter-700.ttf", fonts[1]); doc.addFont("Inter-700.ttf", "Inter", "bold");
     [500, 700].forEach(function (weight) {
       var file = "InterDisplay-" + weight + ".ttf";
-      doc.addFileToVFS(file, window["__PDF_DISPLAY_" + weight]);
+      doc.addFileToVFS(file, fonts[weight === 500 ? 2 : 3]);
       doc.addFont(file, "InterDisplay", weight === 700 ? "bold" : "normal");
     });
     doc.setProperties({ title: "Личный план · Цель миллион", subject: "Предварительный расчёт программы долгосрочных сбережений", author: "by Musa Musaev", creator: "by Musa Musaev" });
@@ -76,14 +72,14 @@
     function checkbox(x, y, s) { rrS(x, y, s, s, s * 0.25, C.check, 0.85); }
 
     function art(name, x, y, side) {
-      if (D.img[name]) doc.addImage(D.img[name], "JPEG", x, y, side, side, name, "FAST");
+      if (img[name]) doc.addImage(img[name], "JPEG", x, y, side, side, name, "FAST");
     }
 
     // Постоянная белая область вокруг синего логотипа, навигация и дата.
     function top(section) {
       pageNo++;
-      var lh = phone ? 30 : 34, lw = lh * (D.img.logoRatio || 703 / 452), y = phone ? 20 : 26;
-      if (D.img.logo) doc.addImage(D.img.logo, "PNG", m, y, lw, lh, "logo", "FAST");
+      var lh = phone ? 30 : 34, lw = lh * (img.logoRatio || 703 / 452), y = phone ? 20 : 26;
+      if (img.logo) doc.addImage(img.logo, "PNG", m, y, lw, lh, "logo", "FAST");
       var label = section || (phone ? D.dateTxt : "Личный план");
       var cx = m + lw + (phone ? 14 : 18);
       var fs = fit(label, phone ? 10.5 : 11, right - cx - (phone ? 58 : 210), true);
@@ -141,12 +137,11 @@
       doc.link(x, y, w, h, { url: url });
     }
     function qr(x, y, size) {
-      if (!window.__PDF_QR) return;
-      var rows = window.__PDF_QR.rows, n = rows.length, cell = size / n;
+      var rows = code.rows, n = rows.length, cell = size / n;
       fill(C.white); doc.rect(x - cell * 2, y - cell * 2, size + cell * 4, size + cell * 4, "F");
       fill(C.ink);
       rows.forEach(function (r, ry) { for (var rx = 0; rx < n; rx++) if (r.charAt(rx) === "1") doc.rect(x + rx * cell, y + ry * cell, cell + 0.15, cell + 0.15, "F"); });
-      doc.link(x, y, size, size, { url: window.__PDF_QR.url });
+      doc.link(x, y, size, size, { url: code.url });
     }
     function payWord() { return D.now15 ? "Через 15 лет" : "Выплаты станут доступны"; }
 
@@ -502,14 +497,14 @@
       T(deadline, m + 72, y + 24, { size: phone ? 11 : 10, color: C.muted, maxW: width - 72, lh: 1.3 });
       y += 78;
       if (phone) {
-        button(m, y, W, 54, "Оформить через Госуслуги", D.contractUrl); y += 54 + 16.5;
+        button(m, y, W, 54, "Оформить через Госуслуги", contractUrl); y += 54 + 16.5;
         ["Войдите через Госуслуги, данные подставятся", "Проверьте анкету и поставьте согласие", "Первый взнос и автоплатёж"].forEach(function (s, i) {
           dot(m + 12, y + 12, 12, C.card); T(String(i + 1), m + 12, y + 5.8, { size: 11.25, bold: true, align: "center" });
           T(s, m + 33, y + 5, { size: 11.25, color: C.ink2, maxW: W - 33 }); y += 31.5;
         });
         y += 6;
         rr(m, y, W, 46, 12, C.card); T("Открыть расчёт на сайте", G.w / 2, y + 15.5, { size: 12.75, bold: true, color: C.blue, align: "center" });
-        if (window.__PDF_QR) doc.link(m, y, W, 46, { url: window.__PDF_QR.url });
+        doc.link(m, y, W, 46, { url: code.url });
         y += 46 + 12;
         T("8 800 700 75 50 · бесплатно по России", G.w / 2, y, { size: 11.25, color: C.muted, align: "center" });
         y += 26;
@@ -522,7 +517,7 @@
         T(disclaimer, m, G.h - 18 - dH, { size: legalSize, color: C.muted, maxW: W, lh: 1.32 });
         return;
       }
-      button(m, y, HW, 17 * MM, "Оформить через Госуслуги", D.contractUrl, "кнопка активна, около 10 минут"); y += 17 * MM + 5 * MM;
+      button(m, y, HW, 17 * MM, "Оформить через Госуслуги", contractUrl, "кнопка активна, около 10 минут"); y += 17 * MM + 5 * MM;
       ["Войдите через Госуслуги, часть данных подставится сама", "Проверьте анкету и поставьте согласие", "Сделайте первый взнос и подключите автоплатёж"].forEach(function (s, i) {
         dot(m + 10, y + 10, 10, C.card); T(String(i + 1), m + 10, y + 4.5, { size: 9.5, bold: true, align: "center" });
         T(s, m + 28, y + 4, { size: 10, color: C.ink2, maxW: HW - 28 }); y += 32;
@@ -553,6 +548,7 @@
     scenarios();
     payouts();
     nextSteps();
+    if (doc.getNumberOfPages() !== pages) throw new Error("PDF");
     return doc.output("blob");
-  }
+  };
 })();

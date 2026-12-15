@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-BgNVyiAj1FeZvBPBOq8Mvn6FiCUzHCBe0tmvPce7AVKuCgJGd3IKbyXU1lYOs8en'">
+<meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Цель миллион · калькулятор · ГАЗФОНД пенсионные накопления</title>
 <meta name="description" content="Сколько копить в месяц, чтобы собрать миллион в программе долгосрочных сбережений.">
@@ -892,8 +894,6 @@ h1,h2,h3,.t-h3,.qa summary,.res-card .s,.hc-s{text-wrap:balance}
 .res-more[hidden]{display:none}
 .autopay{align-items:center;margin-top:1rem;padding:.75rem 1rem}
 .res-cta{margin-top:1.25rem}
-.res-disc{display:inline-block;margin-top:.875rem;font-size:.8125rem;color:var(--muted);letter-spacing:0}
-.res-disc:hover{color:var(--accent)}
 
 
 .pdf-btn{justify-content:center;gap:.625rem;min-height:3.5rem;margin-top:.75rem;padding:0 2rem;border-radius:var(--r-pill);
@@ -1190,18 +1190,19 @@ body.mod{background:var(--bg)}
       </div>
       <a class="btn btn-primary btn-lg hc-cta" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=widget_hero&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="hero"><svg class="i"><use href="#i-gov"/></svg>Оформить через Госуслуги</a>
       <button type="button" class="hc-remind" data-remind data-pos="hero"><svg class="i"><use href="#i-bell"/></svg>Напомнить о взносе до 31 декабря</button>
-      <a class="hc-plan" href="#" data-plan-link data-goal="calc_detail_open" data-pos="hero"><span><b>Рассчитать свой план</b><small>по вашему возрасту, доходу и цели</small></span><svg class="i"><use href="#i-chevr"/></svg></a>
+      <a class="hc-plan" href="https://million.gazfond-pn.com/v21/#calc" data-plan-link data-goal="calc_detail_open" data-pos="hero"><span><b>Рассчитать свой план</b><small>по вашему возрасту, доходу и цели</small></span><svg class="i"><use href="#i-chevr"/></svg></a>
     </div>
 <p class="mod-legal" id="legal"><b>* Предварительный расчёт, не гарантия дохода.</b> Пример: женщина 35 лет, официальный доход 100 000 ₽ в месяц, без стартового взноса, налоговый вычет 13 % вносится на счёт. Ставка 10 % годовых взята для примера, доход от фонда не гарантирован. Господдержка до 36 000 ₽ в год в первые 10 лет при взносах от 2 000 ₽ в год, размер зависит от официального дохода. Копилка без процентов означает те же взносы без господдержки, вычета и дохода. АО «НПФ ГАЗФОНД пенсионные накопления», лицензия Банка России № 430.</p>
 <p class="mod-legal"><a href="https://million.gazfond-pn.com/v21/#legal" target="_top">Условия господдержки, возврата НДФЛ и расчёта дохода</a></p>
 </main>
 
-<script src="reminders.js"></script>
+<script src="export-guard.js" integrity="sha384-ln1oy5q4WOVTeTAjEYR4NT7MKGxAQ1RBYr+d1FeXkk73GJVQ58QqMthxu92dbc+R" data-profile="hero"></script>
+<script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span id="toastT">Готово</span></div>
 
 <script>
 
-var CALC = (function () {
+const CALC = (function () {
   "use strict";
   var RATE = 0.10, CAP_MONTH = 2, TARGET = 1000000, TAX = 0.13;
   var COFIN_MAX = 36000, COFIN_YEARS = 10, COFIN_MIN = 2000, DED_CAP = 400000, MAX_MONTHS = 480;
@@ -1234,6 +1235,7 @@ var CALC = (function () {
   }
   return { RATE: RATE, TARGET: TARGET, MAX_MONTHS: MAX_MONTHS, simulate: simulate };
 })();
+Object.freeze(CALC);
 if (typeof module !== "undefined" && module.exports) module.exports = CALC;
 </script>
 
@@ -1337,8 +1339,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   function numTo(s, v) { if (s.first) { s.first = false; s.set(v); } else s.to(v, { damping: 1, response: 0.5 }); }
 
 
-  var PLAN_URL = "https://million.gazfond-pn.com/v21/#calc";
-  $$("[data-plan-link]").forEach(function (a) { a.href = PLAN_URL; a.target = "_top"; });
   var state = { monthly: 5000 }, raf = 0;
   function pressed(el, attr, val) { $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute(attr) === String(val) ? "true" : "false"); }); segSync(el, true); }
   function seg(el, attr, cb) { el.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); segSync(el, true); cb(b.getAttribute(attr)); }); }
@@ -1413,7 +1413,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   window.addEventListener("resize", fitBars);
   $("#mxBrace").addEventListener("transitionend", drawBrace);
 
-  var METRIKA_ID = 0;
+  const METRIKA_ID = Number(document.querySelector('meta[name="metrika-id"]').content) || 0;
   function track(goal, params) {
     params = params || {};
     try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: goal }, params)); } catch (e) {}
@@ -1448,8 +1448,14 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     return lines.join("\n");
   }
 
-  window.PdsReminders.init({
-    url: PLAN_URL,
+  function exportFailed(btn) {
+    say("Не удалось проверить файл. Обновите страницу и попробуйте ещё раз.", btn);
+  }
+  if (typeof PdsGuard === "undefined" || typeof PdsReminders === "undefined") {
+    $$("[data-remind]").forEach(btn => btn.addEventListener("click", () => exportFailed(btn)));
+  } else PdsReminders.init({
+    state: state,
+    failed: exportFailed,
     plan: reminderPlan,
     monthChanged: function (date) {
       if (startMonth === date.getMonth() && startYear === date.getFullYear()) return;

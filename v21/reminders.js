@@ -1,5 +1,5 @@
 // Один файл iCalendar для трёх событий в местном времени пользователя.
-window.PdsReminders = (function () {
+const PdsReminders = (function () {
   "use strict";
 
   function dates(now) {
@@ -18,7 +18,7 @@ window.PdsReminders = (function () {
     return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
   }
   function escapeText(text) {
-    return text.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/[,;]/g, "\\$&");
+    return text.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/[,;]/g, "\\$&");
   }
 
   // RFC 5545: переносим длинные строки по границам символов, считаем байты UTF-8.
@@ -34,7 +34,14 @@ window.PdsReminders = (function () {
     return row;
   }
 
-  function calendar(now, events, plan, page) {
+  function calendar(now, events, plan) {
+    // План формируется из чисел калькулятора, без ссылок и управляющих символов.
+    if (typeof plan !== "string" || plan.length > 1024 || /[\x00-\x09\x0b-\x1f\x7f]|https?:|www\.|[\u2028\u2029]/i.test(plan)) {
+      throw new Error("Некорректный план");
+    }
+    if (events.length !== 3 || !events.every((d, i) => d > (events[i - 1] || now) && d - now < 8 * 86400000)) {
+      throw new Error("Некорректные даты");
+    }
     var stamp = now.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     var actions = [
       ["Проверить план накоплений по ПДС", "Проверьте, подходит ли вам ежемесячный взнос. Его можно изменить в калькуляторе.", "#calc"],
@@ -43,7 +50,7 @@ window.PdsReminders = (function () {
     ];
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GAZFOND PN//PDS//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
     events.forEach(function (start, i) {
-      var action = actions[i], url = page + action[2];
+      var action = actions[i], url = PdsGuard.page + action[2];
       var end = new Date(start.getTime() + 30 * 60000);
       var description = [action[1], plan, (i ? "Условия и оформление" : "Калькулятор ПДС") + "\n" + url,
         "Это предварительный расчёт. Доходность 10 % годовых приведена для примера. Доход не гарантирован.\nАО «НПФ ГАЗФОНД пенсионные накопления»."].join("\n\n");
@@ -58,7 +65,6 @@ window.PdsReminders = (function () {
   }
 
   function init(options) {
-    var buttons = document.querySelectorAll("[data-remind]");
     var format = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
     var timer, lastMonth;
     function refresh() {
@@ -75,25 +81,16 @@ window.PdsReminders = (function () {
       timer = setTimeout(refresh, Math.min(+midnight, +events[0]) - now.getTime() + 100);
       return { now: now, events: events };
     }
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var schedule = refresh();
-        var text = calendar(schedule.now, schedule.events, options.plan(), options.url.split("#")[0]);
-        var file = new Blob([text], { type: "text/calendar;charset=utf-8" });
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(file);
-        a.download = "napominanie-pds.ics";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
-        options.downloaded(btn);
-      });
-    });
+    PdsGuard.initCalendar(function (btn, save) {
+      var schedule = refresh();
+      PdsGuard.validate(options.state);
+      save(calendar(schedule.now, schedule.events, options.plan()));
+      options.downloaded(btn);
+    }, options.failed);
     refresh();
     window.addEventListener("pageshow", refresh);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   }
 
-  return { init: init };
+  return Object.freeze({ init: init });
 })();

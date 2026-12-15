@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-58LKadE7oOE/kTKFUYPmhRSeWW3N3ufyZWmZJ/CQW7rRaZa8UQ0vPbmRFljAMZI3'">
+<meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
 <meta name="description" content="Копите в комфортном темпе. Государство может добавить до 36 000 ₽ в год, при соблюдении условий можно получить налоговый вычет. Доход от размещения средств не гарантирован. Посчитайте свой план и оформите договор через Госуслуги.">
@@ -16,7 +18,7 @@
 <meta property="og:url" content="https://million.gazfond-pn.com/v21/">
 <meta name="twitter:card" content="summary">
 
-<link rel="stylesheet" href="kit/gazfond.css">
+<link rel="stylesheet" href="kit/gazfond.css" integrity="sha384-k0DnFsjpLUAXY6IVxZzFZxC05xMRmuTOXjBPJlND6zdcoDlXKEskivjl34dKwBXd">
 <style>
 
 [hidden][hidden] { display: none; }
@@ -100,7 +102,6 @@ b, strong { font-weight: 600; }
 .m-stats .gf-card__stat-unit { font-size:clamp(14px,3.8cqi,22px); line-height:1.1; }
 .has-long-number .gf-card__stat-num { font-size:clamp(22px,9cqi,52px); }
 .m-stats .gf-caption, .m-stats .gf-calc__label, .m-field .gf-caption, .m-params .gf-field-toggle__caption { color:#5A6076; }
-.m-estimate { align-self: flex-end; }
 ul.m-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; margin:12px 0 0; padding:16px 0; border-block:1px solid var(--gf-fill-3); list-style:none; color:#515976; }
 .m-legend li { display:flex; align-items:center; gap:10px; }
 .m-legend i { width:26px; flex:none; height:0; }
@@ -753,7 +754,7 @@ html {
           <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=calc&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc">Оформить через Госуслуги</a>
           <div class="m-reminder"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="calc"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе до&nbsp;31&nbsp;декабря</button></div>
         </div>
-        <a class="gf-caption m-estimate" href="#legal">*Предварительный расчёт</a>
+
       </div>
      </div>
     </div>
@@ -898,7 +899,8 @@ html {
 })();
 </script>
 
-<script src="reminders.js"></script>
+<script src="export-guard.js" integrity="sha384-ln1oy5q4WOVTeTAjEYR4NT7MKGxAQ1RBYr+d1FeXkk73GJVQ58QqMthxu92dbc+R" data-profile="landing"></script>
+<script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
 <script>
@@ -918,7 +920,7 @@ html {
   });
 })();
 
-var CALC = (function () {
+const CALC = (function () {
   "use strict";
   var RATE = 0.10, CAP_MONTH = 2, TARGET = 1000000, TAX = 0.13;
   var COFIN_MAX = 36000, COFIN_YEARS = 10, COFIN_MIN = 2000, DED_CAP = 400000, MAX_MONTHS = 480;
@@ -951,6 +953,7 @@ var CALC = (function () {
   }
   return { RATE: RATE, TARGET: TARGET, MAX_MONTHS: MAX_MONTHS, simulate: simulate };
 })();
+Object.freeze(CALC);
 if (typeof module !== "undefined" && module.exports) module.exports = CALC;
 </script>
 <script>
@@ -1328,7 +1331,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     });
   });
 
-  const METRIKA_ID = 0; // TODO: ID счётчика «Миллион»
+  const METRIKA_ID = Number(document.querySelector('meta[name="metrika-id"]').content) || 0;
 
   function initMetrika() {
     if (!METRIKA_ID || window.__millionMetrikaId === METRIKA_ID) return;
@@ -1452,9 +1455,14 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     return lines.join("\n");
   }
 
-  var PAGE_URL = "https://million.gazfond-pn.com/v21/";
-  window.PdsReminders.init({
-    url: PAGE_URL,
+  function exportFailed(btn) {
+    say("Не удалось проверить файл. Обновите страницу и попробуйте ещё раз.", btn);
+  }
+  if (typeof PdsGuard === "undefined" || typeof PdsReminders === "undefined") {
+    $$("[data-remind]").forEach(btn => btn.addEventListener("click", () => exportFailed(btn)));
+  } else PdsReminders.init({
+    state: state,
+    failed: exportFailed,
     plan: reminderPlan,
     monthChanged: function (date) {
       $("#recommendation2026").hidden = date.getFullYear() !== 2026;
@@ -1479,29 +1487,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     }
   });
 
-  var PDF_BASE = "media/pdf/", pdfReady = null;
-  function loadScript(src) { return new Promise(function (res, rej) { var s = doc.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; doc.head.appendChild(s); }); }
-  function loadPdfLib() {
-    if (!pdfReady) pdfReady = Promise.all(["jspdf.umd.min.js", "font-inter-500.js", "font-inter-700.js", "font-inter-display-500.js", "font-inter-display-700.js", "qr.js", "plan-pdf.js"].map(function (f) { return loadScript(PDF_BASE + f); }));
-    return pdfReady;
-  }
-  function pdfImage(src, maxW) {
-    return new Promise(function (res) {
-      if (!src) return res(null);
-      var im = new Image(); im.onload = function () {
-        var k = /\.svg$/.test(src) ? (maxW || 600) / im.naturalWidth : Math.min(1, (maxW || 600) / im.naturalWidth), c = doc.createElement("canvas");
-        c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-        try {
-          // Для логотипа сохраняем прозрачность, для иллюстраций — компактный JPEG.
-          var art = src.indexOf(PDF_BASE + "art/") === 0;
-          var url = art ? c.toDataURL("image/jpeg", 0.94) : c.toDataURL("image/png");
-          res({ url: url, ratio: c.width / c.height });
-        } catch (e) { res(null); }
-      }; im.onerror = function () { res(null); }; im.src = src;
-    });
-  }
   function planData() {
+    render(false);
     var L = last, p = L.p, hp = L.hp, po = L.po, g = L.g, pm = L.pm, sim = L.sim, V = hp.value;
     var end = new Date(startYear, 11, 31, 23, 59, 59), dl = Math.max(0, Math.ceil((end - Date.now()) / 864e5));
     var incomeTxt = { "1": "доход до 80 тыс. ₽", "0.5": "доход 80–150 тыс. ₽", "0.25": "доход от 150 тыс. ₽" }[String(state.k)] || "";
@@ -1568,47 +1555,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       paramsTxt: "Расчёт для " + state.age + " " + plural(state.age, ["года", "лет", "лет"]) + ", " + (state.sex === "m" ? "мужчина" : "женщина") + (incomeTxt ? ", " + incomeTxt : "") + (p.reinvest ? ", налоговый вычет возвращается на счёт" : ", без возврата вычета на счёт") + ". Доходность 10 % годовых взята для примера.",
       startYear: startYear, startMonth: startMonth, year: startYear, daysLeft: dl,
       dateTxt: now.getDate() + " " + MONTHS_G[now.getMonth()] + " " + now.getFullYear(),
-      contractUrl: "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=pdf&utm_campaign=pds_million_v14",
       coverBig: g ? rub(p.target) : rub(V),
-      coverTxt: g ? "на счёте через " + yrsShort(g) + ", в " + calYear(g - 1) + " году, при взносе " + rub(p.monthly) + " в месяц. " + (now15 ? "Через 15 лет" : "Когда станут доступны выплаты, " + yrs + ",") + " на счёте будет около " + rub(V) : null,
-      img: {}
+      coverTxt: g ? "на счёте через " + yrsShort(g) + ", в " + calYear(g - 1) + " году, при взносе " + rub(p.monthly) + " в месяц. " + (now15 ? "Через 15 лет" : "Когда станут доступны выплаты, " + yrs + ",") + " на счёте будет около " + rub(V) : null
     };
   }
-  var pdfBusy = false, mqPhone = window.matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)");
-
-  var PDF_IMGS = { logo: ["kit/assets/logo/gf-logo-blue.png", 420] };
-  ["goal", "sources", "dates", "map", "checklist", "scenarios", "protection", "contract", "time"].forEach(function (name) {
-    PDF_IMGS[name] = [PDF_BASE + "art/" + name + ".webp", name === "goal" ? 418 : 256];
+  if (typeof PdsGuard === "undefined") {
+    $$("[data-pdf]").forEach(btn => btn.addEventListener("click", () => exportFailed(btn)));
+  } else PdsGuard.initPdf(state, planData, say, exportFailed, function (b, phone) {
+    track("plan_pdf", { pos: b.getAttribute("data-pos"), layout: phone ? "phone" : "a4" });
+    countPlan(state.monthly, "pdf");
+    haptic(10);
   });
-  $$("[data-pdf]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (pdfBusy || !last) return; pdfBusy = true;
-      var label = $(".pdf-t", b), was = label.textContent; label.textContent = "Готовим план…"; b.setAttribute("aria-busy", "true");
-      b.classList.remove("done"); b.style.setProperty("--pp", 0.25);
-      var phone = mqPhone.matches, D = planData(), keys = Object.keys(PDF_IMGS);
-      track("plan_pdf", { pos: b.getAttribute("data-pos"), layout: phone ? "phone" : "a4" });
-      countPlan(state.monthly, "pdf");
-      Promise.all([loadPdfLib().then(function () { b.style.setProperty("--pp", 0.7); })].concat(keys.map(function (k) { return pdfImage(PDF_IMGS[k][0], PDF_IMGS[k][1]); })))
-        .then(function (r) {
-          keys.forEach(function (k, i) { var x = r[i + 1]; D.img[k] = x && x.url; D.img[k + "Ratio"] = x ? x.ratio : 1; });
-          return window.buildPlanPdf(D, phone ? "phone" : "a4");
-        })
-        .then(function (blob) {
-          b.style.setProperty("--pp", 1);
-          var name = "plan-pds-gazfond.pdf";
-          var file = null; try { file = new File([blob], name, { type: "application/pdf" }); } catch (e) {}
-          if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-            return navigator.share({ files: [file], title: "Мой план ПДС" }).catch(function () {});
-          }
-          var a = doc.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; doc.body.appendChild(a); a.click();
-          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-          say("План сохранён в PDF", b);
-        })
-        .then(function () { b.classList.add("done"); was2 = "План готов"; label.textContent = was2; haptic(10); setTimeout(function () { b.classList.remove("done"); label.textContent = was; }, 1800); }, function () { say("Не получилось собрать PDF, попробуйте ещё раз", b); pdfReady = null; label.textContent = was; })
-        .then(function () { pdfBusy = false; b.removeAttribute("aria-busy"); setTimeout(function () { b.style.setProperty("--pp", 0); }, 600); });
-    });
-  });
-  var was2 = "";
 
   var COUNTER_URL = window.MILLION_COUNTER_URL || "";
   (function () {
