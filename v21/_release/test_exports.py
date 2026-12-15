@@ -76,6 +76,7 @@ def check_pdf(data, mobile, module):
         assert len(doc) == (8 if mobile else 7)
         assert not doc.is_repaired
         assert all('NaN' not in p.get_text() and 'undefined' not in p.get_text() for p in doc)
+        assert '8 800 700-85-85' in ' '.join(doc[-1].get_text().split())
         links = [link['uri'] for p in doc for link in p.get_links()]
         assert links == [CONTRACT + ('pds_million_v12' if module else 'pds_million_v14'), QR], links
         if not mobile:

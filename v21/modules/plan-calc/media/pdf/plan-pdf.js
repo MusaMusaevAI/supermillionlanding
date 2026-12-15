@@ -489,6 +489,7 @@ const buildPlanPdf = (function () {
     }
 
     function nextSteps() {
+      const phoneNumber = "8 800 700-85-85";
       var y0 = head("Следующий шаг", "Начните в этом году", "", "contract");
       var width = phone ? W : HW, y = y0;
       art("time", m, y, 62);
@@ -506,7 +507,7 @@ const buildPlanPdf = (function () {
         rr(m, y, W, 46, 12, C.card); T("Открыть расчёт на сайте", G.w / 2, y + 15.5, { size: 12.75, bold: true, color: C.blue, align: "center" });
         doc.link(m, y, W, 46, { url: code.url });
         y += 46 + 12;
-        T("8 800 700 75 50 · бесплатно по России", G.w / 2, y, { size: 11.25, color: C.muted, align: "center" });
+        T(phoneNumber + " · бесплатно по России", G.w / 2, y, { size: 11.25, color: C.muted, align: "center" });
         y += 26;
         var fam = [["Перешлите план близким.", 1], [" У каждого взрослого своя господдержка до 36 000 ₽ в год", 0]];
         var fh = RT(fam, 0, 0, { size: 11.25, maxW: W - 30, measure: true, lh: 1.42 }) + 27;
@@ -532,7 +533,7 @@ const buildPlanPdf = (function () {
       var qtx2 = X2 + 46 * MM, qtw2 = X2 + HW - 5 * MM - qtx2;
       var yy7 = T("Расчёт на телефоне", qtx2, y + 7 * MM, { size: 12.5, bold: true });
       yy7 = T("Наведите камеру на код: откроется страница с калькулятором. Можно поменять взнос и посмотреть другие варианты", qtx2, yy7 + 4, { size: 9, color: C.muted, maxW: qtw2, lh: 1.42 });
-      yy7 = T("8 800 700 75 50", qtx2, yy7 + 8, { size: 12, bold: true });
+      yy7 = T(phoneNumber, qtx2, yy7 + 8, { size: 12, bold: true });
       T("звонок по России бесплатный", qtx2, yy7 + 1, { size: 9, color: C.muted });
       y += qh2 + 7 * MM;
       T(disclaimer, X2, y, { size: 9.25, color: C.muted, maxW: HW, lh: 1.35 });
