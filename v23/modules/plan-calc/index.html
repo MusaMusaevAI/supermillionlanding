@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-iceQG1q13GHQRxqhRtuPEQ3dUS43+93Ouuyd2u5vDfYPVkiyY9tqkyTi44Iqxed3'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-YIM+dRn96fpRjLpGAi0n2+gy8GbB1OlD3Z9qdVQWFpr7+8UuRtBdeqMCsjmFs3n3'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ваш план · Цель миллион · ГАЗФОНД пенсионные накопления</title>
@@ -1131,6 +1131,9 @@ body.mod{background:var(--bg)}
   .res-two { row-gap:0; }
 }
 @media (max-width:26rem) { .c-legend { grid-template-columns:1fr; } }
+#planOrigin{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin:0 0 1.25rem;font-size:.95rem;line-height:1.45}
+#planOrigin[hidden]{display:none}
+#planOrigin button{padding:.35rem 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 </style>
 </head>
 <body class="mod mod-plan">
@@ -1165,6 +1168,10 @@ body.mod{background:var(--bg)}
   <div class="container">
     <div class="s-head">
       <h2 class="t-h2" id="calcH">Ваш план</h2>
+    </div>
+    <div id="planOrigin" hidden>
+      <span></span>
+      <button type="button">Пересчитать с текущего месяца</button>
     </div>
     <div class="calc">
      <div class="calc-clip" id="calcClip">
@@ -1273,7 +1280,7 @@ body.mod{background:var(--bg)}
         </div>
         <div class="autopay"><svg class="i"><use href="#i-auto"/></svg><span>Удобнее <b>автоплатежом: <span class="num" id="apSum">5 000 ₽</span> в месяц</b>, без ручных переводов.</span></div>
         <div class="res-cta">
-          <a class="btn btn-primary btn-lg" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=widget_plan&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc"><svg class="i"><use href="#i-gov"/></svg>Оформить через Госуслуги</a>
+          <a class="btn btn-primary btn-lg" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=widget_plan&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc"><svg class="i"><use href="#i-gov"/></svg>Оформить через Госуслуги</a>
         </div>
         <button type="button" class="pdf-btn" data-pdf data-pos="calc"><span class="pdf-ic" aria-hidden="true"><svg class="i doc"><use href="#i-doc"/></svg><svg class="i ok"><use href="#i-check"/></svg></span><span class="pdf-t">Скачать план в PDF</span></button>
         <div class="later">
@@ -1301,7 +1308,8 @@ body.mod{background:var(--bg)}
 </footer>
 </main>
 
-<script src="export-guard.js" integrity="sha384-PKYgNfq6vtIPhdPyuE7I82QHocLxVm1/jh2pzKZhNlmC6ZHnUEcSghfwYERwwwS0" data-profile="plan"></script>
+<script src="export-guard.js" integrity="sha384-WNYYGZPr/OPSwUn9pppAEGIvtXxckDHlmmModS07mwoGQyvqSvTJ71dbmU1melZN" data-profile="plan"></script>
+<script src="plan-links.js" integrity="sha384-F4fVImHhXHMihrnI7tw7iYVExWyKbLf6IHB4FnQHud6jn2Bq9NUkuLs1I5b4P3Ju"></script>
 <script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span id="toastT">Готово</span></div>
 
@@ -1651,6 +1659,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   ui.chart.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") tipT = setTimeout(hideTip, 1600); });
   ui.chart.addEventListener("pointercancel", hideTip);
 
+  var showLinkedResult;
   (function () {
     var clip = $("#calcClip"), trk = $("#calcTrack"), pP = $("#pParams"), pR = $("#pResult"), go = $("#calcGo"), back = $("#calcBack");
     var mq = window.matchMedia("(max-width: 64rem)"), face = 0;
@@ -1672,6 +1681,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     go.addEventListener("click", function () { setFace(1); });
     back.addEventListener("click", function () { setFace(0); });
     function reset() { if (mq.matches) { sp.set(face); pP.style.visibility = face ? "hidden" : ""; pR.style.visibility = face ? "" : "hidden"; lockHeight(); } else { trk.style.transform = ""; clip.style.height = ""; pP.style.visibility = ""; pR.style.visibility = ""; } }
+    showLinkedResult = function () {
+      render(false);
+      face = 1;
+      reset();
+    };
     mq.addEventListener ? mq.addEventListener("change", reset) : mq.addListener(reset);
     window.addEventListener("resize", function () { if (!sp.isMoving()) reset(); });
     if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { if (!sp.isMoving() && mq.matches) lockHeight(); }); ro.observe(pP); ro.observe(pR); }
@@ -1715,6 +1729,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
 
   function updateMonth(date) {
     $("#recommendation2026").hidden = date.getFullYear() !== 2026;
+    if (typeof PdsPlanLinks !== "undefined" && PdsPlanLinks.keepMonth(date)) return;
     if (startMonth === date.getMonth() && startYear === date.getFullYear()) return;
     setCalendar(date);
     state.startMonth = startMonth;
@@ -1856,6 +1871,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   if ("MutationObserver" in window) new MutationObserver(function (rs) { rs.forEach(function (r) { if (r.type === "characterData") fixNode(r.target); else r.addedNodes.forEach(fixNode); }); })
     .observe(doc.body, { subtree: true, childList: true, characterData: true });
 
+  if (typeof PdsPlanLinks !== "undefined" && typeof PdsGuard !== "undefined") {
+    PdsPlanLinks.mount({ state, ui, pressed, rangeUi, setGoal, setMonthly, setCalendar, plural, rub,
+      showResult: showLinkedResult, updateMonth, say });
+  } else if (location.hash.startsWith("#calc/")) {
+    say("Не удалось открыть расчёт. Обновите страницу и попробуйте ещё раз.");
+  }
   setMonthly(state.monthly); rangeUi(ui.years); rangeUi(ui.age);
   render(false);
   if (io) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { render(true); o.disconnect(); } }, { threshold: 0.3 }).observe(ui.chart);

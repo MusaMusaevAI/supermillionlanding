@@ -27,7 +27,7 @@ def update(path, data, check):
 def page(folder, check):
     path = folder / 'index.html'
     html = path.read_text(encoding='utf-8')
-    for src in ['export-guard.js', 'reminders.js', 'kit/gazfond.css']:
+    for src in ['export-guard.js', 'reminders.js', 'plan-links.js', 'kit/gazfond.css']:
         if not (folder / src).exists():
             continue
         pattern = r'(<(?:script src|link rel="stylesheet" href)="' + re.escape(src) + r'")(?: integrity="[^"]*")?'
@@ -64,6 +64,7 @@ def build(check):
     if n != 1:
         raise SystemExit('Missing integrity manifest')
     update(guard, data.encode(), check)
+    update(PLAN / 'plan-links.js', (ROOT / 'plan-links.js').read_bytes(), check)
     for folder in (ROOT, HERO, PLAN):
         for name in ['export-guard.js', 'reminders.js']:
             update(folder / name, (ROOT / name).read_bytes(), check)

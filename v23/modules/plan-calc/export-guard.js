@@ -4,10 +4,13 @@ const PdsGuard = (function () {
   const script = document.currentScript;
   const root = new URL(".", script.src);
   const profile = script.dataset.profile;
-  const page = "https://million.gazfond-pn.com/v23/";
-  const qrUrl = page + "?utm_source=plan_pdf&utm_medium=qr&utm_campaign=pds_million_v12";
+  // Тестовая публикация в GitHub Pages возвращает в v23. В продакшене путь версии не нужен.
+  const production = "https://million.gazfond-pn.ru/";
+  const preview = "https://million.gazfond-pn.com/v23/";
+  const page = root.href.startsWith(preview) ? preview : production;
+  const campaign = "pds_million_v23";
   const contract = "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=";
-  const pdfContract = contract + "pdf&utm_campaign=" + (profile === "plan" ? "pds_million_v12" : "pds_million_v14");
+  const pdfContract = contract + "pdf&utm_campaign=" + campaign;
   // Обновляется из проверенных локальных файлов скриптом _checks/build.py.
   const integrity = Object.freeze({
     "media/pdf/art/checklist.webp": "sha384-rnG8gVY+bUNuwyypqj/hdl+hPWaQwMtOnmRub1BK/S+iIKHFy/gufsWQso/DIsF2",
@@ -24,8 +27,8 @@ const PdsGuard = (function () {
     "media/pdf/font-inter-display-500.js": "sha384-cvxNdzZ/U/im2p5Z6lzuklLSq3TGBkIVGoVX+oBY8ea2p8VOUk+Mu+fTEK+Xvksx",
     "media/pdf/font-inter-display-700.js": "sha384-7Iy9ZiBZdE1zNEkSK2tYLFLnKfNQhzn+eUPW2pAOMacBs9wllOSrWGnbvCEU1jKF",
     "media/pdf/jspdf.umd.min.js": "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3",
-    "media/pdf/plan-pdf.js": "sha384-A7vBlpy7nqPiIVsRopF99Lz0kU3yadAP7TYB9StR1MkKOnRDJDP0NfekCm5bkpZb",
-    "media/pdf/qr.json": "sha384-jpauHpHeAyYUXWIKM44h1gTmqcL/Ru/ECxd+haCbiJ0HNwkV99GxmIoz5GM/igVE",
+    "media/pdf/plan-pdf.js": "sha384-qnoAdlFchuYxBkDEc/6EKWaaK4QXRF6qYQYoeaX/guiDeFimeZ94bL+N0/P94ybQ",
+    "media/pdf/qrcode.min.js": "sha384-KUkTC4/k14BY4fH4LfeuHJWk8JzSpPEnTWOlmxl0CzBTr6hll7eRZvho+I93TyMJ",
     "kit/assets/logo/gf-logo-blue.png": "sha384-udedrY/BwFLc/wsxbPwBSekAU2l/Q2ppXolahFMTcUSg/Rr+DWyDNlP9ndinQj3x",
     "img/gf-logo-blue.png": "sha384-udedrY/BwFLc/wsxbPwBSekAU2l/Q2ppXolahFMTcUSg/Rr+DWyDNlP9ndinQj3x"
   });
@@ -41,9 +44,10 @@ const PdsGuard = (function () {
   for (const a of document.querySelectorAll('a[data-goal="cta_contract"]')) {
     const medium = media[a.dataset.pos];
     if (typeof medium !== "string") { a.removeAttribute("href"); continue; }
-    buttons.set(a, contract + medium + "&utm_campaign=pds_million_v20");
+    buttons.set(a, contract + medium + "&utm_campaign=" + campaign);
   }
   for (const a of document.querySelectorAll("a[data-plan-link]")) buttons.set(a, page + "#calc");
+  for (const a of document.querySelectorAll("a[data-legal-link]")) buttons.set(a, page + "#legal");
   for (const a of document.querySelectorAll('a[data-goal="calc_detail_open"]:not([data-plan-link])')) buttons.set(a, "#calc");
   for (const a of document.querySelectorAll('a[data-goal="call"]')) buttons.set(a, "tel:88007008585");
 
@@ -51,7 +55,7 @@ const PdsGuard = (function () {
     if (a.getAttribute("href") !== url) a.setAttribute("href", url);
     if (a.hasAttribute("download")) a.removeAttribute("download");
     if (a.hasAttribute("ping")) a.removeAttribute("ping");
-    const target = url === page + "#calc" ? "_top" : url.startsWith(contract) ? "_blank" : "_self";
+    const target = url.startsWith(page + "#") ? "_top" : url.startsWith(contract) ? "_blank" : "_self";
     if (a.target !== target) a.target = target;
     if (target === "_blank" && a.rel !== "noopener") a.rel = "noopener";
   }
@@ -66,7 +70,7 @@ const PdsGuard = (function () {
     const a = event.target.closest("a");
     if (!a) return;
     if (buttons.has(a)) enforce(a, buttons.get(a));
-    else if (a.matches('[data-goal="cta_contract"], [data-plan-link], [data-goal="calc_detail_open"], [data-goal="call"]')) {
+    else if (a.matches('[data-goal="cta_contract"], [data-plan-link], [data-legal-link], [data-goal="calc_detail_open"], [data-goal="call"]')) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
@@ -195,20 +199,31 @@ const PdsGuard = (function () {
   async function loadTemplate() {
     const img = {};
     const names = ["logo", "goal", "sources", "map", "checklist", "protection", "contract"];
-    const [qr, fonts] = await Promise.all([
-      asset("media/pdf/qr.json").then(response => response.json()),
+    const [fonts] = await Promise.all([
       Promise.all(["font-inter-500", "font-inter-700", "font-inter-display-500", "font-inter-display-700"].map(font)),
       loadScript("jspdf.umd.min"),
       loadScript("plan-pdf"),
+      loadScript("qrcode.min"),
       ...names.map(async name => { img[name] = await image(name); })
     ]);
-    check(qr.url === qrUrl && qr.rows.length === 41 && qr.rows.every(row => /^[01]{41}$/.test(row)));
-    Object.freeze(qr.rows);
-    return Object.freeze({ qr: Object.freeze(qr), img: Object.freeze(img), fonts: Object.freeze(fonts), jsPDF: window.jspdf.jsPDF });
+    return Object.freeze({ img: Object.freeze(img), fonts: Object.freeze(fonts), jsPDF: window.jspdf.jsPDF });
+  }
+
+  // Кешируются только шрифты и иллюстрации. У каждой выгрузки своя ссылка.
+  function planQr(url, phone) {
+    if (phone) return Object.freeze({ url });
+    const qr = newPlanQr(0, "M");
+    qr.addData(url, "Byte");
+    qr.make();
+    const side = qr.getModuleCount();
+    check(Number.isInteger(side) && side >= 21 && side <= 57 && side % 4 === 1);
+    const rows = Array.from({ length: side }, (_, y) =>
+      Array.from({ length: side }, (_, x) => qr.isDark(y, x) ? "1" : "0").join(""));
+    return Object.freeze({ url, rows: Object.freeze(rows) });
   }
 
   // Инварианты собственного шаблона jsPDF. Сторонние PDF не принимаются.
-  async function verifyPdf(blob) {
+  async function verifyPdf(blob, qrUrl) {
     check(blob instanceof Blob && blob.type === "application/pdf" && blob.size >= 10000 && blob.size <= 8 * 1024 * 1024);
     // Учитываем только структуру документа. Сжатые рисунки и шрифты могут содержать любые байты.
     const pdf = new TextDecoder("latin1").decode(await blob.arrayBuffer())
@@ -223,15 +238,15 @@ const PdsGuard = (function () {
     check(links.length === 2 && links[0] === pdfContract && links[1] === qrUrl);
   }
 
-  async function savePdf(data, phone) {
+  async function savePdf(data, phone, qrUrl) {
     check(data && data.hist.length === 480 && Number.isInteger(data.pm) && data.pm >= 1 && data.pm <= 180);
     check(data.hist.every(h => Number.isFinite(h.value) && h.value > 0));
     const firstHit = data.hist.findIndex(h => h.value >= data.target);
     check(data.g === (firstHit === -1 ? null : firstHit + 1));
     if (!template) template = loadTemplate().catch(error => { template = null; throw error; });
-    const assets = await template;
+    const assets = { ...await template, qr: planQr(qrUrl, phone) };
     const blob = buildPlanPdf(data, phone, assets, pdfContract);
-    await verifyPdf(blob);
+    await verifyPdf(blob, qrUrl);
     const name = "plan-pds-gazfond.pdf";
     if (phone && navigator.canShare && navigator.share && typeof File === "function") {
       const files = [new File([blob], name, {type: blob.type})];
@@ -257,7 +272,9 @@ const PdsGuard = (function () {
         const plan = makePlan();
         validate(state);
         check(plan.monthly === state.monthly && plan.target === state.target && plan.first === state.first);
-        if (!await savePdf(plan, phone)) return;
+        check(plan.startMonth === state.startMonth && plan.sex === state.sex && plan.age === state.age && plan.k === state.k);
+        const qrUrl = PdsPlanLinks.create(state, plan.startYear, phone);
+        if (!await savePdf(plan, phone, qrUrl)) return;
         completed(button, phone);
         button.style.setProperty("--pp", 1);
         button.classList.add("done");
@@ -276,5 +293,5 @@ const PdsGuard = (function () {
     bind("[data-remind]", button => create(button, saveCalendar), failed);
   }
 
-  return Object.freeze({ page, validate, initCalendar, initPdf });
+  return Object.freeze({ page, campaign, validate, initCalendar, initPdf });
 })();

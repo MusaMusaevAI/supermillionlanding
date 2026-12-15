@@ -12,13 +12,12 @@ from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL = 'http://127.0.0.1:3000/v23/'
 SITE = 'https://million.gazfond-pn.com/v23/'
-QR = SITE + '?utm_source=plan_pdf&utm_medium=qr&utm_campaign=pds_million_v12'
-CONTRACT = 'https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=pdf&utm_campaign='
+UTM = 'utm_source=plan_pdf&utm_medium={}&utm_campaign=pds_million_v23'
+CONTRACT = 'https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=pdf&utm_campaign=pds_million_v23'
 
 
-def open_page(browser, module='', mobile=False, changed=None, test_id=False, date='2026-12-15'):
+def open_page(browser, module='', mobile=False, changed=None, test_id=False, date='2026-12-15', plan_url=None):
     page = browser.new_page(viewport={'width': 390 if mobile else 1280, 'height': 844},
                             is_mobile=mobile, has_touch=mobile, reduced_motion='reduce',
                             timezone_id='Europe/Moscow', locale='ru-RU')
@@ -32,11 +31,11 @@ def open_page(browser, module='', mobile=False, changed=None, test_id=False, dat
         url = route.request.url
         if test_id and url == 'https://mc.yandex.ru/metrika/tag.js?id=987654321':
             page.tags.append(url)
-            return route.fulfill(content_type='application/javascript', body='/* offline */')
-        if not url.startswith(LOCAL):
+            return route.fulfill(content_type='application/javascript', body='window.testUrl = location.href;')
+        if not url.startswith(SITE):
             page.errors.append('Unexpected request ' + url)
             return route.abort()
-        rel = urlparse(url).path[len('/v23/'):]
+        rel = urlparse(url).path[len(urlparse(SITE).path):]
         path = (ROOT / rel).resolve()
         if path.is_dir():
             path = path / 'index.html'
@@ -49,7 +48,7 @@ def open_page(browser, module='', mobile=False, changed=None, test_id=False, dat
         return route.fulfill(path=path)
 
     page.route('**/*', serve)
-    page.goto(LOCAL + (f'modules/{module}-calc/' if module else ''))
+    page.goto(plan_url or SITE + (f'modules/{module}-calc/' if module else ''))
     if not module:
         if test_id:
             assert page.evaluate('!!(window.ym && window.ym.a)')
@@ -101,11 +100,12 @@ def check_pdf(data, mobile, module):
         assert 'Начните сейчас' in pages[-1]
         assert '8 800 700-85-85' in ' '.join(doc[-1].get_text().split())
         links = [link['uri'] for p in doc for link in p.get_links()]
-        assert links == [CONTRACT + ('pds_million_v12' if module else 'pds_million_v14'), QR], links
+        assert len(links) == 2 and links[0] == CONTRACT, links
+        assert links[1].startswith(SITE + '#calc/k') and links[1].endswith('?' + UTM.format('link' if mobile else 'qr')), links
         if not mobile:
             pixels = doc[-1].get_pixmap(matrix=fitz.Matrix(3, 3), colorspace=fitz.csGRAY)
             result = zxingcpp.read_barcode(Image.frombytes('L', (pixels.width, pixels.height), pixels.samples))
-            assert result and result.text == QR, result
+            assert result and result.text == links[1], result
         return pages
 
 
@@ -117,9 +117,13 @@ def success(browser, module='', mobile=False):
             page.locator('#calcGo').click()
         expect(page.locator("#termNum")).to_have_text(re.compile(r"9\s*700"))
         assert re.sub(r'\D', '', page.locator('#bdTotal').text_content()) == '1005283'
+    if module == 'hero':
+        assert page.locator('[data-plan-link]').get_attribute('href') == SITE + '#calc'
+        assert page.locator('[data-legal-link]').get_attribute('href') == SITE + '#legal'
     button = page.locator('[data-goal=cta_contract]').first
     expected = button.get_attribute('href')
     assert expected.startswith('https://contract-pds.gazfond-pn.ru/?u=nakopimillion&')
+    assert expected.endswith('&utm_campaign=pds_million_v23')
     button.evaluate("a=>a.setAttribute('href', '#changed')")
     assert button.get_attribute('href') == expected
     page.locator('[data-remind]').first.evaluate('b=>b.click()')
@@ -262,6 +266,6 @@ if __name__ == '__main__':
         edge(browser, mobile=False, age=48, goal=1000000, monthly=5400, expected='1 006 549 ₽')
         edge(browser, mobile=True, age=35, goal=50000000, monthly=500000, initial=100000,
              expected='Цель достигнута', date='2026-09-10')
-        for asset in ('qr.json', 'goal.webp', 'font-inter-500.js', 'jspdf.umd.min.js', 'plan-pdf.js', 'reminders.js', 'export-guard.js'):
+        for asset in ('qrcode.min.js', 'plan-links.js', 'goal.webp', 'font-inter-500.js', 'jspdf.umd.min.js', 'plan-pdf.js', 'reminders.js', 'export-guard.js'):
             reject_changed(browser, asset)
         browser.close()

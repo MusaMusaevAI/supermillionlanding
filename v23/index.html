@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-s6YsNrULcxlb/Pilw2xG/Y9LsTsJDCJ4sBMad+O7I9DPDqUEfhJ43RVMHO/h2n5y'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-umRV18yKi3ztUnET7WJeE6p32CWSmnmkPbL0JRFDyUasN9qAGRzN7RRfLArhh2gw'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="ГАЗФОНД пенсионные накопления">
 <meta property="og:title" content="Цель миллион · программа долгосрочных сбережений">
 <meta property="og:description" content="Копите в комфортном темпе. Государство может добавить до 36 000 ₽ в год, при соблюдении условий можно получить налоговый вычет. Доход от размещения средств не гарантирован. Посчитайте свой план и оформите договор через Госуслуги.">
-<meta property="og:url" content="https://million.gazfond-pn.com/v23/">
+<meta property="og:url" content="https://million.gazfond-pn.ru/">
 <meta name="twitter:card" content="summary">
 
 <link rel="stylesheet" href="kit/gazfond.css" integrity="sha384-k0DnFsjpLUAXY6IVxZzFZxC05xMRmuTOXjBPJlND6zdcoDlXKEskivjl34dKwBXd">
@@ -537,6 +537,9 @@ html {
   }
   .__gf-cookies-notification button { margin-top: 12px; }
 }
+#planOrigin{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin:0 0 1.25rem;font-size:.95rem;line-height:1.45}
+#planOrigin[hidden]{display:none}
+#planOrigin button{padding:.35rem 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 </style>
 </head>
 <body>
@@ -568,7 +571,7 @@ html {
         <div class="m-hero-cta">
           <div class="gf-btn-row gf-btn-row--stack">
             <a class="gf-btn gf-btn--orange gf-btn--lg" href="#calc" data-goal="calc_detail_open" data-pos="hero">Рассчитать свой план</a>
-            <a class="gf-btn gf-btn--lg" id="heroCta" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=hero&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="hero">Оформить через Госуслуги</a>
+            <a class="gf-btn gf-btn--lg" id="heroCta" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=hero&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="hero">Оформить через Госуслуги</a>
           </div>
         </div>
         <ul class="m-trust m-trust--list">
@@ -616,6 +619,10 @@ html {
   <section class="gf-section gf-container ym-hide-content" id="calc" aria-labelledby="calcH">
     <div class="gf-section__head">
       <h2 class="gf-h2" id="calcH">Ваш план</h2>
+    </div>
+    <div id="planOrigin" hidden>
+      <span></span>
+      <button type="button">Пересчитать с текущего месяца</button>
     </div>
     <div class="m-clip" id="calcClip">
      <div class="m-track" id="calcTrack">
@@ -751,7 +758,7 @@ html {
               <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="calc"><svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 19L5.00488 19.0986C5.02757 19.3276 5.12883 19.5429 5.29297 19.707C5.48051 19.8946 5.73478 20 6 20H18C18.2652 20 18.5195 19.8946 18.707 19.707C18.8946 19.5195 19 19.2652 19 19V16H21V19C21 19.7957 20.6837 20.5585 20.1211 21.1211C19.5585 21.6837 18.7957 22 18 22H6C5.20435 22 4.44152 21.6837 3.87891 21.1211C3.3163 20.5585 3 19.7957 3 19V16H5V19ZM13 13.5859L17 9.58594L18.4141 11L12 17.4141L5.58594 11L7 9.58594L11 13.5859V3H13V13.5859Z"/></svg><span class="pdf-t">Скачать личный план в&nbsp;PDF</span></button>
             </div>
           </div>
-          <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=calc&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc">Оформить через Госуслуги</a>
+          <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=calc&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc">Оформить через Госуслуги</a>
           <div class="m-reminder"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="calc"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе до&nbsp;31&nbsp;декабря</button></div>
         </div>
 
@@ -766,15 +773,15 @@ html {
       <p class="gf-lead gf-c-secondary">Оформите договор долгосрочных сбережений онлайн<sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
     </div>
     <div class="gf-cols-3">
-      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
+      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
         <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 1</span><h3 class="gf-card__title">Нажмите «Оформить через Госуслуги» и&nbsp;войдите: часть данных подставится автоматически</h3></div>
         <span class="gf-card__arrow"></span>
       </a>
-      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
+      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
         <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 2</span><h3 class="gf-card__title">Проверьте анкету и&nbsp;условия договора</h3></div>
         <span class="gf-card__arrow"></span>
       </a>
-      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
+      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
         <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 3</span><h3 class="gf-card__title">Внесите первый личный сберегательный взнос</h3></div>
         <span class="gf-card__arrow"></span>
       </a>
@@ -787,7 +794,7 @@ html {
         <p class="gf-lead gf-c-secondary"><span id="seasonText">Выберите удобную сумму и настройте автоплатёж на день после зарплаты.</span><sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
       </div>
       <div class="gf-stack gf-stack--8">
-        <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
+        <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
         <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M12 17v-6" /><path d="M9.5 14.5l2.5 2.5l2.5 -2.5" /></svg><span class="pdf-t">Скачать план в&nbsp;PDF</span></button>
         <div class="m-reminder"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе до&nbsp;31&nbsp;декабря</button></div>
       </div>
@@ -864,7 +871,7 @@ html {
 </div>
 
 <div class="m-mbar" id="mbar" aria-hidden="true">
-  <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" id="mbBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=mbar&amp;utm_campaign=pds_million_v20" target="_blank" rel="noopener" tabindex="-1" data-goal="cta_contract" data-pos="mbar">Оформить через Госуслуги</a>
+  <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" id="mbBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=mbar&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" tabindex="-1" data-goal="cta_contract" data-pos="mbar">Оформить через Госуслуги</a>
 </div>
 
 <div class="__gf-cookies-notification">
@@ -899,7 +906,8 @@ html {
 })();
 </script>
 
-<script src="export-guard.js" integrity="sha384-PKYgNfq6vtIPhdPyuE7I82QHocLxVm1/jh2pzKZhNlmC6ZHnUEcSghfwYERwwwS0" data-profile="landing"></script>
+<script src="export-guard.js" integrity="sha384-WNYYGZPr/OPSwUn9pppAEGIvtXxckDHlmmModS07mwoGQyvqSvTJ71dbmU1melZN" data-profile="landing"></script>
+<script src="plan-links.js" integrity="sha384-F4fVImHhXHMihrnI7tw7iYVExWyKbLf6IHB4FnQHud6jn2Bq9NUkuLs1I5b4P3Ju"></script>
 <script src="reminders.js" integrity="sha384-IqMdDI/RAy89Yn9s0lZpwb7xOQWQaysFpXDpwmeibwTp3iywYG2G96X6NR7206+6"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
@@ -1301,6 +1309,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   ui.chart.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") tipT = setTimeout(hideTip, 1600); });
   ui.chart.addEventListener("pointercancel", hideTip);
 
+  var showLinkedResult;
   (function () {
     var clip = $("#calcClip"), trk = $("#calcTrack"), pP = $("#pParams"), pR = $("#pResult"), go = $("#calcGo"), back = $("#calcBack");
     var mq = window.matchMedia("(max-width: 1139.98px)"), face = 0;
@@ -1323,6 +1332,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     go.addEventListener("click", function () { setFace(1); });
     back.addEventListener("click", function () { setFace(0); });
     function reset() { if (mq.matches) { sp.set(face); pP.style.visibility = face ? "hidden" : ""; pR.style.visibility = face ? "" : "hidden"; lockHeight(); } else { trk.style.transform = ""; clip.style.height = ""; pP.style.visibility = ""; pR.style.visibility = ""; } }
+    showLinkedResult = function () {
+      render(false); renderEx();
+      face = 1;
+      reset();
+    };
     mq.addEventListener ? mq.addEventListener("change", reset) : mq.addListener(reset);
     window.addEventListener("resize", function () { if (!sp.isMoving()) reset(); });
     if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { if (!sp.isMoving() && mq.matches) lockHeight(); }); ro.observe(pP); ro.observe(pR); }
@@ -1347,7 +1361,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   const METRIKA_ID = Number(document.querySelector('meta[name="metrika-id"]').content) || 0;
 
   function initMetrika() {
-    if (!METRIKA_ID || window.__millionMetrikaId === METRIKA_ID) return;
+    if (location.hash.startsWith("#calc/") || !METRIKA_ID || window.__millionMetrikaId === METRIKA_ID) return;
 
     // Учитываем и уже работающий счётчик, и init в очереди до загрузки tag.js.
     const queued = window.ym && window.ym.a;
@@ -1476,6 +1490,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       ? "Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря."
       : "Выберите удобную сумму и настройте автоплатёж на день после зарплаты.";
     $("#seasonImage").src = "kit/assets/3d/primary/" + (yearEnd ? "hourglass" : "safe") + ".webp";
+    if (typeof PdsPlanLinks !== "undefined" && PdsPlanLinks.keepMonth(date)) return;
     if (startMonth === date.getMonth() && startYear === date.getFullYear()) return;
     setCalendar(date);
     state.startMonth = startMonth;
@@ -1602,6 +1617,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     s.set(0); setTimeout(function () { s.to(1000000, { damping: 1, response: 0.9 }); }, 250);
   })();
 
+  if (typeof PdsPlanLinks !== "undefined" && typeof PdsGuard !== "undefined") {
+    PdsPlanLinks.mount({ state, ui, pressed, rangeUi, setGoal, setMonthly, setCalendar, plural, rub,
+      showResult: showLinkedResult, updateMonth, say });
+  } else if (location.hash.startsWith("#calc/")) {
+    say("Не удалось открыть расчёт. Обновите страницу и попробуйте ещё раз.");
+  }
   setMonthly(state.monthly); rangeUi(ui.years); rangeUi(ui.age);
   render(false); renderEx();
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { render(true); o.disconnect(); } }, { threshold: 0.3 }).observe(ui.chart);

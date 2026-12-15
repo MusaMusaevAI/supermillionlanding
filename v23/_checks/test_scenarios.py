@@ -5,7 +5,8 @@ import shutil
 from fractions import Fraction
 from math import floor
 
-from test_exports import check_pdf, download, open_page, sync_playwright
+import fitz
+from test_exports import SITE, UTM, check_pdf, download, open_page, sync_playwright
 
 # Start month, sex, age, monthly amount, target, initial deposit, support rate,
 # reinvest tax refund, requested years (0 means the user specified the amount).
@@ -102,6 +103,40 @@ def verify(case, pages, screen):
                 assert all(row[0] < target for row in cheaper)
 
 
+def verify_link(browser, case, pdf, screen, mobile):
+    month, sex, age, _, target, first, rate, tax, years = case
+    monthly = int(re.sub(r'\D', '', screen['monthlyNum']))
+    medium = 'link' if mobile else 'qr'
+    with fitz.open(stream=pdf, filetype='pdf') as doc:
+        url = doc[-1].get_links()[1]['uri']
+    income = [1, .5, .25].index(rate) + 1
+    assert url == (f'{SITE}#calc/k{monthly}/e{income}/s{1 if sex == "f" else 2}/a{age}/g{target}/f{first}'
+                   f'/r{int(tax)}/m{int(bool(years))}/y{years or 5}/d2026{month:02d}?{UTM.format(medium)}')
+    # Fresh browser context, the other layout, and a different calendar year.
+    new = open_page(browser, plan_url=url, mobile=not mobile, date='2027-01-15', test_id=True)
+    try:
+        assert new.url == SITE + '?' + UTM.format(medium) + '#calc'
+        assert new.evaluate('window.testUrl') == new.url
+        assert new.locator('#pResult').is_visible() and new.locator('#planOrigin').is_visible()
+        assert new.locator('#pParams').is_visible() == mobile
+        assert 0 <= new.locator('#calcH').bounding_box()['y'] < 230
+        assert int(new.locator('#age').input_value()) == age
+        assert int(new.locator('#years').input_value()) == (years or 5)
+        assert new.locator('#reinvest').is_checked() == tax
+        assert int(re.sub(r'\D', '', new.locator('#monthlyNum').input_value())) == monthly
+        for group, name, value in [('sexSeg', 'sex', sex), ('firstSeg', 'v', first),
+                                   ('incomeSeg', 'k', rate), ('modeSeg', 'mode', 'term' if years else 'monthly')]:
+            assert new.locator(f'#{group} [aria-pressed=true]').get_attribute('data-' + name) == str(value)
+        goal = new.locator('#goalSeg [aria-pressed=true]').get_attribute('data-v')
+        assert int(new.locator('#goalNum').input_value() if goal == 'custom' else goal) == target
+        assert ' '.join(new.locator('#bdTotal').text_content().split()) in (screen.get('bdTotal') or screen['bdHead'])
+        for key in ('bContrib', 'bCofin', 'bDed', 'bInc'):
+            assert ' '.join(new.locator('#' + key).text_content().split()) == screen[key]
+        assert not new.errors, new.errors
+    finally:
+        new.close()
+
+
 def run(browser, module, case, mobile):
     date = f'2026-{case[0]:02d}-15'
     # Keep a tab open overnight, including across New Year, without pageshow.
@@ -134,12 +169,15 @@ def run(browser, module, case, mobile):
             page.locator('#calcGo').click()
         if opened != date:
             page.clock.set_fixed_time(date + 'T10:41:58+03:00')
-        pages = check_pdf(download(page, '[data-pdf]:visible'), mobile, module)
+        pdf = download(page, '[data-pdf]:visible')
+        pages = check_pdf(pdf, mobile, module)
         fields = page.evaluate("""() => Object.fromEntries(
           ['bdTotal','bdHead','termSub','needOut','monthlyNum','bContrib','bCofin','bDed','bInc']
             .map(id => document.getElementById(id)).filter(Boolean)
             .map(el => [el.id, el.value || el.textContent]))""")
-        verify(case, pages, {key: ' '.join(value.split()) for key, value in fields.items()})
+        screen = {key: ' '.join(value.split()) for key, value in fields.items()}
+        verify(case, pages, screen)
+        verify_link(browser, case, pdf, screen, mobile)
         assert not page.errors, page.errors
     finally:
         page.close()
