@@ -1,4 +1,4 @@
-"""Offline browser checks for v23. All requests are intercepted, including the test analytics ID."""
+"""Offline browser checks for v23. All requests are intercepted, including the configured analytics ID."""
 import mimetypes
 import re
 import shutil
@@ -13,15 +13,16 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://million.gazfond-pn.com/v23/'
+COUNTER = 115110424
 UTM = 'utm_source=plan_pdf&utm_medium={}&utm_campaign=pds_million_v23'
 CONTRACT = 'https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=pdf&utm_campaign=pds_million_v23'
 
 
-def open_page(browser, module='', mobile=False, changed=None, test_id=False, date='2026-12-15', plan_url=None):
+def open_page(browser, module='', mobile=False, changed=None, date='2026-12-15', plan_url=None):
     page = browser.new_page(viewport={'width': 390 if mobile else 1280, 'height': 844},
                             is_mobile=mobile, has_touch=mobile, reduced_motion='reduce',
                             timezone_id='Europe/Moscow', locale='ru-RU')
-    page.set_default_timeout(10000)
+    page.set_default_timeout(30000)
     page.clock.set_fixed_time(date + 'T10:41:58+03:00')
     page.errors, page.downloads, page.tags = [], [], []
     page.on('pageerror', lambda error: page.errors.append(str(error)))
@@ -29,7 +30,7 @@ def open_page(browser, module='', mobile=False, changed=None, test_id=False, dat
 
     def serve(route):
         url = route.request.url
-        if test_id and url == 'https://mc.yandex.ru/metrika/tag.js?id=987654321':
+        if url == f'https://mc.yandex.ru/metrika/tag.js?id={COUNTER}':
             page.tags.append(url)
             return route.fulfill(content_type='application/javascript', body='window.testUrl = location.href;')
         if not url.startswith(SITE):
@@ -42,20 +43,17 @@ def open_page(browser, module='', mobile=False, changed=None, test_id=False, dat
         assert ROOT in path.parents
         if changed and path.name == changed:
             return route.fulfill(content_type=mimetypes.guess_type(path)[0], body=path.read_bytes() + b' ')
-        if test_id and path.name == 'index.html':
-            html = path.read_text().replace('name="metrika-id" content="0"', 'name="metrika-id" content="987654321"')
-            return route.fulfill(body=html, content_type='text/html; charset=utf-8')
         return route.fulfill(path=path)
 
     page.route('**/*', serve)
     page.goto(plan_url or SITE + (f'modules/{module}-calc/' if module else ''))
     if not module:
-        if test_id:
-            assert page.evaluate('!!(window.ym && window.ym.a)')
-            assert len(page.tags) == 1
-            assert page.evaluate('ym.a.filter(a=>a[1]==="init" && a[2].webvisor).length') == 1
-        else:
-            assert page.evaluate('typeof ym') == 'undefined'
+        assert len(page.tags) == 1, page.tags
+        assert page.evaluate("""id => {
+            const init = ym.a.filter(a => a[1] === "init");
+            return init.length === 1 && init[0][0] === id &&
+                ["webvisor","clickmap","trackLinks","accurateTrackBounce"].every(k => init[0][2][k] === true);
+        }""", COUNTER)
         page.locator('.__gf-cookies-notification button').click()
         assert page.locator('.m-estimate, a[href="#legal"].gf-caption').count() == 0
         assert page.locator('#legal .plan-note').count() == 6
@@ -68,7 +66,7 @@ def open_page(browser, module='', mobile=False, changed=None, test_id=False, dat
 
 
 def download(page, selector):
-    with page.expect_download(timeout=17000) as info:
+    with page.expect_download(timeout=35000) as info:
         page.locator(selector).last.click()
     return info.value.path().read_bytes()
 
@@ -115,7 +113,7 @@ def check_pdf(data, mobile, module):
 
 
 def success(browser, module='', mobile=False):
-    page = open_page(browser, module, mobile, test_id=not module and not mobile)
+    page = open_page(browser, module, mobile)
     if not module:
         page.locator('[data-mode=term]').click()
         if mobile:

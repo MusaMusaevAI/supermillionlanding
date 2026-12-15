@@ -32,7 +32,7 @@ def repeated_export(browser):
 
 
 def restore_and_refresh(browser, url):
-    page = open_page(browser, mobile=True, plan_url=url, test_id=True, date='2027-06-15')
+    page = open_page(browser, mobile=True, plan_url=url, date='2027-06-15')
     for width, height in [(390, 844), (320, 640), (768, 1024)]:
         if width != 390:
             page.set_viewport_size(dict(width=width, height=height))
@@ -56,7 +56,7 @@ def restore_and_refresh(browser, url):
 
 
 def invalid_links(browser, url):
-    page = open_page(browser, plan_url=url.replace('k5500', 'k5501'), test_id=True)
+    page = open_page(browser, plan_url=url.replace('k5500', 'k5501'))
     for old, new in [('e2', 'e4'), ('s1', 's3'), ('a48', 'a71'), ('g1000000', 'g99999999'),
                      ('f0', 'f1'), ('r1', 'r9'), ('m0', 'm2'), ('y5', 'y1'), ('d202612', 'd202613'),
                      ('k5500', 'k5500/k5000'), ('utm_source=plan_pdf', 'redirect=https://example.org')]:

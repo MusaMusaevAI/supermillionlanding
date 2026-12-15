@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-mnxqZqxQbrpfIivtPemJgRHRhQcjEXbocfCOTIe77a3tainrJT8w5CKc6miacOug'">
-<meta name="metrika-id" content="0">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-fFa2qPITJn2IShuRgPgMo3xtqxOPgW+pzrHb+o2enL3+iP/nYzsjcNuPzjXF5Bib'">
+<meta name="metrika-id" content="115110424" data-site="https://million.gazfond-pn.com/v23/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
 <meta name="description" content="Копите в комфортном темпе. Государство может добавить до 36 000 ₽ в год, при соблюдении условий можно получить налоговый вычет. Доход от размещения средств не гарантирован. Посчитайте свой план и оформите договор через Госуслуги.">
@@ -915,9 +915,10 @@ html {
 })();
 </script>
 
-<script src="export-guard.js" integrity="sha384-0c/LnKDDg2PAL3q+G72EvZBlGa3TuhHlT1UZwK9dKfJ4yKPN2aAcpO/U6evJe1X/" data-profile="landing"></script>
-<script src="plan-links.js" integrity="sha384-F4fVImHhXHMihrnI7tw7iYVExWyKbLf6IHB4FnQHud6jn2Bq9NUkuLs1I5b4P3Ju"></script>
-<script src="reminders.js" integrity="sha384-3KeUKTAlxNgZ9QTVRAmr4+ueHcDu7gPrm654j6abbxX08xOvtmN3gkMvQvXmZXL4"></script>
+<script src="export-guard.js" integrity="sha384-YrH/8WwJiQx+cQpXrtz9b5DHKSm7P726ju8gNPAEWzZgZZC2+1qddv4kWDmKvPia" data-profile="landing"></script>
+<script src="plan-goals.js" integrity="sha384-6/qe3AZAolA0oWRW2opRQJ5IxdsrRhZ1zgsNFPrgKS17MYgM19SR5FPaUaG2knT4"></script>
+<script src="plan-links.js" integrity="sha384-w1JJCKUlR/TL3n+TYKASWajCGhC5ELPDOx/UNFsQEVGhddOjaj4yJ+GbdwcFvCS0"></script>
+<script src="reminders.js" integrity="sha384-z7sJtcMifmwu71ePKaude94CIakdVt8BtKilCFZd6uF2bDmD/7z9XWPCYQauHBtg"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
 <script>
@@ -1154,6 +1155,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   seg(ui.mode, "data-mode", function (m) { state.mode = m; ui.fieldMonthly.hidden = m !== "monthly"; ui.fieldTerm.hidden = m !== "term"; schedule(true); });
   seg(ui.goalSeg, "data-v", function (v) { if (v === "custom") { ui.goalCustom.hidden = false; ui.goalNum.focus({ preventScroll: true }); setGoal(clamp(digits(ui.goalNum) || 1000000, 100000, 50000000)); } else { ui.goalCustom.hidden = true; setGoal(+v); } schedule(true); });
   ui.goalNum.addEventListener("input", function () { var v = digits(ui.goalNum); if (v >= 100000) { setGoal(Math.min(v, 50000000)); schedule(); } });
+  ui.goalNum.addEventListener("keydown", function (e) { if (e.key === "Enter") ui.goalNum.blur(); });
   ui.goalNum.addEventListener("change", function () { var v = clamp(Math.round((digits(ui.goalNum) || 1000000) / 10000) * 10000, 100000, 50000000); ui.goalNum.value = v; setGoal(v); schedule(); });
   ui.years.addEventListener("input", function () { state.years = +ui.years.value; rangeUi(ui.years); ui.yearsOut.textContent = state.years + " " + plural(state.years, ["год", "года", "лет"]); schedule(); });
   ui.age.addEventListener("input", function () { state.age = +ui.age.value; rangeUi(ui.age); ui.ageOut.textContent = state.age + " " + plural(state.age, ["год", "года", "лет"]); schedule(); });
@@ -1367,7 +1369,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     });
   });
 
-  const METRIKA_ID = Number(document.querySelector('meta[name="metrika-id"]').content) || 0;
+  // Копии релиза, локальные проверки и соседние версии не попадают в отчёты.
+  const metrika = document.querySelector('meta[name="metrika-id"]');
+  const sitePath = location.origin + location.pathname;
+  const METRIKA_ID = (sitePath === metrika.dataset.site || sitePath === metrika.dataset.site + "index.html")
+    ? Number(metrika.content) || 0 : 0;
 
   function initMetrika() {
     if (location.hash.startsWith("#calc/") || !METRIKA_ID || window.__millionMetrikaId === METRIKA_ID) return;
@@ -1405,17 +1411,18 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     params = params || {};
     try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: goal }, params)); } catch (e) {}
     try {
-      if (METRIKA_ID && typeof window.ym === "function") {
-        // Сохраняем исходное событие в dataLayer. В Метрику не передаём сумму взноса.
-        var goalParams = Object.assign({}, params);
-        delete goalParams.monthly;
-        window.ym(METRIKA_ID, "reachGoal", goal, goalParams);
+      if (METRIKA_ID && !location.hash.startsWith("#calc/") && typeof window.ym === "function") {
+        window.ym(METRIKA_ID, "reachGoal", goal, params);
       }
     } catch (e) {}
   }
+  let onLink;
+  try {
+    if (typeof PdsPlanGoals !== "undefined") onLink = PdsPlanGoals.mount(state, track);
+  } catch (error) { console.warn("Дополнительная аналитика недоступна", error); }
   doc.addEventListener("click", function (e) {
     var a = e.target.closest("[data-goal]"); if (!a) return;
-    track(a.getAttribute("data-goal"), { pos: a.getAttribute("data-pos") || "", monthly: state.monthly });
+    track(a.getAttribute("data-goal"), { pos: a.getAttribute("data-pos") || "" });
   });
   (function () {
     if (!("IntersectionObserver" in window)) return;
@@ -1507,13 +1514,31 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     schedule(false);
   }
 
-  function exportFailed(btn) {
+  function pdfEvent(goal, btn, phone) {
+    track(goal, { pos: btn.dataset.pos, layout: phone ? "phone" : "a4" });
+  }
+  function exportFailed(btn, stage) {
+    if (btn.hasAttribute("data-pdf")) track("plan_pdf_error", { pos: btn.dataset.pos, stage: stage || "unknown" });
+    else track("remind_error", { pos: btn.dataset.pos });
     say("Не удалось проверить файл. Обновите страницу и попробуйте ещё раз.", btn);
   }
+  function unavailable(selector) {
+    let next = 0;
+    $$(selector).forEach(btn => btn.addEventListener("click", event => {
+      if (!event.isTrusted || performance.now() < next) return;
+      next = performance.now() + 1500;
+      if (btn.hasAttribute("data-pdf")) {
+        pdfEvent("plan_pdf_start", btn, matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)").matches);
+      } else track("remind_start", { pos: btn.dataset.pos });
+      exportFailed(btn, "load");
+    }));
+  }
   if (typeof PdsGuard === "undefined" || typeof PdsReminders === "undefined") {
-    $$("[data-remind]").forEach(btn => btn.addEventListener("click", () => exportFailed(btn)));
+    unavailable("[data-remind]");
   } else PdsReminders.init({
     state: state,
+    started: btn => track("remind_start", { pos: btn.dataset.pos }),
+    cancelled: btn => track("remind_cancel", { pos: btn.dataset.pos }),
     failed: exportFailed,
     plan: reminderPlan,
     monthChanged: updateMonth,
@@ -1540,12 +1565,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     };
   }
   if (typeof PdsGuard === "undefined") {
-    $$("[data-pdf]").forEach(btn => btn.addEventListener("click", () => exportFailed(btn)));
+    unavailable("[data-pdf]");
   } else PdsGuard.initPdf(state, planData, say, exportFailed, function (b, phone) {
-    track("plan_pdf", { pos: b.getAttribute("data-pos"), layout: phone ? "phone" : "a4" });
+    pdfEvent("plan_pdf", b, phone);
     countPlan(state.monthly, "pdf");
     haptic(10);
-  });
+  }, pdfEvent);
 
   var COUNTER_URL = window.MILLION_COUNTER_URL || "";
   (function () {
@@ -1628,7 +1653,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
 
   if (typeof PdsPlanLinks !== "undefined" && typeof PdsGuard !== "undefined") {
     PdsPlanLinks.mount({ state, ui, pressed, rangeUi, setGoal, setMonthly, setCalendar, plural, rub,
-      showResult: showLinkedResult, updateMonth, say });
+      showResult: showLinkedResult, updateMonth, say, onLink });
   } else if (location.hash.startsWith("#calc/")) {
     say("Не удалось открыть расчёт. Обновите страницу и попробуйте ещё раз.");
   }

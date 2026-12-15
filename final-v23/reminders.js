@@ -141,9 +141,10 @@ const PdsReminders = (function () {
 
   function init(options) {
     var format = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-    var timer, lastMonth, trigger, saveFile;
+    var timer, lastMonth, trigger, saveFile, awaitingChoice = false;
     var menu = picker(function (event, cal, index) {
       if (!event.isTrusted || !menu.dialog.open) return;
+      awaitingChoice = false;
       try {
         PdsGuard.validate(options.state);
         var schedule = refresh();
@@ -158,6 +159,10 @@ const PdsReminders = (function () {
         menu.dialog.close();
         options.failed(trigger);
       }
+    });
+    if (menu) menu.dialog.addEventListener("close", function () {
+      if (awaitingChoice && options.cancelled) options.cancelled(trigger);
+      awaitingChoice = false;
     });
     if (menu) document.querySelectorAll("[data-remind]").forEach(function (btn) {
       btn.setAttribute("aria-haspopup", "dialog");
@@ -179,6 +184,7 @@ const PdsReminders = (function () {
       return { now: now, events: events };
     }
     PdsGuard.initCalendar(function (btn, save) {
+      if (options.started) options.started(btn);
       var schedule = refresh();
       PdsGuard.validate(options.state);
       if (!menu) {
@@ -189,6 +195,7 @@ const PdsReminders = (function () {
       trigger = btn;
       saveFile = save;
       menu.dialog.showModal();
+      awaitingChoice = true;
     }, options.failed);
     refresh();
     window.addEventListener("pageshow", refresh);

@@ -115,7 +115,7 @@ def verify_link(browser, case, pdf, screen, mobile):
     assert url == (f'{SITE}#calc/k{monthly}/e{income}/s{1 if sex == "f" else 2}/a{age}/g{target}/f{first}'
                    f'/r{int(tax)}/m{int(bool(years))}/y{years or 5}/d2026{month:02d}?{UTM.format(medium)}')
     # Fresh browser context, the other layout, and a different calendar year.
-    new = open_page(browser, plan_url=url, mobile=not mobile, date='2027-01-15', test_id=True)
+    new = open_page(browser, plan_url=url, mobile=not mobile, date='2027-01-15')
     try:
         assert new.url == SITE + '?' + UTM.format(medium) + '#calc'
         assert new.evaluate('window.testUrl') == new.url

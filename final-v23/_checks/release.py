@@ -9,7 +9,7 @@ import zipfile
 from build import ROOT, build, update
 
 SERVER = ROOT.with_name('final-v23-server')
-ENTRY = {'index.html', 'export-guard.js', 'plan-links.js', 'reminders.js', 'reminders.css'}
+ENTRY = {'index.html', 'export-guard.js', 'plan-links.js', 'plan-goals.js', 'reminders.js', 'reminders.css'}
 ASSETS = {'img', 'kit', 'media'}
 EXTRA = {'modules', 'counter', '_checks'}
 STATIC = {'.png', '.jpg', '.webp', '.svg', '.woff2', '.txt', '.js', '.css', '.json'}
@@ -20,8 +20,8 @@ def sums(files):
                    for name, data in sorted(files.items())).encode()
 
 
-def archive(folder, files, check):
-    path = folder / (folder.name + '.zip')
+def archive(folder, files, check, name=None):
+    path = folder / ((name or folder.name) + '.zip')
     if not check:
         folder.mkdir(exist_ok=True)
         stamp = time.localtime()[:6]
@@ -39,6 +39,25 @@ def archive(folder, files, check):
                 raise SystemExit(f'Mismatch in {path.name}: {name}')
     update(folder / 'SHA256SUMS', sums({path.name: path.read_bytes()}), check)
     print(f'{path.name}: {len(files)} verified files')
+
+
+def server_package(public, guide, site, counter):
+    config = f'<meta name="metrika-id" content="{counter}" data-site="{site}">'
+    if not ENTRY.issubset(public) or public['index.html'].count(config.encode()) != 1:
+        raise SystemExit('Missing public files or unexpected counter configuration')
+    html = public['index.html'].decode()
+    policy = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html).group(1)
+    headers = (
+        '# Optional reference for the HTML response only. Check existing policies and inheritance.\n'
+        f'add_header Content-Security-Policy "{policy}; frame-ancestors \'none\'" always;\n'
+        'add_header X-Content-Type-Options nosniff always;\n'
+        'add_header Referrer-Policy strict-origin-when-cross-origin always;\n'
+        'add_header X-Frame-Options DENY always;\n'
+    ).encode()
+    package = {f'public/{key}': data for key, data in public.items()}
+    package.update({'README.md': guide, 'site.sha256': sums(public),
+                    'nginx-headers.conf.example': headers})
+    return package
 
 
 def release(check):
@@ -63,19 +82,8 @@ def release(check):
             public[name] = data
     if not ENTRY.issubset(public) or b'const page = "https://million.gazfond-pn.ru/";' not in public['export-guard.js']:
         raise SystemExit('Check the production entry points and domain')
-    html = public['index.html'].decode()
-    policy = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html).group(1)
-    headers = (
-        '# Optional reference for the HTML response only. Check existing policies and inheritance.\n'
-        f'add_header Content-Security-Policy "{policy}; frame-ancestors \'none\'" always;\n'
-        'add_header X-Content-Type-Options nosniff always;\n'
-        'add_header Referrer-Policy strict-origin-when-cross-origin always;\n'
-        'add_header X-Frame-Options DENY always;\n'
-    ).encode()
     guide = (ROOT / '_checks/deploy.md').read_bytes()
-    package = {f'public/{key}': data for key, data in public.items()}
-    package.update({'README.md': guide, 'site.sha256': sums(public),
-                    'nginx-headers.conf.example': headers})
+    package = server_package(public, guide, 'https://million.gazfond-pn.ru/', 115110419)
     archive(ROOT, source, check)
     archive(SERVER, package, check)
     update(SERVER / 'README.md', guide, check)

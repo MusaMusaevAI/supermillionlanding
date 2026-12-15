@@ -27,7 +27,7 @@ def update(path, data, check):
 def page(folder, check):
     path = folder / 'index.html'
     html = path.read_text(encoding='utf-8')
-    for src in ['export-guard.js', 'reminders.js', 'reminders.css', 'plan-links.js', 'kit/gazfond.css']:
+    for src in ['export-guard.js', 'reminders.js', 'reminders.css', 'plan-links.js', 'plan-goals.js', 'kit/gazfond.css']:
         if not (folder / src).exists():
             continue
         pattern = r'(<(?:script src|link rel="stylesheet" href)="' + re.escape(src) + r'")(?: integrity="[^"]*")?'

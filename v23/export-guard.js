@@ -243,15 +243,20 @@ const PdsGuard = (function () {
     check(links.length === 2 && links[0] === pdfContract && links[1] === qrUrl);
   }
 
-  async function savePdf(data, phone, qrUrl) {
+  async function savePdf(data, phone, qrUrl, setStage) {
     check(data && data.hist.length === 480 && Number.isInteger(data.pm) && data.pm >= 1 && data.pm <= 180);
     check(data.hist.every(h => Number.isFinite(h.value) && h.value > 0));
     const firstHit = data.hist.findIndex(h => h.value >= data.target);
     check(data.g === (firstHit === -1 ? null : firstHit + 1));
+    setStage("load");
     if (!template) template = loadTemplate().catch(error => { template = null; throw error; });
-    const assets = { ...await template, qr: planQr(qrUrl, phone) };
+    const loaded = await template;
+    setStage("build");
+    const assets = { ...loaded, qr: planQr(qrUrl, phone) };
     const blob = buildPlanPdf(data, phone, assets, pdfContract);
+    setStage("check");
     await verifyPdf(blob, qrUrl);
+    setStage("save");
     const name = "plan-pds-gazfond.pdf";
     if (phone && navigator.canShare && navigator.share && typeof File === "function") {
       const files = [new File([blob], name, {type: blob.type})];
@@ -264,22 +269,33 @@ const PdsGuard = (function () {
     return true;
   }
 
-  function initPdf(state, makePlan, say, failed, completed) {
+  function initPdf(state, makePlan, say, failed, completed, progress = () => {}) {
+    // bind допускает только одну активную выгрузку.
+    let stage;
+    function setStage(value) { stage = value; }
     const mobile = matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)");
     bind("[data-pdf]", async button => {
-      validate(state);
+      stage = "unknown";
       const phone = mobile.matches;
+      progress("plan_pdf_start", button, phone);
+      stage = "check";
+      validate(state);
       const label = button.querySelector(".pdf-t");
       const original = label.textContent;
       label.textContent = "Готовим план…";
       button.style.setProperty("--pp", 0.25);
       try {
+        stage = "build";
         const plan = makePlan();
+        stage = "check";
         validate(state);
         check(plan.monthly === state.monthly && plan.target === state.target && plan.first === state.first);
         check(plan.startMonth === state.startMonth && plan.sex === state.sex && plan.age === state.age && plan.k === state.k);
         const qrUrl = PdsPlanLinks.create(state, plan.startYear, phone);
-        if (!await savePdf(plan, phone, qrUrl)) return;
+        if (!await savePdf(plan, phone, qrUrl, setStage)) {
+          progress("plan_pdf_cancel", button, phone);
+          return;
+        }
         completed(button, phone);
         button.style.setProperty("--pp", 1);
         button.classList.add("done");
@@ -291,7 +307,7 @@ const PdsGuard = (function () {
         button.style.setProperty("--pp", 0);
         label.textContent = original;
       }
-    }, failed);
+    }, button => failed(button, stage));
   }
 
   function initCalendar(create, failed) {

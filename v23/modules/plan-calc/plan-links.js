@@ -45,6 +45,8 @@ const PdsPlanLinks = (function () {
     }
     const [code, query] = hash.length <= 180 ? hash.split(/\?(.*)/s) : [""];
     const plan = (!query || query === tags("qr") || query === tags("link")) && decode(code);
+    // Только свежий переход. Повторная загрузка #calc читает историю без medium.
+    if (plan) plan.medium = !query ? "unknown" : query === tags("qr") ? "qr" : "link";
     const url = new URL(location.href);
     url.hash = "calc";
     if (plan && query) {
@@ -70,6 +72,7 @@ const PdsPlanLinks = (function () {
     function apply(plan) {
       if (!plan) return;
       if (plan.invalid) {
+        if (opts.onLink) opts.onLink(null);
         opts.say("Ссылка повреждена. Проверьте параметры расчёта.");
         return;
       }
@@ -101,6 +104,7 @@ const PdsPlanLinks = (function () {
         start.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
       keepMonth(new Date());
       opts.showResult();
+      if (plan.medium && opts.onLink) opts.onLink(plan.medium);
       // После перезагрузки браузер может восстановить старую прокрутку уже после первой отрисовки.
       const show = () => requestAnimationFrame(() => {
         if (location.hash === "#calc" || location.hash.startsWith("#calc/")) {
