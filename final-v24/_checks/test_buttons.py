@@ -6,7 +6,7 @@ from browser import ROOT, WORK, session, visit
 DEST=ROOT/'review'
 WIDTHS=(320,390,1024,1139,1140,1440)
 ORANGE=[255,125,74]
-DARK=[28,31,53]
+DARK=[48,48,48]
 
 
 def luminance(rgb):
@@ -31,7 +31,7 @@ def measure(p,name,selector,phase,width):
           const s=getComputedStyle(b), r=b.getBoundingClientRect(), box=b.parentElement.getBoundingClientRect();
           return {color:s.color,background:s.backgroundColor,geometry:[r.x,r.y-box.y,r.width,r.height],
              hover:b.matches(':hover'),focus:b.matches(':focus-visible'),outline:s.outlineStyle,
-             size:s.fontSize,goal:b.dataset.goal || b.id,pos:b.dataset.pos,href:b.getAttribute('href')};
+             size:s.fontSize,weight:s.fontWeight,goal:b.dataset.goal || b.id,pos:b.dataset.pos,href:b.getAttribute('href')};
         }""")
         fg,bg=([int(i) for i in re.findall(r'\d+',r[k])] for k in ('color','background'))
         a,b=sorted([luminance(fg),luminance(bg)])
@@ -39,7 +39,7 @@ def measure(p,name,selector,phase,width):
         if state!='normal':
             assert r[state],(width,name,r)
         if phase=='after':
-            assert bg==ORANGE and fg==DARK and r['ratio']>=4.5,(width,name,r)
+            assert bg==ORANGE and fg==DARK and r['weight']=='500' and r['ratio']>=4.5,(width,name,r)
             assert state!='focus' or r['outline']!='none'
         if state=='normal' and width in (390,1440) and name in ('show','contract'):
             button.screenshot(path=DEST/phase/f'{width}-{name}.png')

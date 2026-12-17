@@ -5,10 +5,11 @@ import re
 import tempfile
 import zipfile
 
-from audit import sha, manifest, WORK
+from audit import sha, manifest, WORK, SITE
 from browser import EXAMPLE_MONTH
 from build import ROOT, build, update
 
+PREVIEW = 'https://million.gazfond-pn.com/final-v24/'
 SERVER = ROOT / 'release'
 ARCHIVE = 'final-v24-server.zip'
 ENTRY = {'index.html','export-guard.js','plan-links.js','plan-goals.js','reminders.js','reminders.css','sitemap.xml'}
@@ -20,8 +21,21 @@ def sums(files):
     return ''.join(f'{sha(data)}  {name}\n' for name,data in sorted(files.items())).encode()
 
 
+def production_html(data):
+    """Only social preview URLs differ between GitHub Pages and the server."""
+    html = data.decode('utf-8')
+    for key, path in [('property="og:url"', ''), ('property="og:image"', 'media/og-million-v24.jpg'),
+                      ('name="twitter:image"', 'media/og-million-v24.jpg')]:
+        tag = f'<meta {key} content="{PREVIEW}{path}">'
+        if html.count(tag) != 1 or html.count(f'<meta {key} ') != 1:
+            raise ValueError(f'Unexpected sharing metadata: {key}')
+        html = html.replace(tag, f'<meta {key} content="{SITE}{path}">')
+    return html.encode('utf-8')
+
+
 def package():
     public = {key:(ROOT/key).read_bytes() for key in ENTRY}
+    public['index.html'] = production_html(public['index.html'])
     for directory in ASSETS:
         for path in (ROOT/directory).rglob('*'):
             if path.is_symlink() or not path.resolve().is_relative_to(ROOT):

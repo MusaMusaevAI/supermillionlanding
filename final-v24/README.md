@@ -1,6 +1,10 @@
 # «Цель миллион» · final-v24
 
-Проверка выпуска на основе `7eb3c7a`. [Обзор изменений](review/REVIEW.html) · [Протокол смены дат](review/month-rollover.csv). [Архив для ИТ](release/final-v24-server.zip), [контрольная сумма](release/SHA256SUMS), [порядок размещения](release/00-README.txt). Рабочий адрес https://million.gazfond-pn.ru/. Для размещения годится только содержимое `release/public/`. Выпуск с этого компьютера не выполнялся.
+[Проверить лендинг](https://million.gazfond-pn.com/final-v24/) · [Архив для ИТ](release/final-v24-server.zip) · [Контрольная сумма](release/SHA256SUMS) · [Порядок размещения](release/00-README.txt).
+
+Для публикации на https://million.gazfond-pn.ru/ используйте только содержимое `public/` из серверного архива. В `index.html` тестовой страницы три поля `og:url`, `og:image` и `twitter:image` указывают на GitHub Pages. При сборке `_checks/release.py` автоматически подставляет боевые адреса. Canonical и JSON-LD в обеих версиях указывают на основной домен. На оранжевых кнопках используется Inter Medium 500, цвет `#303030`.
+
+Папки `review/` и `reports/acceptance/` содержат протокол и снимки предыдущей проверки на коммите `0ccf08a`, до правки кнопок и адресов превью. Для сверки актуального архива используйте `release/SHA256SUMS` и `release/site.sha256`.
 
 - [Исходная сверка](reports/baseline/README.md) и [приёмка](reports/acceptance/README.md).
 - [Наблюдения после внедрения](reports/monitoring.md), [проверки финансовой модели и выгрузок](_checks/README.md).
@@ -36,9 +40,9 @@ python3 -B _checks/test_plan_links.py
 
 `release.py --check` сверяет исходники и каждый файл комплекта. Эта проверка обязательна и входит в `acceptance.py`. `test_static.py` отдельно проверяет генератор на двух датах. `test_rollover.py` обслуживает одну распаковку неизменного ZIP по HTTP, меняя только часы тестового браузера. Все тесты запускайте с включёнными assert. Для сравнения кнопок нужна копия базы `7eb3c7a` в `.work/review-base/`, её подготовку описывает [отчёт](review/TEST-REPORT.md). На сервере скрипты проверки не нужны.
 
-## Локальный просмотр
+## Архив проверки 0ccf08a
 
-[Архив с обзором и лендингом](review/final-v24-preview.zip) предназначен для проверки. После распаковки откройте `review/REVIEW.html`. Для проверки PDF и интерактивного расчёта запустите HTTP-сервер по инструкции `00-START.txt` в архиве. Снимки и Lighthouse можно повторить через `_checks/measure_review.py`, команды есть в [протоколе](review/TEST-REPORT.md). После обновления отчётов `python3 -B _checks/pack_review.py` проверяет связь с SHA-256 поставки и собирает архив просмотра.
+[Архив с обзором и лендингом](review/final-v24-preview.zip) относится к предыдущей проверке. После распаковки откройте `review/REVIEW.html`. Для проверки PDF и интерактивного расчёта запустите HTTP-сервер по инструкции `00-START.txt` в архиве. Снимки и Lighthouse можно повторить через `_checks/measure_review.py`, команды есть в [протоколе](review/TEST-REPORT.md). После обновления отчётов `python3 -B _checks/pack_review.py` проверяет связь с SHA-256 поставки и собирает архив просмотра.
 
 ## Аудит
 

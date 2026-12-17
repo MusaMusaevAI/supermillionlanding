@@ -10,6 +10,7 @@ from PIL import Image
 from audit import ROOT, WORK, SITE
 from browser import session, visit, snapshot, EXAMPLE_MONTH
 from example import generate
+from release import PREVIEW
 
 
 def number(text):
@@ -26,10 +27,10 @@ def engine(page, payment, date):
     }""",[payment,int(date[5:])-1])
 
 
-def inspect_head(p,seo):
+def inspect_head(p,seo,share_base):
     for selector, key in [('link[rel=canonical]','href'),('meta[property="og:url"]','content')]:
         tag = p.locator('head '+selector)
-        assert tag.count()==1 and tag.get_attribute(key)==SITE
+        assert tag.count()==1 and tag.get_attribute(key)==(SITE if key=='href' else share_base)
     assert p.locator('title').count()==p.locator('meta[name=description]').count()==1
     assert not p.locator('meta[name=robots]').count()
     assert p.locator('#faq details').count()==9 and p.locator('#faq #legal').count()==0
@@ -45,9 +46,9 @@ def inspect_head(p,seo):
     if not seo:
         return
     alt = 'ГАЗФОНД пенсионные накопления. Программа долгосрочных сбережений. Цель 1 000 000. Быстрее в ПДС. С поддержкой государства'
-    for name,value in [('og:image:type','image/jpeg'),('og:image',SITE+'media/og-million-v24.jpg'),('og:image:width','1200'),('og:image:height','630'),
+    for name,value in [('og:image:type','image/jpeg'),('og:image',share_base+'media/og-million-v24.jpg'),('og:image:width','1200'),('og:image:height','630'),
                        ('twitter:card','summary_large_image'),('og:image:alt',alt),
-                       ('twitter:image',SITE+'media/og-million-v24.jpg'),('twitter:image:alt',alt)]:
+                       ('twitter:image',share_base+'media/og-million-v24.jpg'),('twitter:image:alt',alt)]:
         elem=p.locator(f'meta[property="{name}"],meta[name="{name}"]')
         assert elem.count()==1 and elem.get_attribute('content')
         if value: assert elem.get_attribute('content')==value
@@ -64,7 +65,7 @@ def inspect_head(p,seo):
     assert number(org['telephone'])==number(p.locator('.gf-footer__phone').text_content())
 
 
-def check(folder,date,seo=False,headers=False):
+def check(folder,date,seo=False,headers=False,share_base=SITE):
     with session(folder,headers) as (browser,origin):
         for width in [390,1440]:
             path='?utm_source=acceptance&utm_campaign=pds_million_v23#calc' if width==390 else ''
@@ -72,7 +73,7 @@ def check(folder,date,seo=False,headers=False):
             p=visit(browser,origin,width,date,True,path)
             for page in [raw,p]:
                 assert page.url==origin+path
-                inspect_head(page,seo)
+                inspect_head(page,seo,share_base)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert raw.locator('#exampleMonth').get_attribute('datetime')==date
             assert raw.locator('#exampleMonth').is_visible()
@@ -141,12 +142,12 @@ def dates(seo):
                     shutil.copy(f,d)
             html=generate((ROOT/'index.html').read_text(),date)
             (d/'index.html').write_text(html,encoding='utf-8')
-            check(d,date,seo)
+            check(d,date,seo,share_base=PREVIEW)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--p0',action='store_true')
     args=parser.parse_args()
-    check(ROOT,EXAMPLE_MONTH,not args.p0)
+    check(ROOT,EXAMPLE_MONTH,not args.p0,share_base=PREVIEW)
     dates(not args.p0)

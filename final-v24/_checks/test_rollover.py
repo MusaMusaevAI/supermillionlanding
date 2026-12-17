@@ -13,6 +13,7 @@ from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
 from audit import ROOT, WORK, manifest, sha
+from release import production_html
 from browser import EXAMPLE_MONTH, MOSCOW, session, snapshot
 from playwright.sync_api import expect
 from test_exports import Calendar, SITE, check_pdf, download, fitz
@@ -60,7 +61,11 @@ def lock(folder):
     for public in (folder/'public', RELEASE/'public'):
         actual = {f.relative_to(public).as_posix():sha(f.read_bytes()) for f in public.rglob('*') if f.is_file()}
         assert actual==items
-    assert all(sha((ROOT/k).read_bytes())==v for k,v in items.items())
+    for name, digest in items.items():
+        data = (ROOT/name).read_bytes()
+        if name == 'index.html':
+            data = production_html(data)
+        assert sha(data) == digest, name
     assert items['media/og-million-v24.jpg']=='2dbd9e4a80ee4479443fae72765f8f9455484073e8cb09a4f382809c53b77e33'
     return dict(zip_sha256=archive,manifest_sha256=sha(raw),files=items)
 
