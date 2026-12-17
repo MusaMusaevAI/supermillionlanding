@@ -6,7 +6,7 @@ import tempfile
 import zipfile
 
 from audit import sha, manifest, WORK
-from browser import month
+from browser import EXAMPLE_MONTH
 from build import ROOT, build, update
 
 SERVER = ROOT / 'release'
@@ -20,7 +20,7 @@ def sums(files):
     return ''.join(f'{sha(data)}  {name}\n' for name,data in sorted(files.items())).encode()
 
 
-def package(date):
+def package():
     public = {key:(ROOT/key).read_bytes() for key in ENTRY}
     for directory in ASSETS:
         for path in (ROOT/directory).rglob('*'):
@@ -48,7 +48,7 @@ def package(date):
         'add_header X-Frame-Options DENY always;\n'
     ).encode()
     guide = (ROOT/'_checks/00-README.txt').read_text(encoding='utf-8-sig')
-    guide = guide.replace('{MONTH}',date).replace('{COUNT}',str(len(public)))
+    guide = guide.replace('{MONTH}',EXAMPLE_MONTH).replace('{COUNT}',str(len(public)))
     files = {'public/'+key:data for key,data in public.items()}
     files.update({'00-README.txt':guide.replace('\n','\r\n').encode('utf-8-sig'),
                   'nginx-headers.conf.example':headers, 'site.sha256':sums(public),
@@ -56,11 +56,11 @@ def package(date):
     return files
 
 
-def release(check,date):
+def release(check):
     if ROOT.name!='final-v24' or SERVER.is_symlink():
         raise ValueError('Expected final-v24/release')
-    build(True,date)
-    files=package(date)
+    build(True)
+    files=package()
     for name,data in files.items():
         path=SERVER/name
         if not path.resolve().is_relative_to(SERVER):
@@ -76,12 +76,16 @@ def release(check,date):
     if not check:
         with zipfile.ZipFile(path,'w') as bundle:
             for name,data in sorted(files.items()):
-                entry=zipfile.ZipInfo(name,(int(date[:4]),int(date[5:]),1,0,0,0))
+                entry=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
                 entry.create_system=3
                 entry.external_attr=0o100644 << 16
                 bundle.writestr(entry,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
     update(SERVER/'SHA256SUMS',sums({ARCHIVE:path.read_bytes()}),check)
     update(SERVER/'README.md',(ROOT/'_checks/deploy.md').read_bytes(),check)
+    expected = set(files) | {ARCHIVE, 'SHA256SUMS', 'README.md'}
+    actual_files = {p.relative_to(SERVER).as_posix() for p in SERVER.rglob('*') if p.is_file()}
+    if expected != actual_files or any(p.is_symlink() for p in SERVER.rglob('*')):
+        raise ValueError(f'Unexpected delivery contents: {expected ^ actual_files}')
     WORK.mkdir(exist_ok=True)
     with zipfile.ZipFile(path) as bundle, tempfile.TemporaryDirectory(dir=WORK) as tmp:
         if sorted(bundle.namelist())!=sorted(files) or bundle.testzip() is not None:
@@ -99,6 +103,5 @@ def release(check,date):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
-    parser.add_argument('--month',help='Reference month YYYY-MM (default: current Moscow month)')
     args=parser.parse_args()
-    release(args.check,month(args.month))
+    release(args.check)

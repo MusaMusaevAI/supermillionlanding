@@ -567,7 +567,8 @@ svg.gf-icon[stroke], .gf-icon [stroke] {
 .gf-btn > svg, .gf-btn > img, .gf-btn > .gf-mask { width: 20px; height: 20px; }
 .gf-btn--primary { background: var(--gf-color-blue-primary); color: var(--gf-color-white); }    
 .gf-btn--primary:hover { background: var(--gf-color-blue-secondary); color: var(--gf-color-white); }
-.gf-btn--orange, .gf-btn--orange:hover { background: var(--gf-color-orange); color: var(--gf-color-white); }    
+.gf-btn--orange, .gf-btn--orange:hover, .gf-btn--orange:focus-visible { background: var(--gf-color-orange); color: var(--gf-color-dark); }
+.gf-btn--orange:focus-visible { outline-color: var(--gf-color-dark); box-shadow: 0 0 0 2px var(--gf-color-white); }
  
 .gf-btn--lg { height: 56px; padding: 0 var(--gf-space-600); }
 .gf-btn--lg > svg, .gf-btn--lg > img, .gf-btn--lg > .gf-mask { width: 24px; height: 24px; }

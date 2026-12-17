@@ -56,6 +56,9 @@ def open_page(browser, module='', mobile=False, changed=None, date='2026-12-15',
                 ["webvisor","clickmap","trackLinks","accurateTrackBounce"].every(k => init[0][2][k] === true);
         }""", COUNTER)
         page.locator('.__gf-cookies-notification button').click()
+        assert len(page.tags)==1 and page.evaluate('ym.a.filter(a=>a[1]==="init").length===1')
+        assert page.evaluate('!JSON.stringify(ym.a).includes("#calc/") && !window.testUrl.includes("#calc/")')
+        assert page.locator('#hcalc.ym-hide-content,#calc.ym-hide-content').count()==2
         assert page.locator('.m-estimate, a[href="#legal"].gf-caption').count() == 0
         assert page.locator('#legal .plan-note').count() == 6
         ratios = page.locator('.m-ratio span')

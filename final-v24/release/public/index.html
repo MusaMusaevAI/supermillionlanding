@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-6hi11Pd2cLjXL3c9dX2VH++TRrVI5XiXtveQ7sYkQPTMlAU6f3FDwNGlUV/XVlL5'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-HIDi+TdSVC54pPGGhq8pyRgr9CpEnti3+sDTNWDF1zCjXEU8B1QzhYX997jfocw2' 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-KP6hsxLT/8Y58ASrErSFBETrPfgGjOZqA1CIL4SMZhWHf3dIu+Wwl79LHaR8GRx4'">
 <meta name="metrika-id" content="115110419" data-site="https://million.gazfond-pn.ru/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
@@ -17,11 +17,14 @@
 <meta property="og:description" content="Копите в комфортном темпе. Государство может добавить до 36 000 ₽ в год, при соблюдении условий можно получить налоговый вычет. Доход от размещения средств не гарантирован. Посчитайте свой план и оформите договор через Госуслуги.">
 <link rel="canonical" href="https://million.gazfond-pn.ru/">
 <meta property="og:url" content="https://million.gazfond-pn.ru/">
-<meta property="og:image" content="https://million.gazfond-pn.ru/media/og-image.jpg">
+<meta property="og:image" content="https://million.gazfond-pn.ru/media/og-million-v24.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Цель миллион — калькулятор ПДС ГАЗФОНД пенсионные накопления. Иллюстрация с монетой и четырьмя частями накоплений.">
+<meta property="og:image:alt" content="ГАЗФОНД пенсионные накопления. Программа долгосрочных сбережений. Цель 1 000 000. Быстрее в ПДС. С поддержкой государства">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://million.gazfond-pn.ru/media/og-million-v24.jpg">
+<meta name="twitter:image:alt" content="ГАЗФОНД пенсионные накопления. Программа долгосрочных сбережений. Цель 1 000 000. Быстрее в ПДС. С поддержкой государства">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,7 +57,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="kit/gazfond.css" integrity="sha384-k0DnFsjpLUAXY6IVxZzFZxC05xMRmuTOXjBPJlND6zdcoDlXKEskivjl34dKwBXd">
+<link rel="stylesheet" href="kit/gazfond.css" integrity="sha384-EjLInY2nQLL5EY69mSbGvBkT7MRI6ZNEXT+yEdP/nNRI5U9Vj9EiELN1+sdnUKkW">
 <style>
 
 [hidden][hidden] { display: none; }
@@ -117,7 +120,9 @@ b, strong { font-weight: 600; }
 .m-params { grid-column: 2; grid-row: 1; }
 .m-result { grid-column: 1; grid-row: 1; }
 .m-only-stacked { display: none; }
-@media (min-width: 1140px) { .m-params, .m-result { position: sticky; top: var(--st, 24px); } }
+@media (min-width: 1140px) {
+  .m-params, .m-result { position: sticky; top: var(--st, 24px); }
+}
 @media (max-width: 1139.98px) {
   .m-clip { overflow: hidden; margin-inline: calc(-1 * var(--gf-page-padding)); padding-inline: var(--gf-page-padding); }
   .m-track { display: flex; align-items: flex-start; gap: calc(2 * var(--gf-page-padding)); }
@@ -586,6 +591,11 @@ html {
 #planOrigin button{padding:.35rem 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 </style>
 <link rel="stylesheet" href="reminders.css" integrity="sha384-5pxrKDbkopNEnQiJznPDpwS8B9LgX/jv1yf7VDDFQc6TlLmr/M2PFtigvQhM53cl">
+<script>document.documentElement.classList.add("calc-pending");</script>
+<style>
+.calc-pending .example, .js .example { display:none; }
+.calc-pending #hcalc .m-stat, .calc-pending #pResult { visibility:hidden !important; }
+</style>
 <noscript>
 <style>
 #hcalc .m-field, #pParams, #pResult .m-only-stacked, #chart, .m-legend, .m-plan-take,
@@ -659,6 +669,10 @@ html {
             <button class="gf-segmented__item" type="button" data-v="15000" aria-pressed="false">15&nbsp;000</button>
           </div>
         </div>
+        <div class="example gf-text">
+          <strong>Пример расчёта при первом взносе в <time id="heroExampleMonth" datetime="2026-12">декабре 2026 года</time></strong>
+          <p>Цель — 1 000 000 ₽. Женщина, 35 лет, доход 100 000 ₽ в месяц. Ежемесячный взнос 5 000 ₽, дополнительного взноса на старте нет. Возвращённый НДФЛ участница вносит на счёт.</p>
+        </div>
         <div class="m-stat" aria-live="polite">
           <span class="gf-calc__label m-lab-i">Расчётный срок до&nbsp;миллиона<a class="m-info" href="#legal" aria-label="Условия расчёта"><svg class="gf-icon gf-icon--20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></svg></a></span>
           <div class="gf-card__stat"><span class="gf-card__stat-num" id="hNum">7,5</span><span class="gf-card__stat-unit" id="hUnit">лет</span></div>
@@ -679,14 +693,12 @@ html {
     <div class="gf-section__head">
       <h2 class="gf-h2" id="calcH">Ваш план</h2>
     </div>
-    <noscript>
-      <div class="example">
-        <p class="gf-lead"><strong>Пример расчёта на <time id="exampleMonth" datetime="2026-12">декабрь 2026 г.</time></strong></p>
+    <div class="example">
+        <p class="gf-lead"><strong>Пример расчёта при первом взносе в <time id="exampleMonth" datetime="2026-12">декабре 2026 года</time></strong></p>
         <p class="gf-text">Цель — 1 000 000 ₽. Женщина, 35 лет, доход 100 000 ₽ в месяц. Ежемесячный взнос 5 000 ₽, дополнительного взноса на старте нет. Возвращённый НДФЛ участница вносит на счёт. Доходность 10 % годовых принята для примера и не гарантирована.</p>
         <p class="gf-text">Срок до цели округлён. Дата, когда можно обратиться за выплатами, рассчитывается отдельно. <a href="#legal">Условия расчёта</a></p>
         <p class="gf-caption">Чтобы изменить параметры, открыть личный план, скачать PDF или добавить напоминание, включите JavaScript.</p>
-      </div>
-    </noscript>
+    </div>
     <div id="planOrigin" hidden>
       <span></span>
       <button type="button">Пересчитать с текущего месяца</button>
@@ -771,7 +783,7 @@ html {
           <span class="gf-field-toggle__text"><span class="gf-field-toggle__label">Возвращать налог на&nbsp;счёт долгосрочных сбережений</span><span class="gf-field-toggle__caption">Вычет оформляете сами в&nbsp;ФНС. В&nbsp;расчёте от&nbsp;13&nbsp;%</span></span>
           <input class="ym-disable-keys gf-switch" type="checkbox" id="reinvest" checked>
         </label>
-        <button class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block m-only-stacked" type="button" id="calcGo">Показать результат <svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.58594 6L13.5859 12L7.58594 18L9 19.4141L16.4141 12L9 4.58594L7.58594 6Z"/></svg></button>
+        <button class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block m-only-stacked" type="button" id="calcGo">Показать результат <svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.58594 6L13.5859 12L7.58594 18L9 19.4141L16.4141 12L9 4.58594L7.58594 6Z"/></svg></button>
       </div>
 
       <div class="gf-panel m-result gf-stack" id="pResult">
@@ -825,7 +837,7 @@ html {
               <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="calc"><svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 19L5.00488 19.0986C5.02757 19.3276 5.12883 19.5429 5.29297 19.707C5.48051 19.8946 5.73478 20 6 20H18C18.2652 20 18.5195 19.8946 18.707 19.707C18.8946 19.5195 19 19.2652 19 19V16H21V19C21 19.7957 20.6837 20.5585 20.1211 21.1211C19.5585 21.6837 18.7957 22 18 22H6C5.20435 22 4.44152 21.6837 3.87891 21.1211C3.3163 20.5585 3 19.7957 3 19V16H5V19ZM13 13.5859L17 9.58594L18.4141 11L12 17.4141L5.58594 11L7 9.58594L11 13.5859V3H13V13.5859Z"/></svg><span class="pdf-t">Скачать личный план в&nbsp;PDF</span></button>
             </div>
           </div>
-          <a class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=calc&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc">Оформить через Госуслуги</a>
+          <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=calc&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="calc">Оформить через Госуслуги</a>
           <div class="m-reminder"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="calc"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе до&nbsp;31&nbsp;декабря</button></div>
         </div>
 
@@ -885,7 +897,7 @@ html {
     <div class="gf-section__head"><h2 class="gf-h2" id="faqH">Вопросы и&nbsp;ответы</h2></div>
     <div class="gf-faq-list">
       <details class="gf-faq"><summary class="gf-faq__q">Что такое ПДС?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Программа долгосрочных сбережений (ПДС) помогает копить с&nbsp;поддержкой государства. Её&nbsp;запустили Минфин и&nbsp;Банк России в&nbsp;2024&nbsp;году. Вы&nbsp;делаете взносы, государство добавляет софинансирование, фонд инвестирует средства и&nbsp;начисляет доход, а&nbsp;со&nbsp;взносов можно получить налоговый вычет.</p></div></details>
-      <details class="gf-faq"><summary class="gf-faq__q">Как учитывается дата взноса?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Господдержка и&nbsp;налоговый вычет считаются по&nbsp;календарному году. Чтобы получить господдержку за&nbsp;<span class="yr">2026</span>&nbsp;год, взносы в&nbsp;этом году должны составить не&nbsp;менее 2&nbsp;000&nbsp;₽. Государство перечислит её в&nbsp;следующем году. Вычет за&nbsp;<span class="yr">2026</span>&nbsp;год тоже считается от&nbsp;взносов, сделанных до&nbsp;31&nbsp;декабря.</p></div></details>
+      <details class="gf-faq"><summary class="gf-faq__q">Как учитывается дата взноса?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Господдержка и&nbsp;налоговый вычет считаются по&nbsp;календарному году. Чтобы получить господдержку за&nbsp;<span class="yr">календарный</span>&nbsp;год, взносы в&nbsp;этом году должны составить не&nbsp;менее 2&nbsp;000&nbsp;₽. Государство перечислит её в&nbsp;следующем году. Вычет за&nbsp;<span class="yr">календарный</span>&nbsp;год тоже считается от&nbsp;взносов, сделанных до&nbsp;31&nbsp;декабря.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Можно ли перевести пенсионные накопления (ОПС) в&nbsp;ПДС?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Да, накопления обязательного пенсионного страхования можно перевести в&nbsp;программу долгосрочных сбережений, их учтут как единовременный взнос. Эти средства не&nbsp;включают в&nbsp;базу господдержки и&nbsp;налогового вычета. Условия и&nbsp;порядок перевода уточните у&nbsp;специалистов фонда по&nbsp;телефону 8&nbsp;800&nbsp;700-85-85.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Когда можно забрать деньги?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>По&nbsp;общему правилу через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет (женщины) и&nbsp;60&nbsp;лет (мужчины). В&nbsp;особых жизненных ситуациях (дорогостоящее лечение, потеря кормильца) можно получить до&nbsp;100&nbsp;% средств без&nbsp;потери условий. При&nbsp;досрочном расторжении выплачивается выкупная сумма, которая может быть меньше взносов; возможны налоговые последствия и&nbsp;прекращение права на&nbsp;господдержку.</p><p><b class="gf-semibold">Миллион может появиться на&nbsp;счёте раньше, чем откроется доступ к&nbsp;выплатам</b><sup class="note-marker"><a class="note-ref" href="#note-4" aria-label="Условия, сноска 4">4</a></sup>: до&nbsp;этого деньги остаются на&nbsp;счёте.</p></div></details>
       <details class="gf-faq"><summary class="gf-faq__q">Обязательно ли вносить одну и&nbsp;ту&nbsp;же сумму каждый месяц?<span class="gf-faq__icon"></span></summary><div class="gf-faq__a"><p>Нет. Размер и&nbsp;периодичность взносов вы&nbsp;определяете сами: можно увеличить, уменьшить или&nbsp;пропустить месяц. Договор от&nbsp;этого не&nbsp;расторгается. Господдержка начисляется за&nbsp;те&nbsp;годы, в&nbsp;которых взносы составили не&nbsp;менее 2&nbsp;000&nbsp;₽. Автоплатёж удобен, но&nbsp;не&nbsp;обязателен.</p></div></details>
@@ -913,7 +925,7 @@ html {
 <section class="plan-note" id="note-3" data-plan-note><h3 class="gf-text gf-semibold">3. Возврат НДФЛ</h3><p class="gf-text">Для&nbsp;личного плана действует общий лимит базы вычета 400&nbsp;000&nbsp;₽ в&nbsp;год по&nbsp;учитываемым взносам ПДС, НПО, ИИС нового типа и&nbsp;добровольного страхования жизни. Возврат зависит от&nbsp;применимой ставки НДФЛ, облагаемого дохода, уплаченного налога и&nbsp;условий статьи 219.2 НК РФ. В&nbsp;этом примере ставка 13&nbsp;%. При&nbsp;включённой опции предполагается, что вы&nbsp;оформили вычет через ФНС и&nbsp;внесли возвращённый налог самостоятельно. Фонд не&nbsp;зачисляет его автоматически. Право на&nbsp;вычет и&nbsp;минимальный срок договора зависят от&nbsp;даты его заключения и&nbsp;требований статьи 219.2 НК РФ.</p></section>
 <section class="plan-note" id="note-4" data-plan-note><h3 class="gf-text gf-semibold">4. Доступ к&nbsp;выплатам</h3><p class="gf-text">Достижение цели на&nbsp;графике не&nbsp;даёт права получить всю сумму. По&nbsp;общему правилу за&nbsp;периодическими выплатами можно обратиться через 15&nbsp;лет действия договора либо с&nbsp;55&nbsp;лет для&nbsp;женщин и&nbsp;60&nbsp;лет для&nbsp;мужчин. Вид и&nbsp;размер выплаты зависят от&nbsp;договора. При&nbsp;досрочном расторжении фонд рассчитывает выкупную сумму по&nbsp;договору. Она может оказаться меньше личных взносов, возможны налоговые последствия и&nbsp;прекращение права на&nbsp;господдержку. При&nbsp;дорогостоящем лечении из&nbsp;установленного перечня или&nbsp;потере кормильца действуют отдельные основания выплат.</p></section>
 <section class="plan-note" id="note-5" data-plan-note><h3 class="gf-text gf-semibold">5. Гарантии в&nbsp;период накопления</h3><p class="gf-text">При&nbsp;гарантийном случае средства по&nbsp;всем договорам участника в&nbsp;одном фонде на&nbsp;этапе накопления защищены в&nbsp;пределах 2,8&nbsp;млн&nbsp;₽. Лимит дополнительно увеличивается на&nbsp;переведённые пенсионные накопления и&nbsp;полученную господдержку. Гарантии после назначения периодических выплат определяются отдельно. Порядок установлен Федеральным законом №&nbsp;555-ФЗ.</p></section>
-<section class="plan-note" id="note-6" data-plan-note><h3 class="gf-text gf-semibold">6. Зачисление взноса и&nbsp;действие договора</h3><p class="gf-text"><span id="recommendation2026" hidden>Для&nbsp;учёта личного взноса в&nbsp;2026&nbsp;году фонд рекомендует внести его до&nbsp;25&nbsp;декабря 2026&nbsp;года. </span>Значение имеет дата поступления средств на&nbsp;расчётный счёт пенсионных резервов фонда. Банковский перевод может занять до&nbsp;трёх рабочих дней со&nbsp;дня списания. По&nbsp;п. 8.1 типовой формы договор вступает в&nbsp;силу при&nbsp;поступлении первого сберегательного взноса, в&nbsp;том числе выкупной суммы из&nbsp;другого НПФ, либо при&nbsp;перечислении пенсионных накоплений в&nbsp;качестве единовременного взноса.</p></section>
+<section class="plan-note" id="note-6" data-plan-note><h3 class="gf-text gf-semibold">6. Зачисление взноса и&nbsp;действие договора</h3><p class="gf-text"><span id="recommendation2026" hidden></span>Значение имеет дата поступления средств на&nbsp;расчётный счёт пенсионных резервов фонда. Банковский перевод может занять до&nbsp;трёх рабочих дней со&nbsp;дня списания. По&nbsp;п. 8.1 типовой формы договор вступает в&nbsp;силу при&nbsp;поступлении первого сберегательного взноса, в&nbsp;том числе выкупной суммы из&nbsp;другого НПФ, либо при&nbsp;перечислении пенсионных накоплений в&nbsp;качестве единовременного взноса.</p></section>
       </div>
     </div>
   </details>
@@ -921,7 +933,7 @@ html {
 <div class="gf-footer"><div class="gf-container gf-footer__inner">
     <div class="gf-footer__info">
       <div><a class="gf-footer__phone" href="tel:88007008585" data-goal="call" data-pos="footer">8 800 700-85-85</a><span class="gf-footer__hint">Звонок по&nbsp;России бесплатный</span></div>
-      <p class="gf-footer__legal">© <span data-year>2026</span>, АО «НПФ ГАЗФОНД пенсионные накопления». Лицензия Банка России №&nbsp;430 от&nbsp;30&nbsp;апреля 2014&nbsp;г., бессрочная. 123022, г.&nbsp;Москва, ул.&nbsp;Сергея Макеева, д.&nbsp;13</p>
+      <p class="gf-footer__legal">© <span data-year></span><span class="year-comma" hidden>,</span> АО «НПФ ГАЗФОНД пенсионные накопления». Лицензия Банка России №&nbsp;430 от&nbsp;30&nbsp;апреля 2014&nbsp;г., бессрочная. 123022, г.&nbsp;Москва, ул.&nbsp;Сергея Макеева, д.&nbsp;13</p>
     </div>
     <div class="gf-footer__side">
       <img class="m-asv" src="img/badge-asv.webp" width="111" height="111" alt="Долгосрочные сбережения гарантированы. Агентство по страхованию вкладов">
@@ -975,7 +987,7 @@ html {
 
 <script src="export-guard.js" integrity="sha384-BKpahlZiV5Va4Fn4RQeR7mvM5oVlbj+00ncZzC4f5QRh3iItSmLabQDEu8JmrQnn" data-profile="landing"></script>
 <script src="plan-goals.js" integrity="sha384-6/qe3AZAolA0oWRW2opRQJ5IxdsrRhZ1zgsNFPrgKS17MYgM19SR5FPaUaG2knT4"></script>
-<script src="plan-links.js" integrity="sha384-w1JJCKUlR/TL3n+TYKASWajCGhC5ELPDOx/UNFsQEVGhddOjaj4yJ+GbdwcFvCS0"></script>
+<script src="plan-links.js" integrity="sha384-/pPkFj5wrPCmnN9q+gUT/6FGLl6SMCqm8V4fBl6It2ydqim3pJcpOQfcl7Bv4UdP"></script>
 <script src="reminders.js" integrity="sha384-z7sJtcMifmwu71ePKaude94CIakdVt8BtKilCFZd6uF2bDmD/7z9XWPCYQauHBtg"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
@@ -1071,7 +1083,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     };
   }
   setCalendar(new Date());
-  $$("[data-year]").forEach(function (el) { el.textContent = startYear; });
 
   doc.addEventListener("touchstart", function () {}, { passive: true });
 
@@ -1401,8 +1412,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     go.addEventListener("click", function () { setFace(1); });
     back.addEventListener("click", function () { setFace(0); });
     function reset() { if (mq.matches) { sp.set(face); pP.style.visibility = face ? "hidden" : ""; pR.style.visibility = face ? "" : "hidden"; lockHeight(); } else { trk.style.transform = ""; clip.style.height = ""; pP.style.visibility = ""; pR.style.visibility = ""; } }
-    showLinkedResult = function () {
+    showLinkedResult = function (open) {
       render(false); renderEx();
+      if (open === false) return;
       face = 1;
       reset();
     };
@@ -1531,7 +1543,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     revealLegal(location.hash, false);
   })();
 
-  $$(".yr").forEach(function (el) { el.textContent = startYear; });
 
   var toast = $("#toast"), toastT = 0;
   function say(t, from) {
@@ -1542,6 +1553,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     clearTimeout(toastT); toastT = setTimeout(function () { toast.hidden = true; }, 2800);
   }
   function reminderPlan() {
+    updateMonth(new Date());
     render(false);
     var p = last.p, g = last.g, h = last.h;
     var lines = ["Цель — " + rub(p.target) + ".", "Ежемесячный взнос — " + rub(p.monthly) + "."];
@@ -1556,26 +1568,32 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     return lines.join("\n");
   }
 
+  // Год страницы и сроки фонда всегда зависят от местной даты устройства.
+  // Месяц расчёта может принадлежать сохранённому плану.
+  var lastDay;
   function updateMonth(date) {
-    var recommendation = $("#recommendation2026");
-    var cutoff = new Date(2026, 11, 25);
-    recommendation.hidden = date.getFullYear() !== 2026 || date >= cutoff;
-    if (!recommendation.hidden && date.getMonth() === 11) {
-      // The page can stay open beyond the recommended contribution date.
-      setTimeout(function () { recommendation.hidden = true; }, cutoff - date);
+    var year = date.getFullYear(), day = date.toDateString();
+    if (day !== lastDay) {
+      lastDay = day;
+      $$("[data-year], .yr").forEach(function (el) { el.textContent = year; });
+      $(".year-comma").hidden = false;
+      var recommendation = $("#recommendation2026");
+      recommendation.hidden = year !== 2026 || date >= new Date(2026, 11, 25);
+      recommendation.textContent = recommendation.hidden ? "" : "Для\u00a0учёта личного взноса в\u00a02026\u00a0году фонд рекомендует внести его до\u00a025\u00a0декабря 2026\u00a0года. ";
+      var yearEnd = date.getMonth() >= 10;
+      $("#seasonTitle").textContent = yearEnd ? "Взнос до конца года" : "Первый взнос";
+      $("#seasonText").textContent = yearEnd
+        ? "Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря."
+        : "Выберите удобную сумму и настройте автоплатёж на день после зарплаты.";
+      $("#seasonImage").src = "kit/assets/3d/primary/" + (yearEnd ? "hourglass" : "safe") + ".webp";
     }
-    var yearEnd = date.getMonth() >= 10;
-    $("#seasonTitle").textContent = yearEnd ? "Взнос до конца года" : "Первый взнос";
-    $("#seasonText").textContent = yearEnd
-      ? "Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря."
-      : "Выберите удобную сумму и настройте автоплатёж на день после зарплаты.";
-    $("#seasonImage").src = "kit/assets/3d/primary/" + (yearEnd ? "hourglass" : "safe") + ".webp";
     if (typeof PdsPlanLinks !== "undefined" && PdsPlanLinks.keepMonth(date)) return;
-    if (startMonth === date.getMonth() && startYear === date.getFullYear()) return;
+    if (startMonth === date.getMonth() && startYear === year) return;
     setCalendar(date);
     state.startMonth = startMonth;
-    $$("[data-year], .yr").forEach(function (el) { el.textContent = startYear; });
-    schedule(false);
+    hideTip();
+    render(false);
+    renderEx();
   }
 
   function pdfEvent(goal, btn, phone) {
@@ -1722,7 +1740,21 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     say("Не удалось открыть расчёт. Обновите страницу и попробуйте ещё раз.");
   }
   setMonthly(state.monthly); rangeUi(ui.years); rangeUi(ui.age);
+  // Обновление расчёта не зависит от доступности модуля выгрузок.
+  var calendarTimer;
+  function syncCalendar() {
+    var now = new Date();
+    updateMonth(now);
+    clearTimeout(calendarTimer);
+    var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    calendarTimer = setTimeout(syncCalendar, midnight - now + 50);
+  }
+  window.addEventListener("pageshow", syncCalendar);
+  window.addEventListener("focus", syncCalendar);
+  doc.addEventListener("visibilitychange", function () { if (!doc.hidden) syncCalendar(); });
+  syncCalendar();
   render(false); renderEx();
+  root.classList.remove("calc-pending");
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { render(true); o.disconnect(); } }, { threshold: 0.3 }).observe(ui.chart);
   onScroll();
 

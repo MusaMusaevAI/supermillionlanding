@@ -1,0 +1,234 @@
+{
+  "buttons": {
+    "exit": 0,
+    "output": [
+      "before 320 OK",
+      "before 390 OK",
+      "before 1024 OK",
+      "before 1139 OK",
+      "before 1140 OK",
+      "before 1440 OK",
+      "after 320 OK",
+      "after 390 OK",
+      "after 1024 OK",
+      "after 1139 OK",
+      "after 1140 OK",
+      "after 1440 OK",
+      "OK 66 states, ratio 6.388"
+    ]
+  },
+  "capture": {
+    "exit": 0,
+    "output": [
+      "390 268 0",
+      "1440 236 0.0018721206309209963",
+      "390 236 0",
+      "1440 284 0.0019423335490076305"
+    ]
+  },
+  "delivery": {
+    "exit": 0,
+    "output": [
+      "OK identical copy",
+      "Rejected public/index.html",
+      "Rejected public/kit/gazfond.css",
+      "Rejected 00-README.txt",
+      "Rejected site.sha256",
+      "Rejected SHA256SUMS",
+      "Rejected final-v24-server.zip",
+      "Rejected unexpected file",
+      "Rejected altered HTML with matching ZIP checksum"
+    ]
+  },
+  "exports": {
+    "exit": 0,
+    "output": [
+      "OK landing desktop",
+      "OK landing mobile",
+      "OK plan desktop",
+      "OK hero desktop",
+      "OK 85 payments plan desktop",
+      "OK 85 payments landing desktop",
+      "OK Июнь 2034 1 003 494 ₽ desktop",
+      "OK Август 2031 1 002 509 ₽ desktop",
+      "OK 85 payments landing mobile",
+      "OK Июнь 2034 1 003 494 ₽ mobile",
+      "OK Август 2031 1 002 509 ₽ mobile",
+      "OK За 40 лет цель не достигнута 50000000 2026-12-15",
+      "OK уже можете обратиться 100000 2027-01-01",
+      "OK Цель достигнута 2000000 2026-12-15",
+      "OK 1 007 651 ₽ 1000000 2026-12-15",
+      "OK 1 003 473 ₽ 1000000 2026-12-15",
+      "OK 1 006 549 ₽ 1000000 2026-12-15",
+      "OK Цель достигнута 50000000 2026-09-10",
+      "Rejected changed qrcode.min.js",
+      "Rejected changed plan-links.js",
+      "Rejected changed goal.webp",
+      "Rejected changed font-inter-500.js",
+      "Rejected changed jspdf.umd.min.js",
+      "Rejected changed plan-pdf.js",
+      "Rejected changed reminders.js",
+      "Rejected changed export-guard.js"
+    ]
+  },
+  "goals": {
+    "exit": 0,
+    "output": [
+      "OK desktop, inputs, impressions, exports",
+      "OK mobile, changed result, back, repeated view, native share cancellation",
+      "OK PDF return links, reload and invalid fragment",
+      "OK failed exports counted separately",
+      "OK isolated domain and path",
+      "OK https://million.gazfond-pn.ru/ 115110419 all 33 goals and parameter keys"
+    ]
+  },
+  "lh": {
+    "exit": 0,
+    "output": [
+      "mobile {'performance': 96, 'accessibility': 93, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100}",
+      "desktop {'performance': 100, 'accessibility': 93, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100}"
+    ]
+  },
+  "links": {
+    "exit": 0,
+    "output": [
+      "OK two different PDFs on the same page",
+      "OK later return, reload, new PDF and recalculation from current month",
+      "OK invalid links ignored"
+    ]
+  },
+  "million": {
+    "exit": 0,
+    "output": [
+      "{ flows: 1438848, terms: 4032, latest: 344 }"
+    ]
+  },
+  "mobile": {
+    "exit": 0,
+    "output": [
+      "OK calendar handoff, mobile = True ['18 19:30', '19 12:00', '24 19:30']",
+      "OK calendar handoff, mobile = False ['15 19:30', '18 19:30', '22 19:30']",
+      "OK landing button groups at 16 widths and custom amount",
+      "OK plan button groups at 16 widths and custom amount"
+    ]
+  },
+  "parity": {
+    "exit": 0,
+    "output": [
+      "{\"cases\":3024,\"balances\":1451520,\"differences\":0,\"engineSHA256\":\"c7569fa1d75dcf1610c858c2a02a4334dadc4abb14616b67cb8afd4024c27f76\",\"zipSHA256\":\"5a9fc57ab345998629c77cb05e9e9532f888496b320aec2fb36b2fab6279a0a8\"}"
+    ]
+  },
+  "prototype": {
+    "exit": 0,
+    "output": [
+      "OK · examples and methodology",
+      "OK · examples and methodology",
+      "OK · table and method 320 JS False",
+      "OK · table and method 320 JS True",
+      "OK · table and method 390 JS False",
+      "OK · table and method 390 JS True",
+      "OK · table and method 1440 JS False",
+      "OK · table and method 1440 JS True",
+      "OK · motion and pointer 390",
+      "OK · motion and pointer 1440",
+      "OK · evidence gaps labelled, links checked, first release isolated"
+    ]
+  },
+  "rollover": {
+    "exit": 0,
+    "output": [
+      "1 ('fresh', '2026-12-15T12:00:00', 390, 'monthly', False) PASS",
+      "2 ('fresh', '2026-12-15T12:00:00', 390, 'term', False) PASS",
+      "3 ('fresh', '2026-12-15T12:00:00', 390, 'static', False) PASS",
+      "4 ('fresh', '2026-12-15T12:00:00', 390, 'monthly', True) PASS",
+      "5 ('fresh', '2026-12-15T12:00:00', 390, 'term', True) PASS",
+      "6 ('fresh', '2026-12-15T12:00:00', 390, 'static', True) PASS",
+      "7 ('fresh', '2026-12-15T12:00:00', 1440, 'monthly', False) PASS",
+      "8 ('fresh', '2026-12-15T12:00:00', 1440, 'term', False) PASS",
+      "9 ('fresh', '2026-12-15T12:00:00', 1440, 'static', False) PASS",
+      "10 ('fresh', '2026-12-15T12:00:00', 1440, 'monthly', True) PASS",
+      "11 ('fresh', '2026-12-15T12:00:00', 1440, 'term', True) PASS",
+      "12 ('fresh', '2026-12-15T12:00:00', 1440, 'static', True) PASS",
+      "13 ('fresh', '2027-01-15T12:00:00', 390, 'monthly', False) PASS",
+      "14 ('fresh', '2027-01-15T12:00:00', 390, 'term', False) PASS",
+      "15 ('fresh', '2027-01-15T12:00:00', 390, 'static', False) PASS",
+      "16 ('fresh', '2027-01-15T12:00:00', 390, 'monthly', True) PASS",
+      "17 ('fresh', '2027-01-15T12:00:00', 390, 'term', True) PASS",
+      "18 ('fresh', '2027-01-15T12:00:00', 390, 'static', True) PASS",
+      "19 ('fresh', '2027-01-15T12:00:00', 1440, 'monthly', False) PASS",
+      "20 ('fresh', '2027-01-15T12:00:00', 1440, 'term', False) PASS",
+      "21 ('fresh', '2027-01-15T12:00:00', 1440, 'static', False) PASS",
+      "22 ('fresh', '2027-01-15T12:00:00', 1440, 'monthly', True) PASS",
+      "23 ('fresh', '2027-01-15T12:00:00', 1440, 'term', True) PASS",
+      "24 ('fresh', '2027-01-15T12:00:00', 1440, 'static', True) PASS",
+      "25 ('fresh', '2027-02-15T12:00:00', 390, 'monthly', False) PASS",
+      "26 ('fresh', '2027-02-15T12:00:00', 390, 'term', False) PASS",
+      "27 ('fresh', '2027-02-15T12:00:00', 390, 'static', False) PASS",
+      "28 ('fresh', '2027-02-15T12:00:00', 390, 'monthly', True) PASS",
+      "29 ('fresh', '2027-02-15T12:00:00', 390, 'term', True) PASS",
+      "30 ('fresh', '2027-02-15T12:00:00', 390, 'static', True) PASS",
+      "31 ('fresh', '2027-02-15T12:00:00', 1440, 'monthly', False) PASS",
+      "32 ('fresh', '2027-02-15T12:00:00', 1440, 'term', False) PASS",
+      "33 ('fresh', '2027-02-15T12:00:00', 1440, 'static', False) PASS",
+      "34 ('fresh', '2027-02-15T12:00:00', 1440, 'monthly', True) PASS",
+      "35 ('fresh', '2027-02-15T12:00:00', 1440, 'term', True) PASS",
+      "36 ('fresh', '2027-02-15T12:00:00', 1440, 'static', True) PASS",
+      "37 ('midnight', '2026-12-24T23:59:59', 390, 'monthly', False) PASS",
+      "38 ('wake', '2026-12-24T23:59:59', 390, 'edited', False) PASS",
+      "39 ('midnight', '2026-12-24T23:59:59', 1440, 'monthly', False) PASS",
+      "40 ('wake', '2026-12-24T23:59:59', 1440, 'edited', False) PASS",
+      "41 ('midnight', '2026-12-31T23:59:59', 390, 'monthly', False) PASS",
+      "42 ('wake', '2026-12-31T23:59:59', 390, 'edited', False) PASS",
+      "43 ('midnight', '2026-12-31T23:59:59', 1440, 'monthly', False) PASS",
+      "44 ('wake', '2026-12-31T23:59:59', 1440, 'edited', False) PASS",
+      "45 ('midnight', '2027-01-31T23:59:59', 390, 'monthly', False) PASS",
+      "46 ('wake', '2027-01-31T23:59:59', 390, 'edited', False) PASS",
+      "47 ('midnight', '2027-01-31T23:59:59', 1440, 'monthly', False) PASS",
+      "48 ('wake', '2027-01-31T23:59:59', 1440, 'edited', False) PASS",
+      "49 ('restore', '2027-01-15T12:00:00', 390, 'monthly', False) PASS",
+      "50 ('invalid', '2027-01-15T12:00:00', 390, 'monthly', False) PASS",
+      "51 ('restore', '2027-01-15T12:00:00', 1440, 'monthly', False) PASS",
+      "52 ('invalid', '2027-01-15T12:00:00', 1440, 'monthly', False) PASS",
+      "53 ('restore', '2027-02-15T12:00:00', 390, 'monthly', False) PASS",
+      "54 ('invalid', '2027-02-15T12:00:00', 390, 'monthly', False) PASS",
+      "55 ('restore', '2027-02-15T12:00:00', 1440, 'monthly', False) PASS",
+      "56 ('invalid', '2027-02-15T12:00:00', 1440, 'monthly', False) PASS",
+      "57 ('linked-midnight', '2026-12-31T23:59:59', 390, 'monthly', False) PASS",
+      "58 ('Moscow', '2027-02-01T00:00:01', 390, 'monthly', False) PASS",
+      "59 ('New_York', '2027-02-01T00:00:01', 390, 'monthly', False) PASS",
+      "60 ('linked-midnight', '2026-12-31T23:59:59', 1440, 'monthly', False) PASS",
+      "61 ('Moscow', '2027-02-01T00:00:01', 1440, 'monthly', False) PASS",
+      "62 ('New_York', '2027-02-01T00:00:01', 1440, 'monthly', False) PASS",
+      "PASS 62 unchanged archive 5a9fc57ab345998629c77cb05e9e9532f888496b320aec2fb36b2fab6279a0a8"
+    ]
+  },
+  "scenarios": {
+    "exit": 0,
+    "output": [
+      "OK landing 32",
+      "OK plan 32"
+    ]
+  },
+  "static": {
+    "exit": 0,
+    "output": [
+      "OK final-v24 2026-12 raw + JS, engine, anchors, presets, keyboard, cookies, UTM, metadata",
+      "OK generated 2026-12 raw + JS, engine, anchors, presets, keyboard, cookies, UTM, metadata",
+      "OK generated 2027-01 raw + JS, engine, anchors, presets, keyboard, cookies, UTM, metadata"
+    ]
+  },
+  "timeline": {
+    "exit": 0,
+    "output": [
+      "{ checked: 184704 }"
+    ]
+  },
+  "tracking": {
+    "exit": 0,
+    "output": [
+      "OK init before click, one per document, cookie, masked fields and cleaned fragment 115110419",
+      "OK uncleaned #calc/ suppressed, no requests",
+      "OK CTA calc goal exactly once at 6 widths"
+    ]
+  }
+}

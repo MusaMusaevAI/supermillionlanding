@@ -36,7 +36,7 @@ def page(folder, check):
         if n != 1:
             raise SystemExit(f'Expected one reference to {src} in {path}')
     scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
-    if len(scripts) != 3:
+    if len(scripts) != (4 if folder == ROOT else 3):
         raise SystemExit(f'Check inline scripts in {path}')
     hashes = ' '.join("'" + digest(script.encode()) + "'" for script in scripts)
     policy = ("base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; "
@@ -47,7 +47,7 @@ def page(folder, check):
     update(path, html.encode(), check)
 
 
-def build(check, date=None):
+def build(check):
     for src in sorted((ROOT / 'media/pdf').rglob('*')):
         if src.is_file():
             update(PLAN / src.relative_to(ROOT), src.read_bytes(), check)
@@ -71,13 +71,12 @@ def build(check, date=None):
         page(folder, check)
     from example import generate
     entry = ROOT / 'index.html'
-    update(entry,generate(entry.read_text(encoding='utf-8'),date).encode(),check)
+    update(entry,generate(entry.read_text(encoding='utf-8')).encode(),check)
     print('v24 OK: integrity hashes, pages and widget copies')
 
 
 if __name__ == '__main__':
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument('--check', action='store_true', help='Verify without modifying files')
-    args.add_argument('--month', help='Reference month YYYY-MM (default: current Moscow month)')
     opts = args.parse_args()
-    build(opts.check, opts.month)
+    build(opts.check)

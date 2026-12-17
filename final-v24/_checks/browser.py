@@ -14,9 +14,11 @@ FIELDS = 'hNum hUnit hPlus resLabel termNum termUnit termSub payNum payUnit payS
 MOSCOW = ZoneInfo('Europe/Moscow')
 
 
-def month(value=None):
-    if not value:
-        return datetime.now(MOSCOW).strftime('%Y-%m')
+EXAMPLE_MONTH = '2026-12'
+
+
+def month(value):
+    # Explicit simulated clock, never a build-time default.
     return datetime.strptime(value+'-01','%Y-%m-%d').strftime('%Y-%m')
 
 
@@ -34,7 +36,7 @@ def session(folder=ROOT, headers=False):
             browser.close()
 
 
-def visit(browser, origin, width=1440, date='2026-12', js=True, path='', metrics=False):
+def visit(browser, origin, width=1440, date=EXAMPLE_MONTH, js=True, path='', metrics=False):
     page = browser.new_page(viewport={'width':width,'height':844 if width<768 else 900},
         timezone_id='Europe/Moscow', locale='ru-RU', java_script_enabled=js,
         reduced_motion='reduce', service_workers='block', is_mobile=width<768,has_touch=width<768)

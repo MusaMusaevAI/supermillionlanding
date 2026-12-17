@@ -23,10 +23,10 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory .work/preview
 python3 -B prototype/preview.py --check
 python3 -B prototype/test_preview.py
 python3 -B prototype/test_scope.py
-python3 -B _checks/acceptance.py 2026-12
+python3 -B _checks/acceptance.py
 ```
 
-Последняя команда приведена для первого выпуска. При проверке новой сборки передайте её месяц. В тесте сравнения временная копия сайта удаляется по завершении. Контрольные снимки остаются в `.work/`.
+Приёмка проверяет фиксированный месяц примера независимо от даты запуска. В тесте сравнения временная копия сайта удаляется по завершении. Контрольные снимки остаются в `.work/`.
 
 ## Приёмка 17 декабря 2026 года
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from PIL import Image
 from audit import ROOT, WORK, SITE
-from browser import session, visit, snapshot, month
+from browser import session, visit, snapshot, EXAMPLE_MONTH
 from example import generate
 
 
@@ -44,8 +44,10 @@ def inspect_head(p,seo):
     assert p.locator('a#heroCta').is_visible()
     if not seo:
         return
-    for name,value in [('og:image',SITE+'media/og-image.jpg'),('og:image:width','1200'),('og:image:height','630'),
-                       ('twitter:card','summary_large_image'),('og:image:alt',None)]:
+    alt = 'ГАЗФОНД пенсионные накопления. Программа долгосрочных сбережений. Цель 1 000 000. Быстрее в ПДС. С поддержкой государства'
+    for name,value in [('og:image:type','image/jpeg'),('og:image',SITE+'media/og-million-v24.jpg'),('og:image:width','1200'),('og:image:height','630'),
+                       ('twitter:card','summary_large_image'),('og:image:alt',alt),
+                       ('twitter:image',SITE+'media/og-million-v24.jpg'),('twitter:image:alt',alt)]:
         elem=p.locator(f'meta[property="{name}"],meta[name="{name}"]')
         assert elem.count()==1 and elem.get_attribute('content')
         if value: assert elem.get_attribute('content')==value
@@ -76,7 +78,7 @@ def check(folder,date,seo=False,headers=False):
             assert raw.locator('#exampleMonth').is_visible()
             assert raw.locator('#pResult').is_visible() and raw.locator('#pResult').bounding_box()['x']>=0
             assert not raw.locator('button:visible,input:visible').count()
-            assert 'JavaScript' in raw.locator('.example').inner_text()
+            assert 'JavaScript' in raw.locator('#calc .example').inner_text()
             a=snapshot(raw)
             b=snapshot(p)
             assert all(a.values()) and a==b, (a,b)
@@ -118,7 +120,10 @@ def check(folder,date,seo=False,headers=False):
             tree=ET.parse(folder/'sitemap.xml').getroot()
             assert tree.tag==ns+'urlset' and len(tree)==len(tree[0])==1
             assert tree[0].tag==ns+'url' and tree[0][0].tag==ns+'loc' and tree[0][0].text==SITE
-            with Image.open(folder/'media/og-image.jpg') as image:
+            from hashlib import sha256
+            jpg = folder/'media/og-million-v24.jpg'
+            assert sha256(jpg.read_bytes()).hexdigest()=='2dbd9e4a80ee4479443fae72765f8f9455484073e8cb09a4f382809c53b77e33'
+            with Image.open(jpg) as image:
                 assert image.size==(1200,630) and image.format=='JPEG'
                 image.verify()
     print('OK',folder.name,date,'raw + JS, engine, anchors, presets, keyboard, cookies, UTM, metadata',flush=True)
@@ -126,7 +131,7 @@ def check(folder,date,seo=False,headers=False):
 
 def dates(seo):
     WORK.mkdir(exist_ok=True)
-    for date in ['2026-12','2027-01']:
+    for date in [EXAMPLE_MONTH,'2027-01']:
         with tempfile.TemporaryDirectory(dir=WORK) as tmp:
             d=Path(tmp)
             for name in ['kit','img','media']:
@@ -142,7 +147,6 @@ def dates(seo):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--p0',action='store_true')
-    parser.add_argument('--month')
     args=parser.parse_args()
-    check(ROOT,month(args.month),not args.p0)
+    check(ROOT,EXAMPLE_MONTH,not args.p0)
     dates(not args.p0)

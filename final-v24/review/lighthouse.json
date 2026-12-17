@@ -1,0 +1,42 @@
+{
+  "mobile": {
+    "version": "13.9.0",
+    "date": "2026-12-17T18:03:02.509Z",
+    "scores": {
+      "performance": 96,
+      "accessibility": 93,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "findings": [
+      "mainthread-work-breakdown",
+      "color-contrast",
+      "label-content-name-mismatch",
+      "target-size",
+      "unused-css-rules",
+      "cache-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "warnings": []
+  },
+  "desktop": {
+    "version": "13.9.0",
+    "date": "2026-12-17T18:03:12.257Z",
+    "scores": {
+      "performance": 100,
+      "accessibility": 93,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "findings": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "target-size",
+      "network-dependency-tree-insight"
+    ],
+    "warnings": []
+  }
+}

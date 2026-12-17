@@ -3,10 +3,10 @@
     "chromium": "156.0.8078.79",
     "runs": [
       {
-        "lcp": 280,
+        "lcp": 328,
         "cls": 0,
         "resources": 26,
-        "decoded_bytes": 1250524,
+        "decoded_bytes": 1253205,
         "fonts": [
           "/kit/fonts/Inter-Bold.woff2",
           "/kit/fonts/Inter-Medium.woff2",
@@ -19,10 +19,10 @@
         ]
       },
       {
-        "lcp": 216,
+        "lcp": 236,
         "cls": 0,
         "resources": 26,
-        "decoded_bytes": 1250524,
+        "decoded_bytes": 1253205,
         "fonts": [
           "/kit/fonts/Inter-Bold.woff2",
           "/kit/fonts/Inter-Medium.woff2",
@@ -35,10 +35,10 @@
         ]
       },
       {
-        "lcp": 224,
+        "lcp": 184,
         "cls": 0,
         "resources": 26,
-        "decoded_bytes": 1250524,
+        "decoded_bytes": 1253205,
         "fonts": [
           "/kit/fonts/Inter-Bold.woff2",
           "/kit/fonts/Inter-Medium.woff2",
@@ -82,7 +82,7 @@
         ">80–⁠150"
       ]
     },
-    "lcp_median": 224,
+    "lcp_median": 236,
     "cls_median": 0,
     "raw": {
       "hNum": "7,5",
@@ -108,10 +108,10 @@
     "chromium": "156.0.8078.79",
     "runs": [
       {
-        "lcp": 356,
-        "cls": 0.0020690663278838733,
+        "lcp": 284,
+        "cls": 0.0019423335490076305,
         "resources": 26,
-        "decoded_bytes": 1250524,
+        "decoded_bytes": 1253205,
         "fonts": [
           "/kit/fonts/Inter-Bold.woff2",
           "/kit/fonts/Inter-Medium.woff2",
@@ -124,10 +124,10 @@
         ]
       },
       {
-        "lcp": 272,
-        "cls": 0.001941883504734118,
+        "lcp": 320,
+        "cls": 0.0019423335490076305,
         "resources": 26,
-        "decoded_bytes": 1250524,
+        "decoded_bytes": 1253205,
         "fonts": [
           "/kit/fonts/Inter-Bold.woff2",
           "/kit/fonts/Inter-Medium.woff2",
@@ -140,10 +140,10 @@
         ]
       },
       {
-        "lcp": 264,
-        "cls": 0.001727707616651663,
+        "lcp": 192,
+        "cls": 0.0017724191254876113,
         "resources": 26,
-        "decoded_bytes": 1250524,
+        "decoded_bytes": 1253205,
         "fonts": [
           "/kit/fonts/Inter-Bold.woff2",
           "/kit/fonts/Inter-Medium.woff2",
@@ -187,8 +187,8 @@
         ">80–⁠150 тыс."
       ]
     },
-    "lcp_median": 272,
-    "cls_median": 0.001941883504734118,
+    "lcp_median": 284,
+    "cls_median": 0.0019423335490076305,
     "raw": {
       "hNum": "7,5",
       "hUnit": "лет",

@@ -1,0 +1,2470 @@
+{
+  "before": {
+    "320-hero": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          288,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      }
+    },
+    "320-show": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          948.796875,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          948.796875,
+          288,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          948.796875,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      }
+    },
+    "320-contract": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          32,
+          316,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 111, 255)",
+        "geometry": [
+          32,
+          316,
+          256,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 4.451
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          32,
+          316,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      }
+    },
+    "320-go": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          256,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    },
+    "390-hero": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          358,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      }
+    },
+    "390-show": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          950.1875,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          950.1875,
+          358,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          950.1875,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      }
+    },
+    "390-contract": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          32,
+          296,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 111, 255)",
+        "geometry": [
+          32,
+          296,
+          326,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 4.451
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          32,
+          296,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      }
+    },
+    "390-go": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          326,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    },
+    "1024-hero": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      }
+    },
+    "1024-show": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          960,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          960,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          960,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      }
+    },
+    "1024-contract": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          64,
+          296,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 111, 255)",
+        "geometry": [
+          64,
+          296,
+          896,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 4.451
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          64,
+          296,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      }
+    },
+    "1024-go": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          896,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    },
+    "1139-hero": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      }
+    },
+    "1139-show": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          1075,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          1075,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          1075,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 2.535
+      }
+    },
+    "1139-contract": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          64,
+          296,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 111, 255)",
+        "geometry": [
+          64,
+          296,
+          1011,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 4.451
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 81, 255)",
+        "geometry": [
+          64,
+          296,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 5.8
+      }
+    },
+    "1139-go": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          1011,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    },
+    "1140-hero": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      }
+    },
+    "1140-contract": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          545,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    },
+    "1140-go": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          725.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          725.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          725.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    },
+    "1440-hero": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          182,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          182,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          182,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 2.535
+      }
+    },
+    "1440-contract": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          214,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          214,
+          296,
+          545,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          214,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    },
+    "1440-go": {
+      "normal": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          875.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "hover": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          875.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      },
+      "focus": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          875.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 2.535
+      }
+    }
+  },
+  "after": {
+    "320-hero": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          288,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      }
+    },
+    "320-show": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          948.796875,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          948.796875,
+          288,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          948.796875,
+          288,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      }
+    },
+    "320-contract": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          316,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          316,
+          256,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          316,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "320-go": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          256,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          256,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "390-hero": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          358,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          0,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      }
+    },
+    "390-show": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          950.1875,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          950.1875,
+          358,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          16,
+          950.1875,
+          358,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      }
+    },
+    "390-contract": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          296,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          296,
+          326,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          296,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "390-go": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          326,
+          52
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          326,
+          52
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1024-hero": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      }
+    },
+    "1024-show": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          960,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          960,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          960,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      }
+    },
+    "1024-contract": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          896,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1024-go": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          896,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          896,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1139-hero": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          181.6875,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "14px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      }
+    },
+    "1139-show": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          1075,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          1075,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          918.1875,
+          1075,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calcGo",
+        "pos": null,
+        "href": null,
+        "ratio": 6.388
+      }
+    },
+    "1139-contract": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          1011,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1139-go": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          1011,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          0,
+          1011,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1140-hero": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          32,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      }
+    },
+    "1140-contract": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          545,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          64,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1140-go": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          725.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          725.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          725.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1440-hero": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          182,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          182,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          182,
+          0,
+          223.640625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "calc_detail_open",
+        "pos": "hero",
+        "href": "#calc",
+        "ratio": 6.388
+      }
+    },
+    "1440-contract": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          214,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          214,
+          296,
+          545,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          214,
+          296,
+          545,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "calc",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=calc&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    },
+    "1440-go": {
+      "normal": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          875.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "hover": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          875.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": true,
+        "focus": false,
+        "outline": "none",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      },
+      "focus": {
+        "color": "rgb(28, 31, 53)",
+        "background": "rgb(255, 125, 74)",
+        "geometry": [
+          875.09375,
+          0,
+          350.90625,
+          56
+        ],
+        "hover": false,
+        "focus": true,
+        "outline": "solid",
+        "size": "16px",
+        "goal": "cta_contract",
+        "pos": "go",
+        "href": "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=go&utm_campaign=pds_million_v23",
+        "ratio": 6.388
+      }
+    }
+  }
+}

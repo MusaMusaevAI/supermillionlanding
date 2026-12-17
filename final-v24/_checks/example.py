@@ -1,7 +1,7 @@
 """Build only the initial, public example. Use the actual DOM formatter and calculation engine."""
 from html import escape
 import re
-from browser import FIELDS, ROOT, session, visit, snapshot, month
+from browser import EXAMPLE_MONTH, FIELDS, session, visit, snapshot, month
 
 
 def replace_once(pattern, replacement, text):
@@ -11,12 +11,13 @@ def replace_once(pattern, replacement, text):
     return result
 
 
-def generate(html, date):
+def generate(html, date=EXAMPLE_MONTH):
     date = month(date)
     with session() as (browser, origin):
         page = visit(browser, origin, date=date)
         values = snapshot(page)
-        stamp = page.evaluate("""() => new Date().toLocaleDateString('ru-RU',{year:'numeric', month:'long'})""")
+        months = 'январе феврале марте апреле мае июне июле августе сентябре октябре ноябре декабре'.split()
+        stamp = f'{months[int(date[5:])-1]} {date[:4]} года'
         assert values['hNum'] == values['termNum'] and all(values.values())
         assert page.locator('#monthly').input_value()=='5000' and page.locator('#reinvest').is_checked()
         assert page.locator('#age').input_value()=='35' and not page.failures
@@ -27,6 +28,7 @@ def generate(html, date):
     for kind,width in zip(['you','gov','tax','fund'],widths):
         html = replace_once(r'<i class="m-c-'+kind+r'"(?: style="[^"]*")?></i>',
                             f'<i class="m-c-{kind}" style="width:{width}"></i>',html)
-    html = replace_once(r'<time id="exampleMonth" datetime="[^"]*">[^<]*</time>',
-                        f'<time id="exampleMonth" datetime="{date}">{stamp}</time>',html)
-    return re.sub(r'(<span (?:data-year|class="yr")>)\d{4}',lambda m:m[1]+date[:4],html)
+    for key in ('exampleMonth', 'heroExampleMonth'):
+        html = replace_once(r'<time id="'+key+r'" datetime="[^"]*">[^<]*</time>',
+                            f'<time id="{key}" datetime="{date}">{stamp}</time>',html)
+    return html

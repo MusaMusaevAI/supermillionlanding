@@ -69,17 +69,14 @@ const PdsPlanLinks = (function () {
     const { state, ui, pressed, rangeUi, setGoal, setMonthly, setCalendar, plural, rub } = opts;
     const notice = document.getElementById("planOrigin");
     const reset = notice.querySelector("button");
+    const defaults = { ...state };
     function apply(plan) {
       if (!plan) return;
-      if (plan.invalid) {
-        if (opts.onLink) opts.onLink(null);
-        opts.say("Ссылка повреждена. Проверьте параметры расчёта.");
-        return;
-      }
-      linked = plan;
-      const start = new Date(plan.year, plan.state.startMonth, 1);
+      // При второй ссылке в той же вкладке нельзя оставлять часть первого плана.
+      linked = plan.invalid ? null : plan;
+      const start = linked ? new Date(plan.year, plan.state.startMonth, 1) : new Date();
       setCalendar(start);
-      Object.assign(state, plan.state);
+      Object.assign(state, linked ? plan.state : defaults, { startMonth: start.getMonth() });
       const custom = ![500000, 1000000, 2000000].includes(state.target);
       pressed(ui.mode, "data-mode", state.mode);
       ui.fieldMonthly.hidden = state.mode !== "monthly";
@@ -100,6 +97,14 @@ const PdsPlanLinks = (function () {
       ui.yearsOut.textContent = state.years + " " + plural(state.years, ["год", "года", "лет"]);
       rangeUi(ui.age);
       rangeUi(ui.years);
+      if (!linked) {
+        notice.hidden = true;
+        notice.querySelector("span").textContent = "";
+        opts.showResult(false);
+        if (opts.onLink) opts.onLink(null);
+        opts.say("Ссылка повреждена. Проверьте параметры расчёта.");
+        return;
+      }
       notice.querySelector("span").textContent = "Начало расчёта в PDF — " +
         start.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
       keepMonth(new Date());

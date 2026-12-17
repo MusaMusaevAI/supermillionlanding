@@ -1,6 +1,6 @@
 # «Цель миллион» · final-v24
 
-Первая сборка для согласования из ревизии `a608dc0`. [Архив для ИТ](release/final-v24-server.zip), [контрольная сумма](release/SHA256SUMS), [порядок размещения](release/00-README.txt). Рабочий адрес https://million.gazfond-pn.ru/. Для размещения годится только содержимое `release/public/`. Выпуск с этого компьютера не выполнялся.
+Проверка выпуска на основе `7eb3c7a`. [Обзор изменений](review/REVIEW.html) · [Протокол смены дат](review/month-rollover.csv). [Архив для ИТ](release/final-v24-server.zip), [контрольная сумма](release/SHA256SUMS), [порядок размещения](release/00-README.txt). Рабочий адрес https://million.gazfond-pn.ru/. Для размещения годится только содержимое `release/public/`. Выпуск с этого компьютера не выполнялся.
 
 - [Исходная сверка](reports/baseline/README.md) и [приёмка](reports/acceptance/README.md).
 - [Наблюдения после внедрения](reports/monitoring.md), [проверки финансовой модели и выгрузок](_checks/README.md).
@@ -11,11 +11,17 @@
 Из `final-v24/`. Понадобятся Python 3.10+, Chromium в PATH, Playwright для Python, для полной регрессии также Node.js, Pillow, PyMuPDF, zxing-cpp, icalendar и curl. Размещайте зависимости в отдельной среде. Не запускайте сборщики предыдущих версий.
 
 ```sh
-python3 -B _checks/build.py --month 2026-12
-python3 -B _checks/build.py --month 2026-12 --check
-python3 -B _checks/test_static.py --month 2026-12
-python3 -B _checks/release.py --month 2026-12
-python3 -B _checks/acceptance.py 2026-12
+python3 -B _checks/build.py
+python3 -B _checks/build.py --check
+python3 -B _checks/test_static.py
+python3 -B _checks/release.py
+python3 -B _checks/release.py --check
+python3 -B _checks/acceptance.py
+python3 -B _checks/test_rollover.py
+node _checks/test_parity.js
+python3 -B _checks/test_buttons.py
+python3 -B _checks/test_tracking.py
+python3 -B _checks/test_delivery.py
 python3 -B _checks/audit.py local
 node _checks/test_million.js
 node _checks/test_timeline.js
@@ -26,7 +32,13 @@ python3 -B _checks/test_mobile.py
 python3 -B _checks/test_plan_links.py
 ```
 
-Для новой сборки опустите `--month 2026-12` и аргумент месяца у acceptance.py. По умолчанию используется текущий месяц Москвы. Пересобирайте и проверяйте пример при смене месяца и перед выпуском. `build.py` обновляет SRI, CSP и статический HTML. В чистом браузере на loopback без аналитики он читает вывод действующей страницы за указанный месяц. Параметры из адреса в генератор не передаются. `release.py` заново проверяет дату, формирует комплект, распаковывает его в чистый каталог и проверяет каждый файл. `--check` проверяет существующую сборку. На сервере скрипты не нужны.
+Месяц демонстрационного примера задаёт `EXAMPLE_MONTH` в `_checks/browser.py`. Команда `build.py` обновляет SRI, CSP и HTML по результатам реального калькулятора в Chromium. Дата приёмки записывается отдельно. При смене месяца и года пересборка не требуется. При изменении методики, условий или утверждённого примера нужны отдельная проверка и новый выпуск.
+
+`release.py --check` сверяет исходники и каждый файл комплекта. Эта проверка обязательна и входит в `acceptance.py`. `test_static.py` отдельно проверяет генератор на двух датах. `test_rollover.py` обслуживает одну распаковку неизменного ZIP по HTTP, меняя только часы тестового браузера. Все тесты запускайте с включёнными assert. Для сравнения кнопок нужна копия базы `7eb3c7a` в `.work/review-base/`, её подготовку описывает [отчёт](review/TEST-REPORT.md). На сервере скрипты проверки не нужны.
+
+## Локальный просмотр
+
+[Архив с обзором и лендингом](review/final-v24-preview.zip) предназначен для проверки. После распаковки откройте `review/REVIEW.html`. Для проверки PDF и интерактивного расчёта запустите HTTP-сервер по инструкции `00-START.txt` в архиве. Снимки и Lighthouse можно повторить через `_checks/measure_review.py`, команды есть в [протоколе](review/TEST-REPORT.md). После обновления отчётов `python3 -B _checks/pack_review.py` проверяет связь с SHA-256 поставки и собирает архив просмотра.
 
 ## Аудит
 
