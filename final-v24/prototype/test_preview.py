@@ -1,7 +1,5 @@
 """Offline checks for the stage 3 overlay. No analytics, form submissions or live traffic."""
 import re
-from io import BytesIO
-from PIL import Image
 import tempfile
 from pathlib import Path
 from preview import overlay, WORK, PUBLIC, AMOUNTS, LABELS, visit, session, snapshot, engine, number
@@ -39,10 +37,7 @@ def test(browser,origin,date,width,js):
     mobile = width < 768
     p=visit(browser,origin,width,date,js)
     assert p.locator('#calc + #comparison + #go').count() == 1
-    assert p.evaluate("typeof ym === 'undefined'")
-    assert p.locator('#comparison .compare-links a[href="metodika/"]').is_visible()
-    assert p.locator('.demo-logo path').count()==10
-    assert p.locator('a.gf-header__logo img').count()==0
+    assert p.locator('meta[name=metrika-id]').get_attribute('content')=='0'
     if js:
         p.locator('.__gf-cookies-notification button').click()
     assert p.locator('#comparison time').get_attribute('datetime') == date
@@ -106,9 +101,9 @@ def test(browser,origin,date,width,js):
         }""",int(date[-2:])-1)
         assert number(snapshot(p)['bdTotal'])==expected
     enter(p,'#legal > summary')
-    assert p.locator('#legal a[href="metodika/"]').is_visible()
+    assert p.locator('#legal a[href="/metodika/"]').is_visible()
     assert not p.failures, p.failures
-    p.locator('#comparison a[href="metodika/"]').click()
+    p.locator('#comparison a[href="/metodika/"]').click()
     p.wait_for_url(origin+'metodika/')
     p.evaluate('document.fonts.ready')
     assert p.locator('time').get_attribute('datetime')==date
@@ -117,7 +112,7 @@ def test(browser,origin,date,width,js):
     assert len(nums)==5 and sum(nums[:4])==nums[4]==number(p.locator('#total').inner_text())
     if js:
         p.screenshot(path=WORK/f'method-{width}.png')
-    p.locator('.gf-btn[href="../#calc"]').click()
+    p.locator('.gf-btn[href="/#calc"]').click()
     p.wait_for_url(origin+'#calc')
     assert p.locator('#calc').is_visible()
     assert not p.failures, p.failures
@@ -143,40 +138,13 @@ def motion(browser,origin,date):
         print('OK · motion and pointer',width,flush=True)
 
 
-def header(browser,origin,date):
-    for width in (320,390,768,1024,1440,1920):
-        p=visit(browser,origin,width,date)
-        p.locator('.__gf-cookies-notification button').click()
-        p.mouse.move(width-10,250)
-        logo=p.locator('a.gf-header__logo')
-        for scrolled in (False,True):
-            if scrolled:
-                p.evaluate("window.scrollTo(0,innerHeight)")
-                p.wait_for_selector('#siteHeader.is-scrolled')
-            box=logo.bounding_box()
-            assert box['x']>=0 and 0<=box['y']<105 and box['width']>=65
-            img=Image.open(BytesIO(logo.screenshot())).convert('RGB')
-            ink=(0,112,186) if scrolled else (255,255,255)
-            assert img.getcolors(100000) and dict((c,n) for n,c in img.getcolors(100000)).get(ink,0)>img.width*img.height*.03, (width,scrolled)
-        p.goto(origin+'#comparison')
-        p.wait_for_selector('#comparison > details[open] .compare-main')
-        fits(p,'#comparison','table, tbody th, td, summary')
-        assert p.locator('#comparison').bounding_box()['y'] < 200
-        assert p.evaluate("[...document.images].every(i=>!i.complete||i.naturalWidth>0)")
-        assert not p.failures, p.failures
-        p.close()
-        print('OK · inline logo, sticky header, direct link',width,flush=True)
-
-
 if __name__=='__main__':
     date=re.search('id="exampleMonth" datetime="([^"]+)"',(PUBLIC/'index.html').read_text())[1]
     WORK.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
-        overlay(Path(tmp)/'final-v24')
+        overlay(Path(tmp))
         with session(Path(tmp)) as (browser,origin):
-            origin += 'final-v24/'
             for width in (320,390,1440):
                 for js in (False,True):
                     test(browser,origin,date,width,js)
             motion(browser,origin,date)
-            header(browser,origin,date)

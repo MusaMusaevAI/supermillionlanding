@@ -134,9 +134,6 @@ def dates(seo):
             for pattern in ['*.css','*.js','sitemap.xml']:
                 for f in ROOT.glob(pattern):
                     shutil.copy(f,d)
-            (d/'prototype').mkdir()
-            for name in ('compare.css','compare.js'):
-                shutil.copyfile(ROOT/'prototype'/name,d/'prototype'/name)
             html=generate((ROOT/'index.html').read_text(),date)
             (d/'index.html').write_text(html,encoding='utf-8')
             check(d,date,seo)

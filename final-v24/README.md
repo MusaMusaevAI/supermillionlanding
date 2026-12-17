@@ -1,10 +1,6 @@
 # «Цель миллион» · final-v24
 
-[Посмотреть на .com](https://million.gazfond-pn.com/final-v24/) · [Сравнить взносы](https://million.gazfond-pn.com/final-v24/#comparison) · [Методика расчёта](https://million.gazfond-pn.com/final-v24/metodika/)
-
-Тестовая страница `index.html` содержит сравнение, ссылку на методику и встроенный знак в шапке. При подготовке комплекта первого выпуска для .ru эти изменения автоматически исключаются.
-
-Первая сборка для согласования из ревизии `a608dc0`. [Архив для ИТ](release/final-v24-server.zip), [контрольная сумма](release/SHA256SUMS), [порядок размещения](release/00-README.txt). Рабочий адрес https://million.gazfond-pn.ru/. Для размещения годится только содержимое `release/public/`. На боевой сайт изменения не отправлялись.
+Первая сборка для согласования из ревизии `a608dc0`. [Архив для ИТ](release/final-v24-server.zip), [контрольная сумма](release/SHA256SUMS), [порядок размещения](release/00-README.txt). Рабочий адрес https://million.gazfond-pn.ru/. Для размещения годится только содержимое `release/public/`. Выпуск с этого компьютера не выполнялся.
 
 - [Исходная сверка](reports/baseline/README.md) и [приёмка](reports/acceptance/README.md).
 - [Наблюдения после внедрения](reports/monitoring.md), [проверки финансовой модели и выгрузок](_checks/README.md).
@@ -20,9 +16,6 @@ python3 -B _checks/build.py --month 2026-12 --check
 python3 -B _checks/test_static.py --month 2026-12
 python3 -B _checks/release.py --month 2026-12
 python3 -B _checks/acceptance.py 2026-12
-python3 -B prototype/preview.py
-python3 -B prototype/test_preview.py
-python3 -B prototype/test_scope.py
 python3 -B _checks/audit.py local
 node _checks/test_million.js
 node _checks/test_timeline.js
@@ -43,4 +36,4 @@ python3 -B _checks/test_plan_links.py
 
 ## Отдельно от первого выпуска
 
-[Прототип второго выпуска на .com](prototype/README.md) содержит сравнение пяти взносов и методику. [Вопросы для согласования](prototype/methodology-register.md) и [задание редакции](prototype/editorial.md) находятся вне серверного комплекта. В [исследовании спроса](reports/demand/README.md) десять гипотез без подтверждённых данных из кабинетов. Новые поисковые страницы и файлы эксперимента для ИИ в выпуск не добавлены.
+[Локальный прототип второго выпуска](prototype/README.md) содержит сравнение пяти взносов и методику. [Вопросы для согласования](prototype/methodology-register.md) и [задание редакции](prototype/editorial.md) остаются внутри рабочей ветки. В [исследовании спроса](reports/demand/README.md) десять гипотез без подтверждённых данных из кабинетов. Новые поисковые страницы и файлы эксперимента для ИИ в выпуск не добавлены.

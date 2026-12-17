@@ -1,13 +1,4 @@
-/* Shared by the Pages preview and the methodology page. */
-.m-site-header .demo-logo { width: 100%; height: 100%; color: #fff; transition: color .2s ease-out; }
-.m-site-header:is(.is-scrolled, .is-hovered, :has(:focus-visible)) .demo-logo { color: #0070ba; }
-@media (prefers-reduced-motion: reduce) { .m-site-header .demo-logo { transition: none; } }
-.compare-caption { display: block; font: 400 16px/1.45 var(--gf-font); color: var(--gf-color-dark-blue); margin-top: 6px; }
-.compare-links, .method-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
-.compare-links { margin: 8px 0 0; font: 500 15px/1.4 var(--gf-font); }
-.compare-links a, .method-nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.compare-links a { color: var(--gf-color-blue-quaternary); text-decoration: underline; text-underline-offset: .2em; }
-.method-nav { justify-content: space-between; }
+/* Local stage 3 preview only. Reuse the landing's tokens and FAQ disclosure. */
 #comparison { margin-block: calc(var(--gf-space-1200) * -1); }
 #comparison > details { padding: clamp(16px, 3vw, 32px); border-radius: var(--gf-radius-medium); }
 #comparison .gf-faq__q { font: var(--gf-type-title-2); }
@@ -65,8 +56,6 @@
 .method .gf-btn { margin-top: 24px; }
 @media (max-width: 767.98px) {
   #comparison { margin-block: -20px; }
-  .compare-caption, .compare-links, .method-nav { font-size: 14px; }
-  .compare-links, .method-nav { gap: 0 16px; }
   #comparison .gf-faq__q { font: 600 18px/1.25 var(--gf-font); gap: 8px; }
   .compare-body { font-size: 14px; }
   .compare-table, .compare-table tbody, .compare-table tr, .compare-table td, .compare-table th { display: block; }

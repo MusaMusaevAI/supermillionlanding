@@ -8,7 +8,6 @@ import zipfile
 from audit import sha, manifest, WORK
 from browser import month
 from build import ROOT, build, update
-from variants import release_html
 
 SERVER = ROOT / 'release'
 ARCHIVE = 'final-v24-server.zip'
@@ -23,7 +22,6 @@ def sums(files):
 
 def package(date):
     public = {key:(ROOT/key).read_bytes() for key in ENTRY}
-    public['index.html'] = release_html(public['index.html'].decode()).encode()
     for directory in ASSETS:
         for path in (ROOT/directory).rglob('*'):
             if path.is_symlink() or not path.resolve().is_relative_to(ROOT):

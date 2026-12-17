@@ -2,12 +2,6 @@
 (() => {
   "use strict";
   const find = (selector) => document.querySelector(selector);
-  const comparison = find("#comparison > details");
-  function openComparison() {
-    if (location.hash === "#comparison") comparison.open = true;
-  }
-  openComparison();
-  window.addEventListener("hashchange", openComparison);
   const result = find("#pResult");
   const mode = find('#modeSeg [data-mode="monthly"]');
   const goal = find('#goalSeg [data-v="1000000"]');

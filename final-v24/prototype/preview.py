@@ -1,7 +1,8 @@
-"""Build the Pages preview with the same calculator as the server version. No writes to release/."""
+"""Assemble an isolated site on top of the verified release. No writes to release/."""
 from html import escape
 from pathlib import Path
 import re
+import shutil
 import sys
 from string import Template
 
@@ -9,8 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / '_checks'))
 from audit import ROOT, WORK, manifest, sha
 from browser import session, visit, snapshot
-from build import digest, update
-from variants import demo_html, release_html
+from build import digest
 from test_static import engine, number
 
 PUBLIC = ROOT / 'release/public'
@@ -19,8 +19,6 @@ LABELS = {'bContrib': 'Свои взносы', 'bCofin': 'Господдержк
 
 
 def examples(date):
-    # Read the checked calculator without loading stale demo integrity attributes
-    # while CSS or JS is being regenerated. Never modify the server files.
     with session(PUBLIC) as (browser, origin):
         page = visit(browser, origin, date=date)
         page.locator('.__gf-cookies-notification button').click()
@@ -77,7 +75,7 @@ def row(payment, values):
 
 
 def render():
-    html = (ROOT / 'index.html').read_text()
+    html = (PUBLIC / 'index.html').read_text()
     date, stamp = re.search(r'<time id="exampleMonth" datetime="([^"]*)">([^<]+)</time>',html).groups()
     rows = examples(date)
     sample = rows[5000]
@@ -86,42 +84,46 @@ def render():
                if any(not v['months'] for v in rows.values()) else '')
     args = dict(sample, date=date, stamp=stamp, horizon=horizon,
                 rows='\n'.join(row(payment, values) for payment,values in rows.items()),
-                kit=digest((ROOT/'kit/gazfond.css').read_bytes()),
+                kit=digest((PUBLIC/'kit/gazfond.css').read_bytes()),
                 css=digest((HERE/'compare.css').read_bytes()))
     def fill(name):
         return Template((HERE/name).read_text()).substitute(args)
-    comparison = fill('comparison.tmpl')
-    landing = demo_html(html, (ROOT/'kit/assets/logo/gf-logo-white.svg').read_text(),
-                        comparison, args['css'], digest((HERE/'compare.js').read_bytes()))
-    return {HERE/'comparison.html': comparison, ROOT/'metodika/index.html': fill('method.tmpl'),
-            ROOT/'index.html': landing}
+    return {'comparison.html':fill('comparison.tmpl'), 'metodika/index.html':fill('method.tmpl')}
 
 
 def overlay(folder):
-    """Serve the real Pages files under the same prefix during local checks."""
     assert WORK.resolve().parent == ROOT and folder.resolve().is_relative_to(WORK.resolve())
     files = manifest((PUBLIC.parent/'site.sha256').read_bytes())
-    for name in [*files, 'prototype/compare.css', 'prototype/compare.js', 'metodika/index.html']:
-        if name == 'sitemap.xml':
-            continue
-        data = (ROOT/name).read_bytes()
-        if name in files:
-            common = release_html(data.decode()).encode() if name == 'index.html' else data
-            assert sha(common) == files[name], name
+    for name,expected in files.items():
+        data = (PUBLIC/name).read_bytes()
+        assert sha(data)==expected, name
+        if name != 'sitemap.xml':
+            (folder/name).parent.mkdir(exist_ok=True, parents=True)
+            (folder/name).write_bytes(data)
+    for name in ('compare.css','compare.js','metodika/index.html'):
         (folder/name).parent.mkdir(exist_ok=True, parents=True)
-        (folder/name).write_bytes(data)
-
-
-def build_preview(check):
-    for path, content in render().items():
-        if not check:
-            path.parent.mkdir(parents=True, exist_ok=True)
-        update(path, content.encode(), check)
+        shutil.copyfile(HERE/name,folder/name)
+    html = (folder/'index.html').read_text()
+    def insert(marker, before):
+        nonlocal html
+        assert html.count(marker)==1, marker
+        html = html.replace(marker, before + marker)
+    html, count = re.subn(r'<meta name="metrika-id" content="\d+"',
+        '<meta name="robots" content="noindex,nofollow">\n<meta name="metrika-id" content="0"', html)
+    assert count==1
+    insert('</head>',f'<link rel="stylesheet" href="/compare.css" integrity="{digest((HERE/"compare.css").read_bytes())}">\n')
+    insert('  <section class="gf-section gf-container" id="go"', (HERE/'comparison.html').read_text())
+    insert('      <div class="v21-footnotes">', '      <a class="method-link" href="/metodika/">Как работает калькулятор</a>\n')
+    insert('</body>', f'<script src="/compare.js" integrity="{digest((HERE/"compare.js").read_bytes())}"></script>\n')
+    (folder/'index.html').write_text(html)
 
 
 if __name__ == '__main__':
-    check = '--check' in sys.argv
-    build_preview(check)
-    if not check:
-        overlay(WORK/'preview'/'final-v24')
+    for name,content in render().items():
+        if '--check' in sys.argv:
+            assert (HERE/name).read_text()==content, name
+        else:
+            (HERE/name).write_text(content)
+    if '--check' not in sys.argv:
+        overlay(WORK/'preview')
     print('OK · examples and methodology', flush=True)
