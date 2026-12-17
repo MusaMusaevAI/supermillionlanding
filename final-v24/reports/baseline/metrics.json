@@ -1,0 +1,212 @@
+{
+  "390": {
+    "chromium": "156.0.8078.79",
+    "runs": [
+      {
+        "lcp": 276,
+        "cls": 0,
+        "resources": 26,
+        "decoded_bytes": 1246457,
+        "fonts": [
+          "/kit/fonts/Inter-Bold.woff2",
+          "/kit/fonts/Inter-Medium.woff2",
+          "/kit/fonts/Inter-Regular.woff2",
+          "/kit/fonts/Inter-SemiBold.woff2",
+          "/kit/fonts/InterDisplay-Black.woff2",
+          "/kit/fonts/InterDisplay-Bold.woff2",
+          "/kit/fonts/InterDisplay-Medium.woff2",
+          "/kit/fonts/InterDisplay-SemiBold.woff2"
+        ]
+      },
+      {
+        "lcp": 140,
+        "cls": 0,
+        "resources": 26,
+        "decoded_bytes": 1246457,
+        "fonts": [
+          "/kit/fonts/Inter-Bold.woff2",
+          "/kit/fonts/Inter-Medium.woff2",
+          "/kit/fonts/Inter-Regular.woff2",
+          "/kit/fonts/Inter-SemiBold.woff2",
+          "/kit/fonts/InterDisplay-Black.woff2",
+          "/kit/fonts/InterDisplay-Bold.woff2",
+          "/kit/fonts/InterDisplay-Medium.woff2",
+          "/kit/fonts/InterDisplay-SemiBold.woff2"
+        ]
+      },
+      {
+        "lcp": 184,
+        "cls": 0,
+        "resources": 26,
+        "decoded_bytes": 1246457,
+        "fonts": [
+          "/kit/fonts/Inter-Bold.woff2",
+          "/kit/fonts/Inter-Medium.woff2",
+          "/kit/fonts/Inter-Regular.woff2",
+          "/kit/fonts/Inter-SemiBold.woff2",
+          "/kit/fonts/InterDisplay-Black.woff2",
+          "/kit/fonts/InterDisplay-Bold.woff2",
+          "/kit/fonts/InterDisplay-Medium.woff2",
+          "/kit/fonts/InterDisplay-SemiBold.woff2"
+        ]
+      }
+    ],
+    "rendered": {
+      "hNum": "7,5",
+      "hUnit": "лет",
+      "hPlus": "на 9 лет раньше, чем в копилке без процентов",
+      "resLabel": "Срок до цели 1 000 000 ₽",
+      "termNum": "7,5",
+      "termUnit": "лет",
+      "termSub": "ориентир: июнь 2034",
+      "payNum": "2041",
+      "payUnit": "год",
+      "paySub": "через 15 лет договора, декабрь 2041",
+      "bdHead": "На счёте к июню 2034 г.",
+      "bdTotal": "1 003 494 ₽",
+      "bContrib": "455 000 ₽",
+      "bCofin": "182 500 ₽",
+      "bDed": "55 250 ₽",
+      "bInc": "310 744 ₽",
+      "bAdd": "+ 548 494 ₽"
+    },
+    "default": {
+      "monthly": "5 000 ₽",
+      "age": "35",
+      "active": [
+        "Знаю взнос",
+        "1 млн",
+        "5 000",
+        "Женщина",
+        "Нет",
+        ">80–⁠150"
+      ]
+    },
+    "lcp_median": 184,
+    "cls_median": 0,
+    "raw": {
+      "hNum": "8",
+      "hUnit": "лет",
+      "hPlus": "на 9 лет раньше, чем в копилке без процентов",
+      "resLabel": "Когда на счёте будет 1 000 000 ₽",
+      "termNum": "7,5",
+      "termUnit": "лет",
+      "termSub": "ориентир",
+      "payNum": "2041",
+      "payUnit": "год",
+      "paySub": "через 15 лет действия договора",
+      "bdHead": "На счёте по расчёту",
+      "bdTotal": "",
+      "bContrib": "",
+      "bCofin": "",
+      "bDed": "",
+      "bInc": "",
+      "bAdd": ""
+    }
+  },
+  "1440": {
+    "chromium": "156.0.8078.79",
+    "runs": [
+      {
+        "lcp": 312,
+        "cls": 0.001978112533422818,
+        "resources": 26,
+        "decoded_bytes": 1246457,
+        "fonts": [
+          "/kit/fonts/Inter-Bold.woff2",
+          "/kit/fonts/Inter-Medium.woff2",
+          "/kit/fonts/Inter-Regular.woff2",
+          "/kit/fonts/Inter-SemiBold.woff2",
+          "/kit/fonts/InterDisplay-Black.woff2",
+          "/kit/fonts/InterDisplay-Bold.woff2",
+          "/kit/fonts/InterDisplay-Medium.woff2",
+          "/kit/fonts/InterDisplay-SemiBold.woff2"
+        ]
+      },
+      {
+        "lcp": 248,
+        "cls": 0.0017532551413537382,
+        "resources": 26,
+        "decoded_bytes": 1246457,
+        "fonts": [
+          "/kit/fonts/Inter-Bold.woff2",
+          "/kit/fonts/Inter-Medium.woff2",
+          "/kit/fonts/Inter-Regular.woff2",
+          "/kit/fonts/Inter-SemiBold.woff2",
+          "/kit/fonts/InterDisplay-Black.woff2",
+          "/kit/fonts/InterDisplay-Bold.woff2",
+          "/kit/fonts/InterDisplay-Medium.woff2",
+          "/kit/fonts/InterDisplay-SemiBold.woff2"
+        ]
+      },
+      {
+        "lcp": 292,
+        "cls": 0.0017532551413537382,
+        "resources": 26,
+        "decoded_bytes": 1246457,
+        "fonts": [
+          "/kit/fonts/Inter-Bold.woff2",
+          "/kit/fonts/Inter-Medium.woff2",
+          "/kit/fonts/Inter-Regular.woff2",
+          "/kit/fonts/Inter-SemiBold.woff2",
+          "/kit/fonts/InterDisplay-Black.woff2",
+          "/kit/fonts/InterDisplay-Bold.woff2",
+          "/kit/fonts/InterDisplay-Medium.woff2",
+          "/kit/fonts/InterDisplay-SemiBold.woff2"
+        ]
+      }
+    ],
+    "rendered": {
+      "hNum": "7,5",
+      "hUnit": "лет",
+      "hPlus": "на 9 лет раньше, чем в копилке без процентов",
+      "resLabel": "Срок до цели 1 000 000 ₽",
+      "termNum": "7,5",
+      "termUnit": "лет",
+      "termSub": "ориентир: июнь 2034",
+      "payNum": "2041",
+      "payUnit": "год",
+      "paySub": "через 15 лет договора, декабрь 2041",
+      "bdHead": "На счёте к июню 2034 г.",
+      "bdTotal": "1 003 494 ₽",
+      "bContrib": "455 000 ₽",
+      "bCofin": "182 500 ₽",
+      "bDed": "55 250 ₽",
+      "bInc": "310 744 ₽",
+      "bAdd": "+ 548 494 ₽"
+    },
+    "default": {
+      "monthly": "5 000 ₽",
+      "age": "35",
+      "active": [
+        "Знаю взнос",
+        "1 млн",
+        "5 000",
+        "Женщина",
+        "Нет",
+        ">80–⁠150 тыс."
+      ]
+    },
+    "lcp_median": 292,
+    "cls_median": 0.0017532551413537382,
+    "raw": {
+      "hNum": "8",
+      "hUnit": "лет",
+      "hPlus": "на 9 лет раньше, чем в копилке без процентов",
+      "resLabel": "Когда на счёте будет 1 000 000 ₽",
+      "termNum": "7,5",
+      "termUnit": "лет",
+      "termSub": "ориентир",
+      "payNum": "2041",
+      "payUnit": "год",
+      "paySub": "через 15 лет действия договора",
+      "bdHead": "На счёте по расчёту",
+      "bdTotal": "",
+      "bContrib": "",
+      "bCofin": "",
+      "bDed": "",
+      "bInc": "",
+      "bAdd": ""
+    }
+  }
+}

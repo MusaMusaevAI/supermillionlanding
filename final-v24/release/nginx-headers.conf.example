@@ -1,0 +1,5 @@
+# Optional reference for the HTML response only. Check existing policies and inheritance.
+add_header Content-Security-Policy "base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-Bu+tGIsBNDCOYxYmEdA5NQ7eJHs8Itd3SaVaxsF5PNmjqxxzFueBoO5qQt0zJyVJ' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-6hi11Pd2cLjXL3c9dX2VH++TRrVI5XiXtveQ7sYkQPTMlAU6f3FDwNGlUV/XVlL5'; frame-ancestors 'none'" always;
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy strict-origin-when-cross-origin always;
+add_header X-Frame-Options DENY always;
