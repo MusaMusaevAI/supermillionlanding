@@ -55,7 +55,7 @@ def server_package(public, guide, site, counter):
         'add_header X-Frame-Options DENY always;\n'
     ).encode()
     package = {f'public/{key}': data for key, data in public.items()}
-    package.update({'README.md': guide, 'site.sha256': sums(public),
+    package.update({'00-README.txt': guide, 'site.sha256': sums(public),
                     'nginx-headers.conf.example': headers})
     return package
 
@@ -82,11 +82,14 @@ def release(check):
             public[name] = data
     if not ENTRY.issubset(public) or b'const page = "https://million.gazfond-pn.ru/";' not in public['export-guard.js']:
         raise SystemExit('Check the production entry points and domain')
-    guide = (ROOT / '_checks/deploy.md').read_bytes()
+    # Keep one plain-text guide, with Windows-friendly encoding in the IT kit.
+    text = (ROOT / '_checks/00-README.txt').read_text(encoding='utf-8-sig')
+    guide = text.replace('\n', '\r\n').encode('utf-8-sig')
     package = server_package(public, guide, 'https://million.gazfond-pn.ru/', 115110419)
     archive(ROOT, source, check)
     archive(SERVER, package, check)
-    update(SERVER / 'README.md', guide, check)
+    update(SERVER / '00-README.txt', guide, check)
+    update(SERVER / 'README.md', (ROOT / '_checks/deploy.md').read_bytes(), check)
     print(f'{len(public)} public files identical to source')
 
 
