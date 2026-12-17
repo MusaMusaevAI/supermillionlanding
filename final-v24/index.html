@@ -117,7 +117,10 @@ b, strong { font-weight: 600; }
 .m-params { grid-column: 2; grid-row: 1; }
 .m-result { grid-column: 1; grid-row: 1; }
 .m-only-stacked { display: none; }
-@media (min-width: 1140px) { .m-params, .m-result { position: sticky; top: var(--st, 24px); } }
+@media (min-width: 1140px) {
+  .m-params, .m-result { position: sticky; top: var(--st, 24px); }
+  .m-acts > [data-goal="cta_contract"]:not([aria-disabled="true"]) { background: var(--gf-color-orange); }
+}
 @media (max-width: 1139.98px) {
   .m-clip { overflow: hidden; margin-inline: calc(-1 * var(--gf-page-padding)); padding-inline: var(--gf-page-padding); }
   .m-track { display: flex; align-items: flex-start; gap: calc(2 * var(--gf-page-padding)); }
@@ -771,7 +774,7 @@ html {
           <span class="gf-field-toggle__text"><span class="gf-field-toggle__label">Возвращать налог на&nbsp;счёт долгосрочных сбережений</span><span class="gf-field-toggle__caption">Вычет оформляете сами в&nbsp;ФНС. В&nbsp;расчёте от&nbsp;13&nbsp;%</span></span>
           <input class="ym-disable-keys gf-switch" type="checkbox" id="reinvest" checked>
         </label>
-        <button class="gf-btn gf-btn--primary gf-btn--lg gf-btn--block m-only-stacked" type="button" id="calcGo">Показать результат <svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.58594 6L13.5859 12L7.58594 18L9 19.4141L16.4141 12L9 4.58594L7.58594 6Z"/></svg></button>
+        <button class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block m-only-stacked" type="button" id="calcGo">Показать результат <svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.58594 6L13.5859 12L7.58594 18L9 19.4141L16.4141 12L9 4.58594L7.58594 6Z"/></svg></button>
       </div>
 
       <div class="gf-panel m-result gf-stack" id="pResult">
