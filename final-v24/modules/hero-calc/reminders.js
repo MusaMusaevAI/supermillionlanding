@@ -93,41 +93,95 @@ const PdsReminders = (function () {
     if (typeof dialog.showModal !== "function") return null;
     dialog.className = "pds-calendar";
     dialog.setAttribute("aria-labelledby", "pds-calendar-title");
+    dialog.setAttribute("aria-describedby", "pds-cal-note");
     dialog.innerHTML =
-      '<div class="pds-cal-head"><h2 id="pds-calendar-title">Добавить в календарь</h2>' +
+      '<div class="pds-cal-head">' +
+      '<button type="button" class="pds-cal-back" aria-label="Назад" hidden>‹</button>' +
+      '<h2 id="pds-calendar-title" tabindex="-1" autofocus></h2>' +
       '<button type="button" class="pds-cal-close" aria-label="Закрыть">×</button></div>' +
-      '<div class="pds-cal-providers" role="group" aria-label="Календарь">' +
-      '<button type="button" aria-pressed="true">Google Календарь</button>' +
-      '<button type="button" aria-pressed="false">Outlook</button></div>' +
-      '<p>Выберите событие и подтвердите его в календаре. Время местное.</p>' +
+      '<button type="button" class="pds-cal-device" hidden>' +
+      '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+      '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>' +
+      'Добавить 3 напоминания</button>' +
+      '<p id="pds-cal-note"></p>' +
       '<div class="pds-cal-events"></div>' +
+      '<div class="pds-cal-providers" role="group" aria-label="Другие календари">' +
+      '<button type="button">Google Календарь</button>' +
+      '<button type="button">Outlook</button></div>' +
       '<div class="pds-cal-all"><h3>Все три события сразу</h3>' +
-      '<button type="button" class="pds-cal-apple" hidden>Открыть в Календаре</button>' +
       '<button type="button" class="pds-cal-ics">Скачать файл .ics</button></div>';
-    var provider = "google";
-    var providers = dialog.querySelectorAll(".pds-cal-providers button");
+
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var compact = matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)");
+    var mobile, provider;
+    var heading = dialog.querySelector("h2");
+    var back = dialog.querySelector(".pds-cal-back");
+    var device = dialog.querySelector(".pds-cal-device");
+    var note = dialog.querySelector("#pds-cal-note");
+    var group = dialog.querySelector(".pds-cal-providers");
+    var providers = group.querySelectorAll("button");
+    var list = dialog.querySelector(".pds-cal-events");
+    var all = dialog.querySelector(".pds-cal-all");
+    var labels = ["Проверить план накоплений", "Оформить договор и внести взнос", "Проверить зачисление взноса"];
+    var times = labels.map(function () { return document.createElement("time"); });
+
+    // В календарь устройства передаём одно расписание. В веб-календарях
+    // пользователь выбирает событие только после выбора сервиса.
+    function show(view) {
+      var overview = mobile && !view;
+      provider = view;
+      dialog.dataset.view = !mobile ? "desktop" : overview ? "device" : "web";
+      heading.textContent = !mobile ? "Добавить в календарь" : overview ? "Календарь устройства" :
+        providers[view === "google" ? 0 : 1].textContent;
+      back.hidden = !mobile || overview;
+      device.hidden = !overview;
+      group.hidden = all.hidden = mobile && !overview;
+      all.querySelector("h3").hidden = mobile;
+      note.textContent = overview
+        ? "Подтвердите добавление всех трёх событий в календаре. Время местное."
+        : "Выберите событие и подтвердите его в календаре. Время местное.";
+      dialog.insertBefore(group, mobile ? all : note);
+      group.setAttribute("aria-label", mobile ? "Другие календари" : "Календарь");
+      providers.forEach(function (button, i) {
+        if (mobile) button.removeAttribute("aria-pressed");
+        else button.setAttribute("aria-pressed", String(provider === (i === 0 ? "google" : "outlook")));
+      });
+      list.replaceChildren();
+      labels.forEach(function (label, i) {
+        var row = document.createElement(overview ? "div" : "button");
+        if (!overview) {
+          row.type = "button";
+          row.onclick = function (e) { choose(e, provider, i); };
+        }
+        row.append(times[i], document.createTextNode(label));
+        list.append(row);
+      });
+      dialog.scrollTop = 0;
+    }
+    function isMobile() {
+      return compact.matches || apple || /Android/.test(navigator.userAgent);
+    }
+    function prepare() {
+      mobile = isMobile();
+      show(mobile ? null : "google");
+    }
+    compact.addEventListener("change", function () {
+      if (dialog.open && mobile !== isMobile()) prepare();
+    });
     providers.forEach(function (button, i) {
       button.onclick = function () {
-        provider = i === 0 ? "google" : "outlook";
-        providers.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+        show(i === 0 ? "google" : "outlook");
+        if (mobile) heading.focus();
+        else button.focus({ preventScroll: true });
       };
     });
-    var list = dialog.querySelector(".pds-cal-events");
-    var labels = ["Проверить план накоплений", "Оформить договор и внести взнос", "Проверить зачисление взноса"];
-    var times = labels.map(function (label, i) {
-      var button = document.createElement("button");
-      button.type = "button";
-      var time = document.createElement("time");
-      button.append(time, document.createTextNode(label));
-      button.onclick = function (e) { choose(e, provider, i); };
-      list.append(button);
-      return time;
-    });
-    var apple = dialog.querySelector(".pds-cal-apple");
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
-      apple.hidden = false;
-      apple.onclick = function (e) { choose(e, "apple"); };
-    }
+    back.onclick = function () {
+      var origin = providers[provider === "google" ? 0 : 1];
+      show(null);
+      origin.focus({ preventScroll: true });
+    };
+    device.onclick = function (e) { choose(e, apple ? "apple" : "device"); };
     dialog.querySelector(".pds-cal-ics").onclick = function (e) { choose(e, "ics"); };
     dialog.querySelector(".pds-cal-close").onclick = function () { dialog.close(); };
     dialog.addEventListener("click", function (e) {
@@ -136,7 +190,7 @@ const PdsReminders = (function () {
       if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
     });
     document.body.append(dialog);
-    return { dialog: dialog, times: times };
+    return { dialog: dialog, times: times, prepare: prepare };
   }
 
   function init(options) {
@@ -148,13 +202,13 @@ const PdsReminders = (function () {
       try {
         PdsGuard.validate(options.state);
         var schedule = refresh();
-        if (cal === "ics" || cal === "apple") {
-          saveFile(calendar(schedule.now, schedule.events, options.plan()), cal === "apple");
+        if (cal === "ics" || cal === "apple" || cal === "device") {
+          saveFile(calendar(schedule.now, schedule.events, options.plan()), cal !== "ics");
           if (cal === "ics") menu.dialog.close();
         } else {
           window.open(eventLink(cal, schedule.events[index], actions[index]), "_blank", "noopener,noreferrer");
         }
-        options.selected(trigger, cal);
+        options.selected(trigger, cal === "device" ? "ics" : cal);
       } catch (error) {
         menu.dialog.close();
         options.failed(trigger);
@@ -194,6 +248,7 @@ const PdsReminders = (function () {
       }
       trigger = btn;
       saveFile = save;
+      menu.prepare();
       menu.dialog.showModal();
       awaitingChoice = true;
     }, options.failed);

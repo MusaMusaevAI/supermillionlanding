@@ -42,10 +42,11 @@ def controls(browser, module):
     print('OK', module or 'landing', 'button groups at 16 widths and custom amount')
 
 
-def calendars(browser, apple):
-    page = open_page(browser, mobile=apple)
-    if apple:
-        page.add_init_script('Object.defineProperty(navigator, "userAgent", {value:"iPhone"})')
+def calendars(browser, platform):
+    mobile = platform != 'desktop'
+    page = open_page(browser, mobile=mobile)
+    if mobile:
+        page.add_init_script('Object.defineProperty(navigator, "userAgent", {value:"' + platform + '"})')
         page.reload()
         # After 19:30 on Thursday. The second reminder should be on Saturday at noon.
         page.clock.set_fixed_time('2026-12-17T20:01:00+03:00')
@@ -56,7 +57,7 @@ def calendars(browser, apple):
     page.locator('[data-remind]:visible').last.click()
     menu = page.locator('.pds-calendar')
     expect(menu).to_be_visible()
-    for w, h in [(320, 568), (740, 360), (390, 844)] if apple else [(1280, 720)]:
+    for w, h in [(320, 568), (740, 360), (390, 844)] if mobile else [(1280, 720)]:
         page.set_viewport_size(dict(width=w, height=h))
         assert menu.evaluate("""e => {
             const b = e.getBoundingClientRect();
@@ -65,25 +66,63 @@ def calendars(browser, apple):
         }"""), (w, h)
     times = menu.locator('time').evaluate_all("els => els.map(e=>e.dateTime)")
     rows = menu.locator('.pds-cal-events button')
-    rows.first.evaluate('b=>b.click()')
+    device = menu.locator('.pds-cal-device')
+    if mobile:
+        expect(menu).to_have_attribute('data-view', 'device')
+        expect(device).to_be_visible()
+        expect(rows).to_have_count(0)
+        expect(menu.locator('.pds-cal-events time')).to_have_count(3)
+        providers = menu.locator('.pds-cal-providers button')
+        expect(providers).to_have_count(2)
+        assert providers.evaluate_all("""buttons => buttons.every(b =>
+            !b.hasAttribute("aria-pressed") && getComputedStyle(b).backgroundColor === "rgb(243, 245, 255)" &&
+            b.getBoundingClientRect().top > document.querySelector(".pds-cal-device").getBoundingClientRect().bottom
+        )""")
+        device.evaluate('b=>b.click()')
+    else:
+        expect(device).to_be_hidden()
+        expect(menu.locator('.pds-cal-providers button').first).to_have_attribute('aria-pressed', 'true')
+        rows.first.evaluate('b=>b.click()')
     menu.locator('.pds-cal-ics').evaluate('b=>b.click()')
     assert not page.downloads and not page.evaluate('calCalls.length'), (page.downloads, page.evaluate('calCalls'))
-    for provider in ['Google Календарь', 'Outlook']:
-        menu.get_by_role('button', name=provider).click()
-        for i in range(3):
-            rows.nth(i).click()
-    if apple:
-        menu.locator('.pds-cal-apple').click()
-        blob = page.evaluate('async () => (await fetch(calCalls[6][0])).text()')
+    if mobile:
+        device.click()
+        [(url, target, features)] = page.evaluate('calCalls')
+        assert url.startswith('blob:') and target == '_blank' and features == 'noopener,noreferrer'
+        mime, blob = page.evaluate("""async () => {
+            const r = await fetch(calCalls[0][0]);
+            return [r.headers.get("content-type"), await r.text()];
+        }""")
+        assert mime.split(';')[0] == 'text/calendar'
         native = Calendar.from_ical(blob).walk('VEVENT')
         assert [e.decoded('dtstart').strftime('%d %H:%M') for e in native] == starts
-    else:
-        expect(menu.locator('.pds-cal-apple')).to_be_hidden()
+        assert [str(e['URL']) for e in native] == [SITE + x for x in ('#calc', '#go', '#go')]
+        assert len({str(e['UID']) for e in native}) == 3
+        for event in native:
+            [alarm] = event.walk('VALARM')
+            assert str(alarm['ACTION']) == 'DISPLAY' and alarm.decoded('TRIGGER') == timedelta(0)
+        assert page.evaluate('ym.a.filter(a=>a[2]==="remind_calendar").map(a=>a[3].cal)') == [
+            'apple' if platform == 'iPhone' else 'ics']
+        page.evaluate('window.calCalls = []')
+    for provider in ['Google Календарь', 'Outlook']:
+        menu.get_by_role('button', name=provider).click()
+        if mobile:
+            expect(menu.locator('h2')).to_have_text(provider)
+            expect(device).to_be_hidden()
+            expect(menu.locator('.pds-cal-ics')).to_be_hidden()
+        expect(rows).to_have_count(3)
+        for i in range(3):
+            rows.nth(i).click()
+        if mobile:
+            menu.get_by_role('button', name='Назад').click()
+            expect(device).to_be_visible()
     events = Calendar.from_ical(download(page, '.pds-cal-ics')).walk('VEVENT')
     assert [e.decoded('dtstart').strftime('%d %H:%M') for e in events] == starts
+    if mobile:
+        assert [e.to_ical() for e in native] == [e.to_ical() for e in events]
     calls = page.evaluate('calCalls')
-    assert len(calls) == (7 if apple else 6)
-    for n, (link, target, features) in enumerate(calls[:6]):
+    assert len(calls) == 6
+    for n, (link, target, features) in enumerate(calls):
         assert target == '_blank' and features == 'noopener,noreferrer'
         i = n % 3
         event = events[i]
@@ -111,14 +150,14 @@ def calendars(browser, apple):
     expect(menu).to_be_hidden()
     assert not page.errors, page.errors
     page.close()
-    print('OK calendar handoff, mobile =', apple, starts)
+    print('OK calendar handoff', platform, starts)
 
 
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
-        for mobile in [True, False]:
-            calendars(browser, mobile)
+        for platform in ['iPhone', 'Android', 'desktop']:
+            calendars(browser, platform)
         for module in ['', 'plan']:
             controls(browser, module)
         browser.close()

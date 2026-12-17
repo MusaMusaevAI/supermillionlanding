@@ -133,8 +133,11 @@ const PdsGuard = (function () {
       const urls = lines[row + 6].match(/https?:[^\s\\]+/gi) || [];
       check(urls.length === 1 && urls[0] === page + hash);
     });
-    const blob = new Blob([text], {type: "text/calendar;charset=utf-8"});
-    if (!preview) return download(blob, "napominanie-pds.ics");
+    const name = "napominanie-pds.ics";
+    const blob = preview && typeof File === "function"
+      ? new File([text], name, {type: "text/calendar"})
+      : new Blob([text], {type: "text/calendar;charset=utf-8"});
+    if (!preview) return download(blob, name);
     // Браузер может передать календарь системному просмотрщику без атрибута download.
     const url = URL.createObjectURL(blob);
     try { window.open(url, "_blank", "noopener,noreferrer"); }
