@@ -1,0 +1,74 @@
+/* Local stage 3 preview only. Reuse the landing's tokens and FAQ disclosure. */
+#comparison { margin-block: calc(var(--gf-space-1200) * -1); }
+#comparison > details { padding: clamp(16px, 3vw, 32px); border-radius: var(--gf-radius-medium); }
+#comparison .gf-faq__q { font: var(--gf-type-title-2); }
+.compare-body, .method { color: var(--gf-color-dark); font: 400 16px/1.5 var(--gf-font); }
+.compare-body p { max-width: 82ch; }
+.compare-intro { margin-block: 8px 18px; }
+.compare-body a, .method a:not(.gf-btn), .method-link {
+  color: var(--gf-color-blue-quaternary); text-decoration: underline; text-underline-offset: .2em;
+}
+.compare-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.compare-table thead, .compare-list, .compare-terms, .compare-action {
+  font: 400 14px/1.45 var(--gf-font); color: var(--gf-color-dark-blue);
+}
+.compare-table th, .compare-table td { text-align: right; vertical-align: middle; }
+.compare-table th { text-align: left; }
+.compare-table thead th { padding: 14px 16px; background: var(--gf-fill-1); font-weight: 500; }
+.compare-table thead th + th { text-align: right; }
+.compare-table thead th:first-child { border-radius: 12px 0 0 12px; }
+.compare-table thead th:last-child { border-radius: 0 12px 12px 0; }
+.compare-main > * { padding: 16px 16px 0; font-size: clamp(16px, 1.65vw, 22px); font-weight: 600; }
+.compare-main th { color: var(--gf-color-blue-primary); }
+.compare-main [data-label] span { display: none; }
+.compare-table .compare-more { padding: 0 16px 8px; text-align: left; border-bottom: 1px solid var(--gf-stroke-black-10); }
+.compare-more summary {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--gf-color-blue-quaternary);
+  min-height: 44px; list-style: none; width: fit-content; padding-right: 6px; font-size: 14px; font-weight: 500;
+}
+.compare-more summary::-webkit-details-marker { display: none; }
+.compare-more summary::after {
+  content: ""; width: 7px; height: 7px; transform: translateY(-2px) rotate(45deg);
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+}
+.compare-more details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.compare-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.compare-list dd { font-size: 18px; font-weight: 600; margin: 4px 0 0; }
+.compare-more details[open] { padding-bottom: 12px; }
+.compare-action:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.compare-action .gf-btn { flex: none; }
+.compare-terms { margin-top: 20px; }
+.compare-terms p + p { margin-top: 8px; }
+#pResult:focus-visible, .compare-more summary:focus-visible { outline: 2px solid var(--gf-color-blue-primary); outline-offset: -2px; }
+.method-link { display: inline-block; margin-top: 12px; }
+.method { background: var(--gf-fill-1); }
+.method main { max-width: 860px; padding: 36px 24px 72px; margin: auto; }
+.method h1 { margin-block: 28px 16px; color: var(--gf-color-dark-blue); }
+.method h2 { font: var(--gf-type-title-2); margin: 32px 0 10px; }
+.method p + p { margin-top: 10px; }
+.method .gf-panel { background: var(--gf-fill-2); padding: clamp(16px, 3vw, 32px); margin-block: 24px; }
+.method .gf-panel h2 { margin: 0 0 16px; }
+.method dl { margin: 16px 0; font-variant-numeric: tabular-nums; }
+.method dl div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between;
+  padding-block: 10px; border-bottom: 1px solid var(--gf-stroke-black-10); }
+.method dd { margin: 0; font-weight: 600; }
+.method dl div:last-child { color: var(--gf-color-blue-primary); font-size: 20px; border: 0; }
+.method .gf-btn { margin-top: 24px; }
+@media (max-width: 767.98px) {
+  #comparison { margin-block: -20px; }
+  #comparison .gf-faq__q { font: 600 18px/1.25 var(--gf-font); gap: 8px; }
+  .compare-body { font-size: 14px; }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table td, .compare-table th { display: block; }
+  .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare-main > * { padding: 4px 0; font-size: 15px; }
+  .compare-main th { padding-top: 16px; font-size: 18px; }
+  .compare-main [data-label] span { display: inline; font-size: 14px; font-weight: 400; color: var(--gf-color-dark-blue); }
+  .compare-main td[data-label] { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px; }
+  .compare-table .compare-more { padding-inline: 0; }
+  .compare-more summary { max-width: 100%; }
+  .compare-list { grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: 8px 14px; }
+  .compare-list dd { margin: 0; font-size: 16px; }
+  .compare-action:not([hidden]) { display: grid; gap: 12px; }
+  .compare-action .gf-btn, .method .gf-btn { width: 100%; white-space: normal; height: auto; min-height: 48px; }
+  .method main { padding: 20px 16px 48px; }
+}
