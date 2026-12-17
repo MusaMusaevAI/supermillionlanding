@@ -16,7 +16,7 @@ from audit import ROOT, WORK, manifest, sha
 from release import production_html
 from browser import EXAMPLE_MONTH, MOSCOW, session, snapshot
 from playwright.sync_api import expect
-from test_exports import Calendar, SITE, check_pdf, download, fitz
+from test_exports import Calendar, SITE, calendar_data, check_pdf, download, fitz
 from test_scenarios import forecast, MONTHS, OF_MONTH, IN_MONTH, rub
 
 RELEASE = ROOT/'release'
@@ -200,7 +200,7 @@ def check_document(p,when,start,width,log):
 
 def check_ics(p,when,log):
     p.locator('[data-remind][data-pos=go]').click()
-    events=Calendar.from_ical(download(p,'.pds-cal-ics')).walk('VEVENT')
+    events=Calendar.from_ical(calendar_data(p,log['width']==390)).walk('VEVENT')
     dates=[e.decoded('dtstart') for e in events]
     d=when.replace(hour=19,minute=30,second=0,microsecond=0,tzinfo=None)
     sat=(d+timedelta(days=(5-d.weekday())%7)).replace(hour=12,minute=0)

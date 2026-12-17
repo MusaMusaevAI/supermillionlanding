@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-O83WfGwNcdfGNLb3mrneqirosT7QMoEgTFfxX45+1JB9DGdRzJ30oFV7YvzQ8BDo'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-5kePHnPfVxpuL1ZcDKuAKzBb0zEE6OZI3Uzls1av0XmYJIhIC3sXvzrOFGyCGZx+'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ваш план · Цель миллион · ГАЗФОНД пенсионные накопления</title>
@@ -1141,7 +1141,7 @@ body.mod{background:var(--bg)}
 #planOrigin[hidden]{display:none}
 #planOrigin button{padding:.35rem 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 </style>
-<link rel="stylesheet" href="reminders.css" integrity="sha384-30ZFshrql6JkR2S0e41/taewh8ehwdks/0UX6/lfwx5pj9O29NP849nUHxGNj6tk">
+<link rel="stylesheet" href="reminders.css" integrity="sha384-sq4zzlipZS4w+LHnn40aKVsm65QUAXTYWHFGmALhNiB6Wizkl1NxQbPtHzq/18r0">
 </head>
 <body class="mod mod-plan">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1291,7 +1291,7 @@ body.mod{background:var(--bg)}
         </div>
         <button type="button" class="pdf-btn" data-pdf data-pos="calc"><span class="pdf-ic" aria-hidden="true"><svg class="i doc"><use href="#i-doc"/></svg><svg class="i ok"><use href="#i-check"/></svg></span><span class="pdf-t">Скачать план в PDF</span></button>
         <div class="later">
-          <button type="button" class="hc-remind" data-remind data-pos="calc"><svg class="i"><use href="#i-bell"/></svg>Напомнить о взносе до 31 декабря</button>
+          <button type="button" class="hc-remind" data-remind data-pos="calc"><svg class="i"><use href="#i-bell"/></svg>Напомнить о взносе</button>
         </div>
 
       </div>
@@ -1317,7 +1317,7 @@ body.mod{background:var(--bg)}
 
 <script src="export-guard.js" integrity="sha384-ST5fuBqEr0hEPs87jW7gQUSwn6Pc6FN+RgRQiqQr28TBmgJCP+GpxkvV8gQHVw8P" data-profile="plan"></script>
 <script src="plan-links.js" integrity="sha384-/pPkFj5wrPCmnN9q+gUT/6FGLl6SMCqm8V4fBl6It2ydqim3pJcpOQfcl7Bv4UdP"></script>
-<script src="reminders.js" integrity="sha384-oZyEBrmtBgKKTEXTv9+RHQmWX/KwdUhaV7bFyGhtH7kwi9Uy0E/bO2BesxWXdGAx"></script>
+<script src="reminders.js" integrity="sha384-o+cHvI398rexzoGUIUJF+qobb/ekOe+PZmzUh3jbqYHCpAc8i0Lknh8J8qbJEyOD"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span id="toastT">Готово</span></div>
 
 <script>
@@ -1754,10 +1754,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     failed: exportFailed,
     plan: reminderPlan,
     monthChanged: updateMonth,
-    selected: function (btn, cal) {
+    selected: function (btn, cal, downloaded) {
       track("remind_calendar", { pos: btn.getAttribute("data-pos"), cal: cal });
       haptic(10);
-      if (cal === "ics") say("Откройте файл .ics и добавьте напоминания в календарь", btn);
+      if (downloaded) say("Откройте файл .ics и добавьте напоминания в календарь", btn);
     }
   });
 

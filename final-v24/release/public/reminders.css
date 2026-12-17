@@ -65,32 +65,27 @@ html:has(.pds-calendar[open]) { overflow: hidden; }
 }
 .pds-cal-all { margin-top: 20px; }
 .pds-cal-all button { width: 100%; margin-top: 10px; min-height: 48px; }
-.pds-calendar [hidden] { display: none !important; }
 .pds-calendar .pds-cal-head h2:focus { outline: none; }
-.pds-cal-head h2 { flex: 1; }
-.pds-calendar .pds-cal-back {
-  flex: 0 0 44px;
-  margin-left: -10px;
-  color: #0052ff;
-  font-size: 32px;
-  line-height: 1;
-}
 .pds-calendar .pds-cal-device {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  gap: 9px;
+  gap: 8px;
   min-height: 52px;
-  padding: 10px 12px;
-  background: #0052ff;
-  color: white;
+  height: auto;
+  padding: 12px;
+  background: var(--gf-color-orange, #ff7d4a);
+  color: #303030;
   font-size: 16px;
-  font-weight: 600;
-  margin: 12px 0;
+  line-height: 22px;
+  letter-spacing: .005em;
+  white-space: normal;
 }
+.pds-calendar .pds-cal-device:focus-visible { outline-color: #303030; }
 .pds-cal-device svg { flex: none; }
-.pds-calendar[data-view="device"] .pds-cal-events { margin: 12px 0 16px; }
+.pds-calendar[data-view="device"] p { margin: 4px 0 12px; }
+.pds-calendar[data-view="device"] .pds-cal-events { margin-bottom: 16px; }
 .pds-cal-events > div {
   position: relative;
   padding: 7px 0 7px 24px;
@@ -114,32 +109,6 @@ html:has(.pds-calendar[open]) { overflow: hidden; }
   border-radius: 0;
   background: #dce6ff;
 }
-.pds-calendar[data-view="device"] .pds-cal-providers {
-  padding: 0;
-  margin: 0;
-  gap: 8px;
-  background: transparent;
-}
-.pds-calendar[data-view="device"] .pds-cal-providers button {
-  background: #f3f5ff;
-  color: #1043a2;
-  min-height: 46px;
-}
-.pds-calendar[data-view="device"] .pds-cal-all { margin: 4px 0 0; }
-.pds-calendar[data-view="device"] .pds-cal-ics {
-  background: transparent;
-  color: #535d77;
-  margin: 0;
-  min-height: 44px;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.pds-calendar[data-view="web"] p { margin-top: 12px; }
-@media (max-width: 359px) {
-  .pds-calendar .pds-cal-device { font-size: 15px; }
-  .pds-calendar[data-view="device"] .pds-cal-providers button { font-size: 13px; }
-}
 @media (hover: hover) {
   .pds-cal-events button:hover, .pds-cal-close:hover { color: #0052ff; }
   .pds-cal-all button:hover { filter: brightness(.92); }
@@ -158,4 +127,17 @@ html:has(.pds-calendar[open]) { overflow: hidden; }
   .pds-cal-providers { margin: 8px 0; }
   .pds-cal-events button { padding-block: 8px; }
   .pds-cal-all { margin-top: 12px; }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .pds-calendar[data-view="device"] {
+    padding-block: 4px max(12px, env(safe-area-inset-bottom, 0px));
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .pds-calendar[data-view="device"] p { margin: 0 0 4px; }
+  .pds-calendar[data-view="device"] .pds-cal-events { margin-bottom: 8px; }
+  .pds-cal-events > div { padding-block: 3px; }
+  .pds-cal-events > div::before { top: 9px; }
+  .pds-cal-events > div:not(:last-child)::after { top: 20px; }
+  .pds-calendar .pds-cal-device { min-height: 44px; padding-block: 10px; }
 }

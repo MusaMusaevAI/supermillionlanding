@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import shutil
 from urllib.parse import parse_qs, urlparse
 
-from test_exports import Calendar, SITE, download, expect, open_page, sync_playwright
+from test_exports import Calendar, SITE, calendar_data, expect, open_page, sync_playwright
 
 
 def controls(browser, module):
@@ -57,12 +57,13 @@ def calendars(browser, platform):
     page.locator('[data-remind]:visible').last.click()
     menu = page.locator('.pds-calendar')
     expect(menu).to_be_visible()
-    for w, h in [(320, 568), (740, 360), (390, 844)] if mobile else [(1280, 720)]:
+    assert all(' '.join(t.split()) == 'Напомнить о взносе' for t in page.locator('[data-remind]').all_text_contents())
+    for w, h in [(320, 568), (568, 320), (740, 360), (390, 844)] if mobile else [(1280, 720)]:
         page.set_viewport_size(dict(width=w, height=h))
         assert menu.evaluate("""e => {
             const b = e.getBoundingClientRect();
             return b.top >= 0 && b.bottom <= innerHeight && e.scrollWidth <= e.clientWidth &&
-                   (innerHeight < 500 || e.scrollHeight <= e.clientHeight);
+                   e.scrollHeight <= e.clientHeight;
         }"""), (w, h)
     times = menu.locator('time').evaluate_all("els => els.map(e=>e.dateTime)")
     rows = menu.locator('.pds-cal-events button')
@@ -72,56 +73,43 @@ def calendars(browser, platform):
         expect(device).to_be_visible()
         expect(rows).to_have_count(0)
         expect(menu.locator('.pds-cal-events time')).to_have_count(3)
-        providers = menu.locator('.pds-cal-providers button')
-        expect(providers).to_have_count(2)
-        assert providers.evaluate_all("""buttons => buttons.every(b =>
-            !b.hasAttribute("aria-pressed") && getComputedStyle(b).backgroundColor === "rgb(243, 245, 255)" &&
-            b.getBoundingClientRect().top > document.querySelector(".pds-cal-device").getBoundingClientRect().bottom
-        )""")
+        expect(menu.locator('h2')).to_have_text('Напоминания о взносе')
+        expect(menu.get_by_role('button')).to_have_count(2)  # close and system calendar
+        assert device.evaluate("""b => {
+            const s = getComputedStyle(b), ref = getComputedStyle(document.querySelector('#calcGo'));
+            return b.getBoundingClientRect().top > document.querySelector('.pds-cal-events').getBoundingClientRect().bottom &&
+                   s.backgroundColor === 'rgb(255, 125, 74)' &&
+                   ['color','fontSize','fontWeight','height','backgroundColor','borderRadius'].every(k => s[k] === ref[k]);
+        }""")
         device.evaluate('b=>b.click()')
     else:
         expect(device).to_be_hidden()
         expect(menu.locator('.pds-cal-providers button').first).to_have_attribute('aria-pressed', 'true')
         rows.first.evaluate('b=>b.click()')
-    menu.locator('.pds-cal-ics').evaluate('b=>b.click()')
+        menu.locator('.pds-cal-ics').evaluate('b=>b.click()')
     assert not page.downloads and not page.evaluate('calCalls.length'), (page.downloads, page.evaluate('calCalls'))
+    if not mobile:
+        for provider in ['Google Календарь', 'Outlook']:
+            menu.get_by_role('button', name=provider).click()
+            expect(rows).to_have_count(3)
+            for i in range(3):
+                rows.nth(i).click()
+    events = Calendar.from_ical(calendar_data(page, mobile)).walk('VEVENT')
+    assert [e.decoded('dtstart').strftime('%d %H:%M') for e in events] == starts
+    assert [str(e['URL']) for e in events] == [SITE + x for x in ('#calc', '#go', '#go')]
+    assert len({str(e['UID']) for e in events}) == 3
+    for i, event in enumerate(events):
+        [alarm] = event.walk('VALARM')
+        assert str(alarm['ACTION']) == 'DISPLAY' and alarm.decoded('TRIGGER') == timedelta(0)
+        start = event.decoded('dtstart').replace(tzinfo=timezone(timedelta(hours=3)))
+        assert datetime.fromisoformat(times[i].replace('Z', '+00:00')) == start
     if mobile:
-        device.click()
-        [(url, target, features)] = page.evaluate('calCalls')
-        assert url.startswith('blob:') and target == '_blank' and features == 'noopener,noreferrer'
-        mime, blob = page.evaluate("""async () => {
-            const r = await fetch(calCalls[0][0]);
-            return [r.headers.get("content-type"), await r.text()];
-        }""")
-        assert mime.split(';')[0] == 'text/calendar'
-        native = Calendar.from_ical(blob).walk('VEVENT')
-        assert [e.decoded('dtstart').strftime('%d %H:%M') for e in native] == starts
-        assert [str(e['URL']) for e in native] == [SITE + x for x in ('#calc', '#go', '#go')]
-        assert len({str(e['UID']) for e in native}) == 3
-        for event in native:
-            [alarm] = event.walk('VALARM')
-            assert str(alarm['ACTION']) == 'DISPLAY' and alarm.decoded('TRIGGER') == timedelta(0)
+        assert not page.downloads
+        expect(page.locator('#toast')).to_be_hidden()
         assert page.evaluate('ym.a.filter(a=>a[2]==="remind_calendar").map(a=>a[3].cal)') == [
             'apple' if platform == 'iPhone' else 'ics']
-        page.evaluate('window.calCalls = []')
-    for provider in ['Google Календарь', 'Outlook']:
-        menu.get_by_role('button', name=provider).click()
-        if mobile:
-            expect(menu.locator('h2')).to_have_text(provider)
-            expect(device).to_be_hidden()
-            expect(menu.locator('.pds-cal-ics')).to_be_hidden()
-        expect(rows).to_have_count(3)
-        for i in range(3):
-            rows.nth(i).click()
-        if mobile:
-            menu.get_by_role('button', name='Назад').click()
-            expect(device).to_be_visible()
-    events = Calendar.from_ical(download(page, '.pds-cal-ics')).walk('VEVENT')
-    assert [e.decoded('dtstart').strftime('%d %H:%M') for e in events] == starts
-    if mobile:
-        assert [e.to_ical() for e in native] == [e.to_ical() for e in events]
     calls = page.evaluate('calCalls')
-    assert len(calls) == 6
+    assert len(calls) == (0 if mobile else 6)
     for n, (link, target, features) in enumerate(calls):
         assert target == '_blank' and features == 'noopener,noreferrer'
         i = n % 3

@@ -75,6 +75,30 @@ def download(page, selector):
     return info.value.path().read_bytes()
 
 
+def calendar_data(page, mobile):
+    if not mobile:
+        return download(page, '.pds-cal-ics')
+    # Capture the single native handoff before the OS handles the calendar.
+    expect(page.locator('.pds-cal-ics, .pds-cal-providers')).to_have_count(0)
+    page.evaluate("""() => {
+        window.previousOpen = window.open;
+        window.calendarCalls = [];
+        window.open = (...args) => window.calendarCalls.push(args);
+    }""")
+    try:
+        page.locator('.pds-cal-device').click()
+        [(url, target, features)] = page.evaluate('calendarCalls')
+        assert url.startswith('blob:') and target == '_blank' and features == 'noopener,noreferrer'
+        mime, blob = page.evaluate("""async () => {
+            const r = await fetch(calendarCalls[0][0]);
+            return [r.headers.get("content-type"), await r.text()];
+        }""")
+        assert mime.split(';')[0] == 'text/calendar'
+        return blob.encode('utf-8')
+    finally:
+        page.evaluate('() => {window.open = previousOpen; delete window.previousOpen; delete window.calendarCalls}')
+
+
 def check_pdf(data, mobile, module):
     with fitz.open(stream=data, filetype='pdf') as doc:
         assert len(doc) == 6
@@ -140,7 +164,7 @@ def success(browser, module='', mobile=False):
     expect(menu).to_be_hidden()
     page.locator('[data-remind]:visible').last.click()
     expect(menu).to_be_visible()
-    data = download(page, '.pds-cal-ics')
+    data = calendar_data(page, mobile)
     expect(menu).to_be_hidden()
     assert all(len(line) <= 75 for line in data.split(b'\r\n'))
     events = Calendar.from_ical(data).walk('VEVENT')

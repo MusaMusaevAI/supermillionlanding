@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-jeLF9sbIqZkTCZnvBJP9yRKAEUcR4xsB8M9gAF0fZMLMl2Usho0Vsc4k2kBe5q3z'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-8lQKy5/Zscxus2e161avpLjBdZ4cZgieNXsSNqH8pBdW1nLlFSx1Nc16Bs+R/LiG' 'sha384-rbGNTrPONhK0aY1KnbG/E8ygDGbNxVOGooWRgn5ZS/ESgYdVOdrThUlewnKksmwn' 'sha384-td/DjIFM+Ex794wAVA1GQQzCW04H+skMqzGzp01RgH1qmcEUwoQ7D3nfki1zXfWU'">
 <meta name="metrika-id" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Цель миллион · калькулятор · ГАЗФОНД пенсионные накопления</title>
@@ -1119,7 +1119,7 @@ body.mod{background:var(--bg)}
 .mod-legal b{color:var(--ink-2);font-weight:600}
 .mod .footer{background:none;padding:2rem 0 0}
 </style>
-<link rel="stylesheet" href="reminders.css" integrity="sha384-30ZFshrql6JkR2S0e41/taewh8ehwdks/0UX6/lfwx5pj9O29NP849nUHxGNj6tk">
+<link rel="stylesheet" href="reminders.css" integrity="sha384-sq4zzlipZS4w+LHnn40aKVsm65QUAXTYWHFGmALhNiB6Wizkl1NxQbPtHzq/18r0">
 </head>
 <body class="mod mod-hero">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1190,7 +1190,7 @@ body.mod{background:var(--bg)}
         <p class="mx-cap" id="mxCap">Обе полосы через 9 лет, когда в ПДС миллион.</p>
       </div>
       <a class="btn btn-primary btn-lg hc-cta" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=widget_hero&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="hero"><svg class="i"><use href="#i-gov"/></svg>Оформить через Госуслуги</a>
-      <button type="button" class="hc-remind" data-remind data-pos="hero"><svg class="i"><use href="#i-bell"/></svg>Напомнить о взносе до 31 декабря</button>
+      <button type="button" class="hc-remind" data-remind data-pos="hero"><svg class="i"><use href="#i-bell"/></svg>Напомнить о взносе</button>
       <a class="hc-plan" href="https://million.gazfond-pn.ru/#calc" data-plan-link data-goal="calc_detail_open" data-pos="hero"><span><b>Рассчитать свой план</b><small>по вашему возрасту, доходу и цели</small></span><svg class="i"><use href="#i-chevr"/></svg></a>
     </div>
 <p class="mod-legal" id="legal"><b>* Предварительный расчёт, не гарантия дохода.</b> Пример: женщина 35 лет, официальный доход 100 000 ₽ в месяц, без стартового взноса, налоговый вычет 13 % вносится на счёт. Ставка 10 % годовых взята для примера, доход от фонда не гарантирован. Господдержка до 36 000 ₽ в год в первые 10 лет при взносах от 2 000 ₽ в год, размер зависит от официального дохода. Копилка без процентов означает те же взносы без господдержки, вычета и дохода. АО «НПФ ГАЗФОНД пенсионные накопления», лицензия Банка России № 430.</p>
@@ -1198,7 +1198,7 @@ body.mod{background:var(--bg)}
 </main>
 
 <script src="export-guard.js" integrity="sha384-ST5fuBqEr0hEPs87jW7gQUSwn6Pc6FN+RgRQiqQr28TBmgJCP+GpxkvV8gQHVw8P" data-profile="hero"></script>
-<script src="reminders.js" integrity="sha384-oZyEBrmtBgKKTEXTv9+RHQmWX/KwdUhaV7bFyGhtH7kwi9Uy0E/bO2BesxWXdGAx"></script>
+<script src="reminders.js" integrity="sha384-o+cHvI398rexzoGUIUJF+qobb/ekOe+PZmzUh3jbqYHCpAc8i0Lknh8J8qbJEyOD"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span id="toastT">Готово</span></div>
 
 <script>
@@ -1390,7 +1390,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     $("#mxCap").textContent = g ? "Обе полосы " + gT + ", когда в ПДС миллион." : "";
     numTo(nums.mkGov, h.cofin); numTo(nums.mkTax, h.dedRe); numTo(nums.mkInc, inc);
     requestAnimationFrame(fitBars);
-    var mbT = $("#mbTitle"); if (mbT) { mbT.textContent = "Миллион " + gT; $("#mbSub").textContent = rub(p.monthly) + " в месяц · до 31 декабря"; }
+    var mbT = $("#mbTitle"); if (mbT) { mbT.textContent = "Миллион " + gT; $("#mbSub").textContent = rub(p.monthly) + " в месяц"; }
   }
 
   function fitBars() {
@@ -1467,10 +1467,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       $$("[data-year], .yr").forEach(function (el) { el.textContent = startYear; });
       schedule(false);
     },
-    selected: function (btn, cal) {
+    selected: function (btn, cal, downloaded) {
       track("remind_calendar", { pos: btn.getAttribute("data-pos"), cal: cal });
       haptic(10);
-      if (cal === "ics") say("Откройте файл .ics и добавьте напоминания в календарь", btn);
+      if (downloaded) say("Откройте файл .ics и добавьте напоминания в календарь", btn);
     }
   });
 

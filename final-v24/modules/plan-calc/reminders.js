@@ -88,6 +88,13 @@ const PdsReminders = (function () {
     return url.href;
   }
 
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var compact = matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)");
+  function isMobile() {
+    return compact.matches || apple || /Android/.test(navigator.userAgent);
+  }
+
   function picker(choose) {
     var dialog = document.createElement("dialog");
     if (typeof dialog.showModal !== "function") return null;
@@ -96,27 +103,23 @@ const PdsReminders = (function () {
     dialog.setAttribute("aria-describedby", "pds-cal-note");
     dialog.innerHTML =
       '<div class="pds-cal-head">' +
-      '<button type="button" class="pds-cal-back" aria-label="Назад" hidden>‹</button>' +
       '<h2 id="pds-calendar-title" tabindex="-1" autofocus></h2>' +
       '<button type="button" class="pds-cal-close" aria-label="Закрыть">×</button></div>' +
-      '<button type="button" class="pds-cal-device" hidden>' +
-      '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
-      '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>' +
-      'Добавить 3 напоминания</button>' +
-      '<p id="pds-cal-note"></p>' +
-      '<div class="pds-cal-events"></div>' +
-      '<div class="pds-cal-providers" role="group" aria-label="Другие календари">' +
+      '<div class="pds-cal-providers" role="group" aria-label="Календарь">' +
       '<button type="button">Google Календарь</button>' +
       '<button type="button">Outlook</button></div>' +
+      '<p id="pds-cal-note"></p>' +
+      '<div class="pds-cal-events"></div>' +
       '<div class="pds-cal-all"><h3>Все три события сразу</h3>' +
-      '<button type="button" class="pds-cal-ics">Скачать файл .ics</button></div>';
+      '<button type="button" class="pds-cal-ics">Скачать файл .ics</button></div>' +
+      '<button type="button" class="pds-cal-device gf-btn gf-btn--lg gf-btn--orange gf-btn--block">' +
+      '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+      '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>' +
+      'Добавить 3 напоминания</button>';
 
-    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    var compact = matchMedia("(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)");
     var mobile, provider;
-    var heading = dialog.querySelector("h2");
-    var back = dialog.querySelector(".pds-cal-back");
+    var head = dialog.querySelector(".pds-cal-head");
+    var heading = head.querySelector("h2");
     var device = dialog.querySelector(".pds-cal-device");
     var note = dialog.querySelector("#pds-cal-note");
     var group = dialog.querySelector(".pds-cal-providers");
@@ -126,31 +129,29 @@ const PdsReminders = (function () {
     var labels = ["Проверить план накоплений", "Оформить договор и внести взнос", "Проверить зачисление взноса"];
     var times = labels.map(function () { return document.createElement("time"); });
 
-    // В календарь устройства передаём одно расписание. В веб-календарях
-    // пользователь выбирает событие только после выбора сервиса.
-    function show(view) {
-      var overview = mobile && !view;
-      provider = view;
-      dialog.dataset.view = !mobile ? "desktop" : overview ? "device" : "web";
-      heading.textContent = !mobile ? "Добавить в календарь" : overview ? "Календарь устройства" :
-        providers[view === "google" ? 0 : 1].textContent;
-      back.hidden = !mobile || overview;
-      device.hidden = !overview;
-      group.hidden = all.hidden = mobile && !overview;
-      all.querySelector("h3").hidden = mobile;
-      note.textContent = overview
-        ? "Подтвердите добавление всех трёх событий в календаре. Время местное."
-        : "Выберите событие и подтвердите его в календаре. Время местное.";
-      dialog.insertBefore(group, mobile ? all : note);
-      group.setAttribute("aria-label", mobile ? "Другие календари" : "Календарь");
+    function selectProvider(index) {
+      provider = index === 0 ? "google" : "outlook";
       providers.forEach(function (button, i) {
-        if (mobile) button.removeAttribute("aria-pressed");
-        else button.setAttribute("aria-pressed", String(provider === (i === 0 ? "google" : "outlook")));
+        button.setAttribute("aria-pressed", String(i === index));
       });
+    }
+    function prepare() {
+      mobile = isMobile();
+      dialog.dataset.view = mobile ? "device" : "desktop";
+      if (mobile) {
+        heading.textContent = "Напоминания о взносе";
+        note.textContent = "Подтвердите добавление в календаре телефона. Время местное.";
+        dialog.replaceChildren(head, note, list, device);
+      } else {
+        heading.textContent = "Добавить в календарь";
+        note.textContent = "Выберите событие и подтвердите его в календаре. Время местное.";
+        dialog.replaceChildren(head, group, note, list, all);
+        selectProvider(0);
+      }
       list.replaceChildren();
       labels.forEach(function (label, i) {
-        var row = document.createElement(overview ? "div" : "button");
-        if (!overview) {
+        var row = document.createElement(mobile ? "div" : "button");
+        if (!mobile) {
           row.type = "button";
           row.onclick = function (e) { choose(e, provider, i); };
         }
@@ -158,31 +159,17 @@ const PdsReminders = (function () {
         list.append(row);
       });
       dialog.scrollTop = 0;
+      if (dialog.open) heading.focus({ preventScroll: true });
     }
-    function isMobile() {
-      return compact.matches || apple || /Android/.test(navigator.userAgent);
-    }
-    function prepare() {
-      mobile = isMobile();
-      show(mobile ? null : "google");
-    }
+    prepare();
     compact.addEventListener("change", function () {
-      if (dialog.open && mobile !== isMobile()) prepare();
+      if (mobile !== isMobile()) prepare();
     });
     providers.forEach(function (button, i) {
-      button.onclick = function () {
-        show(i === 0 ? "google" : "outlook");
-        if (mobile) heading.focus();
-        else button.focus({ preventScroll: true });
-      };
+      button.onclick = function () { selectProvider(i); };
     });
-    back.onclick = function () {
-      var origin = providers[provider === "google" ? 0 : 1];
-      show(null);
-      origin.focus({ preventScroll: true });
-    };
     device.onclick = function (e) { choose(e, apple ? "apple" : "device"); };
-    dialog.querySelector(".pds-cal-ics").onclick = function (e) { choose(e, "ics"); };
+    all.querySelector(".pds-cal-ics").onclick = function (e) { choose(e, "ics"); };
     dialog.querySelector(".pds-cal-close").onclick = function () { dialog.close(); };
     dialog.addEventListener("click", function (e) {
       if (e.target !== dialog) return;
@@ -204,11 +191,11 @@ const PdsReminders = (function () {
         var schedule = refresh();
         if (cal === "ics" || cal === "apple" || cal === "device") {
           saveFile(calendar(schedule.now, schedule.events, options.plan()), cal !== "ics");
-          if (cal === "ics") menu.dialog.close();
+          menu.dialog.close();
         } else {
           window.open(eventLink(cal, schedule.events[index], actions[index]), "_blank", "noopener,noreferrer");
         }
-        options.selected(trigger, cal === "device" ? "ics" : cal);
+        options.selected(trigger, cal === "device" ? "ics" : cal, cal === "ics");
       } catch (error) {
         menu.dialog.close();
         options.failed(trigger);
@@ -242,8 +229,9 @@ const PdsReminders = (function () {
       var schedule = refresh();
       PdsGuard.validate(options.state);
       if (!menu) {
-        save(calendar(schedule.now, schedule.events, options.plan()));
-        options.selected(btn, "ics");
+        var mobile = isMobile();
+        save(calendar(schedule.now, schedule.events, options.plan()), mobile);
+        options.selected(btn, apple ? "apple" : "ics", !mobile);
         return;
       }
       trigger = btn;
