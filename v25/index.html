@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-HIDi+TdSVC54pPGGhq8pyRgr9CpEnti3+sDTNWDF1zCjXEU8B1QzhYX997jfocw2' 'sha384-jnNc8WdmPcKv2NFL977TNshNkj/ht6taLS7L4UDOh0UR7kJThQkX+JRe/xjXxDZl' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-Wks7psDJnoMq7MHkexcihVv1IIjNYhwradnS2LeHjLCj2uUaCDgmQl4gdSIJ3LBg'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-HIDi+TdSVC54pPGGhq8pyRgr9CpEnti3+sDTNWDF1zCjXEU8B1QzhYX997jfocw2' 'sha384-jnNc8WdmPcKv2NFL977TNshNkj/ht6taLS7L4UDOh0UR7kJThQkX+JRe/xjXxDZl' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-uJDpw0F0xG2bqSLPxYSVnZtZSlBDANsadVxXM6u0K52/geMRWAjk1NjcWk2rFQxR'">
 <meta name="metrika-id" content="115110419" data-site="https://million.gazfond-pn.ru/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
@@ -948,13 +948,14 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
       </div>
       <div class="m-go-actions gf-stack gf-stack--8">
         <div class="m-go-summary ym-hide-content" id="goSummary" hidden>
-          По вашему расчёту
+          <span id="goLabel">Пример накопления</span>
           <div class="m-go-amount"><span id="goMonthly"></span> в месяц</div>
           <div id="goTerm"></div>
         </div>
-        <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
-        <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M12 17v-6" /><path d="M9.5 14.5l2.5 2.5l2.5 -2.5" /></svg><span class="pdf-t">Скачать план в&nbsp;PDF</span></button>
-        <div class="m-reminder"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе</button></div>
+        <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goCalc" href="#calc" data-goal="calc_detail_open" data-pos="go">Рассчитать свой план</a>
+        <a class="gf-btn gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
+        <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="go" hidden><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M12 17v-6" /><path d="M9.5 14.5l2.5 2.5l2.5 -2.5" /></svg><span class="pdf-t">Скачать план в&nbsp;PDF</span></button>
+        <div class="m-reminder" hidden><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе</button></div>
       </div>
     </div>
   </section>
@@ -1338,7 +1339,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
   ui.years.addEventListener("input", function () { state.years = +ui.years.value; rangeUi(ui.years); ui.yearsOut.textContent = state.years + " " + plural(state.years, ["год", "года", "лет"]); schedule(); });
   ui.age.addEventListener("input", function () { state.age = +ui.age.value; rangeUi(ui.age); ui.ageOut.textContent = state.age + " " + plural(state.age, ["год", "года", "лет"]); schedule(); });
   ui.reinvest.addEventListener("change", function () { state.reinvest = ui.reinvest.checked; schedule(); });
-  function schedule(animate) { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { render(animate); renderEx(); }); }
+  var goExampleMonthly = 7500, hasPlan = false;
+  $("#goCalc").addEventListener("click", function () {
+    setMonthly(goExampleMonthly);
+    schedule();
+  });
+  // Только выбор параметров или явный запрос расчёта, без прокрутки и смены месяца.
+  function schedule(animate) {
+    hasPlan = true;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { render(animate); renderEx(); });
+  }
 
   (function () {
     var touched = false, box = $("#pParams");
@@ -1354,16 +1365,20 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
 
   function halfTxt(months) { if (months < 12) return months + NB + plural(months, ["месяц", "месяца", "месяцев"]); return halfYears(months); }
 
-  function render(animate) {
-    var p = params(), po = payout();
-
-    var dedOk = po.basis !== "now" && po.m >= 60;
-    if (!dedOk) p.reinvest = false;
-    if (state.mode === "term") { p.monthly = requiredMonthly(p, state.years * 12); setMonthly(p.monthly); p.monthly = state.monthly; }
-    var sim = CALC.simulate(p), g = sim.goalMonths, gw = withoutGoal(p);
+  function renderStart(p, g) {
+    if (!hasPlan) {
+      p = exParams(goExampleMonthly);
+      g = CALC.simulate(p).goalMonths;
+    }
     var goalTxt = rub(p.target);
+    $("#goLabel").textContent = hasPlan ? "По вашему расчёту" : "Пример накопления";
+    $("#goCalc").hidden = hasPlan;
+    $("#goBtn").classList.toggle("gf-btn--orange", hasPlan);
+    $("#go [data-pdf]").hidden = !hasPlan;
+    $("#go .m-reminder").hidden = !hasPlan;
     // В первом месяце модель учитывает и стартовый, и регулярный взносы.
-    $("#goFirst").textContent = p.first
+    $("#goFirst").textContent = !hasPlan ? "Начните с удобной суммы. В этом примере — " + rub(p.monthly) + " в месяц."
+      : p.first
       ? "В первый месяц по плану — " + rub(p.first + p.monthly) + ". Это стартовый взнос " + rub(p.first) + " и ежемесячный " + rub(p.monthly) + "."
       : "Начните с удобной суммы. По вашему плану — " + rub(p.monthly) + " в месяц.";
     $("#goMonthly").textContent = rub(p.monthly);
@@ -1372,6 +1387,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       : "До цели " + goalTxt + " — " + (g ? halfTxt(g) : "более 40 лет") +
         (state.mode === "term" && (!g || g > state.years * 12) ? ". Это дольше выбранного срока." : "");
     $("#goSummary").hidden = false;
+  }
+
+  function render(animate) {
+    var p = params(), po = payout();
+
+    var dedOk = po.basis !== "now" && po.m >= 60;
+    if (!dedOk) p.reinvest = false;
+    if (state.mode === "term") { p.monthly = requiredMonthly(p, state.years * 12); setMonthly(p.monthly); p.monthly = state.monthly; }
+    var sim = CALC.simulate(p), g = sim.goalMonths, gw = withoutGoal(p);
+    var goalTxt = rub(p.target);
+    renderStart(p, g);
     if (state.mode === "term") {
 
       ui.resLabel.textContent = "Взнос в месяц для цели " + goalTxt;
@@ -1528,10 +1554,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       if (motionOn()) sp.to(f, { damping: 1, response: 0.45 }); else { sp.set(f); }
       (f ? back : go).blur(); setTimeout(function () { (f ? back : $("button.gf-segmented__item", pP)).focus({ preventScroll: true }); }, 60);
     }
-    go.addEventListener("click", function () { setFace(1); });
+    go.addEventListener("click", function () { schedule(); setFace(1); });
     back.addEventListener("click", function () { setFace(0); });
     function reset() { if (mq.matches) { sp.set(face); pP.style.visibility = face ? "hidden" : ""; pR.style.visibility = face ? "" : "hidden"; lockHeight(); } else { trk.style.transform = ""; clip.style.height = ""; pP.style.visibility = ""; pR.style.visibility = ""; } }
     showLinkedResult = function (open) {
+      hasPlan = open !== false;
       render(false); renderEx();
       if (open === false) return;
       face = 1;
