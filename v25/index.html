@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-HIDi+TdSVC54pPGGhq8pyRgr9CpEnti3+sDTNWDF1zCjXEU8B1QzhYX997jfocw2' 'sha384-jnNc8WdmPcKv2NFL977TNshNkj/ht6taLS7L4UDOh0UR7kJThQkX+JRe/xjXxDZl' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-R+R5zFRkRXa0QJCi8ajxUd096NDaJeS6CCMjbh5m7/6h9rufvsPfSOiuH/knV3wf'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-HIDi+TdSVC54pPGGhq8pyRgr9CpEnti3+sDTNWDF1zCjXEU8B1QzhYX997jfocw2' 'sha384-jnNc8WdmPcKv2NFL977TNshNkj/ht6taLS7L4UDOh0UR7kJThQkX+JRe/xjXxDZl' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-Wks7psDJnoMq7MHkexcihVv1IIjNYhwradnS2LeHjLCj2uUaCDgmQl4gdSIJ3LBg'">
 <meta name="metrika-id" content="115110419" data-site="https://million.gazfond-pn.ru/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
@@ -260,12 +260,30 @@ ul.m-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1
   .m-plan-take .gf-btn-row > .gf-btn { min-width: 0; font: 600 16px/22px var(--gf-font); }
 }
 
-.m-go { display: grid; grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr); gap: var(--gf-space-1000); align-items: center; margin-top: var(--gf-gutter); }
-.m-go img { width: 160px; height: 160px; }
-@media (max-width: 1139.98px) { .m-go { grid-template-columns: auto minmax(0, 1fr); } .m-go > :last-child { grid-column: 1 / -1; } }
-@media (max-width: 767.98px) { .m-go { grid-template-columns: minmax(0, 1fr); gap: var(--gf-space-600); } .m-go img { width: 120px; height: 120px; } }
-.m-go .gf-btn--tertiary { color: var(--gf-color-white); }
-.m-go .gf-btn--tertiary:hover { color: var(--gf-white-70); }
+#goH { margin-bottom:26px; }
+.m-go { display:grid; grid-template-columns:minmax(0,1fr) 356px; gap:44px; align-items:center; padding:32px; background:white; border-radius:28px; }
+.m-go article + article { border-top:1px solid #dee4f3; margin-top:18px; padding-top:18px; }
+.m-go h3 { font:600 20px/1.25 var(--gf-font); letter-spacing:-.025em; }
+.m-go p { color:#535d77; font-size:16px; line-height:1.45; margin:5px 0 0; text-wrap:pretty; }
+.m-go-actions { border-left:1px solid #dee4f3; padding-left:32px; text-align:center; }
+.m-go-summary { margin-bottom:12px; color:#535d77; font-size:15px; line-height:1.45; }
+.m-go-amount { color:#0051ff; font-size:20px; font-weight:500; margin:4px 0; }
+#goMonthly { font-size:36px; letter-spacing:-.04em; line-height:1.25; font-weight:600; }
+.m-go .gf-btn--tertiary { color:#13489f; }
+@media (max-width: 959.98px) {
+  #goH { margin-bottom:18px; }
+  .m-go { grid-template-columns:minmax(0,1fr); padding:20px; gap:18px; border-radius:22px; }
+  .m-go-actions { border-left:none; border-top:1px solid #dee4f3; padding:18px 0 0; }
+  .m-go article + article { margin-top:14px; padding-top:14px; }
+  .m-go h3 { font-size:17px; }
+  .m-go p, .m-go-summary { font-size:14px; }
+  #goMonthly { font-size:29px; }
+  .m-go-amount { font-size:16px; }
+}
+@media (max-width: 374px) {
+  .m-go { padding:16px; }
+  .m-go .gf-btn--lg { padding-inline:6px; font-size:14px; }
+}
 
 
 .m-trust-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: var(--gf-space-800) 0; background: var(--gf-fill-2); }
@@ -392,7 +410,7 @@ html {
   .plan-note { padding-block:var(--gf-space-400); }
 }
 
-.m-go .gf-lead { color:white; }
+
 .m-ratio + .gf-caption { font-size:13px; line-height:1.4; }
 @media (max-width:369.98px) { .m-ratio + .gf-caption { font-size:12px; } }
 @media (max-width:339.98px) { .m-ratio + .gf-caption { letter-spacing:-.03em; } }
@@ -608,8 +626,7 @@ html {
 .gf-btn--primary:hover { background:#0063ff; }
 .gf-faq__a a, .__gf-cookies-notification a { text-decoration:underline; text-underline-offset:2px; }
 .gf-faq__a a:hover { color:#0051ff; }
-.gf-on-accent .gf-overline, .m-plan-take .gf-banner__text, .m-go .gf-lead,
-.m-go .gf-btn--tertiary:hover, .gf-footer__hint, .gf-footer__phone:hover { color:white; }
+.gf-on-accent .gf-overline, .m-plan-take .gf-banner__text, .gf-footer__hint, .gf-footer__phone:hover { color:white; }
 #hero {
   background:linear-gradient(to bottom,#0051ff 0 144px,transparent 280px),
     radial-gradient(ellipse 75% 82% at 20% 76%, #00358e61 0 36%,transparent 100%),var(--gf-gradient-hero);
@@ -620,9 +637,6 @@ html {
 }
 .m-plan-take.gf-banner, .m-plan-take.gf-banner:hover {
   background:radial-gradient(ellipse 95% 80% at 42% 39%,#00358e73 0 53%,transparent 86%),var(--gf-gradient-hero);
-}
-.m-go.gf-bg-hero {
-  background:radial-gradient(ellipse 80% 75% at 68% 68%,#00358e85 0 54%,transparent 100%),var(--gf-gradient-hero);
 }
 .gf-footer { background:linear-gradient(261deg,#003488,#2966ca 94%,#3370d4); }
 .gf-btn.gf-btn--lg.gf-btn--orange { color:#242424; background:#ff9b74; font-weight:600; }
@@ -640,7 +654,7 @@ body .gf-calc__field:focus-within, .plan-note.is-revealed {
   outline:2px solid #0051ff; outline-offset:2px;
 }
 .gf-calc__field input:focus, #goalNum:focus { outline:none; }
-.m-hero-body :focus-visible, .m-go :focus-visible, .m-plan-take :focus-visible,
+.m-hero-body :focus-visible, .m-plan-take :focus-visible,
 .gf-footer :focus-visible, .__gf-cookies-notification :focus-visible, .m-skip:focus-visible {
   outline:2px solid #1c1f35; outline-offset:2px; box-shadow:0 0 0 2px white;
 }
@@ -915,32 +929,29 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
   </section>
 
   <section class="gf-section gf-container" id="go" aria-labelledby="goH">
-    <div class="gf-section__head">
-      <h2 class="gf-h2" id="goH">Ваш следующий шаг</h2>
-      <p class="gf-lead gf-c-secondary">Оформите договор долгосрочных сбережений онлайн<sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
-    </div>
-    <div class="gf-cols-3">
-      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
-        <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 1</span><h3 class="gf-card__title">Нажмите «Оформить через Госуслуги» и&nbsp;войдите: часть данных подставится автоматически</h3></div>
-        <span class="gf-card__arrow"></span>
-      </a>
-      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
-        <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 2</span><h3 class="gf-card__title">Проверьте анкету и&nbsp;условия договора</h3></div>
-        <span class="gf-card__arrow"></span>
-      </a>
-      <a class="gf-card gf-card--instruction" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=steps&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="steps">
-        <div class="gf-stack gf-stack--8"><span class="gf-card__overline">Шаг 3</span><h3 class="gf-card__title">Внесите первый личный сберегательный взнос</h3></div>
-        <span class="gf-card__arrow"></span>
-      </a>
-    </div>
-
-    <div class="gf-panel gf-bg-hero gf-on-accent m-go">
-      <img id="seasonImage" src="kit/assets/3d/primary/safe.webp" alt="" width="160" height="160">
-      <div class="gf-stack gf-stack--8">
-        <h3 class="gf-h2" id="seasonTitle">Первый взнос</h3>
-        <p class="gf-lead gf-c-secondary"><span id="seasonText">Выберите удобную сумму и настройте автоплатёж на день после зарплаты.</span><sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup></p>
+    <h2 class="gf-h2" id="goH">Что нужно для старта</h2>
+    <div class="m-go">
+      <div>
+        <article>
+          <h3>Что понадобится для оформления?</h3>
+          <p>Войдите через Госуслуги. Часть данных заполнится автоматически. Проверьте анкету и условия договора долгосрочных сбережений<sup class="note-marker"><a class="note-ref" href="#note-6" aria-label="Условия, сноска 6">6</a></sup>.</p>
+        </article>
+        <article>
+          <h3>Сколько внести в первый раз?</h3>
+          <p class="ym-hide-content" id="goFirst">Начните с удобной для вас суммы.</p>
+          <p id="seasonText" hidden>Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря.</p>
+        </article>
+        <article>
+          <h3>Как не пропускать взносы?</h3>
+          <p>Настройте автоплатёж на день после зарплаты или сохраните напоминания в календаре.</p>
+        </article>
       </div>
-      <div class="gf-stack gf-stack--8">
+      <div class="m-go-actions gf-stack gf-stack--8">
+        <div class="m-go-summary ym-hide-content" id="goSummary" hidden>
+          По вашему расчёту
+          <div class="m-go-amount"><span id="goMonthly"></span> в месяц</div>
+          <div id="goTerm"></div>
+        </div>
         <a class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block" id="goBtn" href="https://contract-pds.gazfond-pn.ru/?u=nakopimillion&amp;utm_source=landing_million&amp;utm_medium=go&amp;utm_campaign=pds_million_v23" target="_blank" rel="noopener" data-goal="cta_contract" data-pos="go">Оформить через Госуслуги</a>
         <button class="gf-btn gf-btn--lg gf-btn--block" type="button" data-pdf data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M12 17v-6" /><path d="M9.5 14.5l2.5 2.5l2.5 -2.5" /></svg><span class="pdf-t">Скачать план в&nbsp;PDF</span></button>
         <div class="m-reminder"><button class="gf-btn gf-btn--tertiary" type="button" data-remind data-pos="go"><svg class="gf-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>Напомнить о&nbsp;взносе</button></div>
@@ -1351,6 +1362,16 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     if (state.mode === "term") { p.monthly = requiredMonthly(p, state.years * 12); setMonthly(p.monthly); p.monthly = state.monthly; }
     var sim = CALC.simulate(p), g = sim.goalMonths, gw = withoutGoal(p);
     var goalTxt = rub(p.target);
+    // В первом месяце модель учитывает и стартовый, и регулярный взносы.
+    $("#goFirst").textContent = p.first
+      ? "В первый месяц по плану — " + rub(p.first + p.monthly) + ". Это стартовый взнос " + rub(p.first) + " и ежемесячный " + rub(p.monthly) + "."
+      : "Начните с удобной суммы. По вашему плану — " + rub(p.monthly) + " в месяц.";
+    $("#goMonthly").textContent = rub(p.monthly);
+    $("#goTerm").textContent = p.first >= p.target
+      ? "Стартовый взнос уже покрывает цель " + goalTxt + "."
+      : "До цели " + goalTxt + " — " + (g ? halfTxt(g) : "более 40 лет") +
+        (state.mode === "term" && (!g || g > state.years * 12) ? ". Это дольше выбранного срока." : "");
+    $("#goSummary").hidden = false;
     if (state.mode === "term") {
 
       ui.resLabel.textContent = "Взнос в месяц для цели " + goalTxt;
@@ -1679,11 +1700,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
       recommendation.hidden = year !== 2026 || date >= new Date(2026, 11, 25);
       recommendation.textContent = recommendation.hidden ? "" : "Для\u00a0учёта личного взноса в\u00a02026\u00a0году фонд рекомендует внести его до\u00a025\u00a0декабря 2026\u00a0года. ";
       var yearEnd = date.getMonth() >= 10;
-      $("#seasonTitle").textContent = yearEnd ? "Взнос до конца года" : "Первый взнос";
-      $("#seasonText").textContent = yearEnd
-        ? "Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря."
-        : "Выберите удобную сумму и настройте автоплатёж на день после зарплаты.";
-      $("#seasonImage").src = "kit/assets/3d/primary/" + (yearEnd ? "hourglass" : "safe") + ".webp";
+      $("#seasonText").hidden = !yearEnd;
     }
     if (typeof PdsPlanLinks !== "undefined" && PdsPlanLinks.keepMonth(date)) return;
     if (startMonth === date.getMonth() && startYear === year) return;
