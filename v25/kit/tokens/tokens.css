@@ -318,3 +318,22 @@
   --gf-dds-stroke-stroke-2: #558CFF4D;
   --gf-dds-stroke-stroke-3: #00000014;
 }
+
+/* v25 landing roles (generated) */
+:root {
+  --gf-landing-primary: #0051FF;
+  --gf-landing-primary-hover: #0063FF;
+  --gf-landing-cta-bg: #FF9B74;
+  --gf-landing-cta-text: #242424;
+  --gf-landing-cta-weight: 600;
+  --gf-landing-caption: #5A6076;
+  --gf-landing-body-secondary: #424A67;
+  --gf-landing-switch-off: #70768A;
+  --gf-landing-input-border: #70768A;
+  --gf-landing-slider: #0051FF;
+  --gf-landing-chart-gap: #DD4300;
+  --gf-landing-chart-reference: #5A6076;
+  --gf-landing-hero: linear-gradient(to bottom,#0051ff 0 144px,transparent 280px), radial-gradient(ellipse 75% 82% at 20% 76%, #00358e61 0 36%,transparent 100%),var(--gf-gradient-hero);
+  --gf-landing-hero-narrow: linear-gradient(to bottom,#0051ff 0 144px,transparent 280px), radial-gradient(ellipse 92% 61% at 42% 62%, #00358e7a 0 49%,transparent 85%),var(--gf-gradient-hero);
+  --gf-landing-footer: linear-gradient(261deg,#003488,#2966ca 94%,#3370d4);
+}
