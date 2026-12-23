@@ -742,15 +742,15 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
         </ul>
       </div>
 
-      <div class="gf-panel gf-bg-page m-hcalc ym-hide-content" id="hcalc">
+      <div class="gf-panel gf-bg-page m-hcalc" id="hcalc">
         <h2>Как накопить миллион</h2>
         <noscript><p class="gf-text">Пример при взносе 7 500 ₽ в месяц</p><a href="#calc">Дата и условия примера</a></noscript>
         <div class="m-field">
           <div class="gf-calc">
             <label class="gf-calc__label" for="hOwn">Ежемесячный взнос</label>
             <span class="gf-calc__field">
-              <input class="ym-disable-keys gf-calc__value" id="hOwn" type="text" inputmode="numeric" autocomplete="off" value="7 500 ₽" aria-label="Взнос в месяц, рублей">
-              <input class="ym-disable-keys gf-calc__range" type="range" id="hMonthly" min="1000" max="50000" step="500" value="7500" aria-label="Взнос в месяц, ползунок">
+              <input class="ym-record-keys gf-calc__value" id="hOwn" type="text" inputmode="numeric" autocomplete="off" value="7 500 ₽" aria-label="Взнос в месяц, рублей">
+              <input class="gf-calc__range" type="range" id="hMonthly" min="1000" max="50000" step="500" value="7500" aria-label="Взнос в месяц, ползунок">
             </span>
           </div>
           <div class="gf-segmented m-fit" id="hPresets" role="group" aria-label="Быстрый выбор взноса">
@@ -781,7 +781,7 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
 
 <main class="gf-main" id="main">
 
-  <section class="gf-section gf-container ym-hide-content" id="calc" aria-labelledby="calcH">
+  <section class="gf-section gf-container" id="calc" aria-labelledby="calcH">
     <div class="gf-section__head">
       <h2 class="gf-h2" id="calcH">Ваш план</h2>
     </div>
@@ -811,14 +811,14 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
             <button class="gf-segmented__item" type="button" data-v="2000000" aria-pressed="false">2&nbsp;млн</button>
             <button class="gf-segmented__item" type="button" data-v="custom" aria-pressed="false">Ввести сумму</button>
           </div>
-          <label class="gf-input" id="goalCustom" hidden><input class="ym-disable-keys gf-input__control" id="goalNum" type="text" inputmode="numeric" autocomplete="off" value="1000000" placeholder="1 000 000"><span class="gf-input__label">Сумма цели, ₽</span></label>
+          <label class="gf-input" id="goalCustom" hidden><input class="ym-record-keys gf-input__control" id="goalNum" type="text" inputmode="numeric" autocomplete="off" value="1000000" placeholder="1 000 000"><span class="gf-input__label">Сумма цели, ₽</span></label>
         </div>
         <div class="m-field" id="fieldMonthly">
           <div class="gf-calc">
             <label class="gf-calc__label" for="monthlyNum">Взнос в&nbsp;месяц</label>
             <span class="gf-calc__field">
-              <input class="ym-disable-keys gf-calc__value" id="monthlyNum" type="text" inputmode="numeric" autocomplete="off" value="7 500 ₽" aria-label="Взнос в месяц, рублей">
-              <input class="ym-disable-keys gf-calc__range" type="range" id="monthly" min="1000" max="50000" step="500" value="7500" aria-label="Взнос в месяц, ползунок">
+              <input class="ym-record-keys gf-calc__value" id="monthlyNum" type="text" inputmode="numeric" autocomplete="off" value="7 500 ₽" aria-label="Взнос в месяц, рублей">
+              <input class="gf-calc__range" type="range" id="monthly" min="1000" max="50000" step="500" value="7500" aria-label="Взнос в месяц, ползунок">
             </span>
           </div>
           <div class="gf-segmented m-fit" id="presetSeg" role="group" aria-label="Быстрый выбор взноса">
@@ -834,11 +834,11 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
             <label class="gf-calc__label" for="years">Хочу накопить за</label>
             <span class="gf-calc__field">
               <output class="gf-calc__value" id="yearsOut" for="years">5&nbsp;лет</output>
-              <input class="ym-disable-keys gf-calc__range" type="range" id="years" min="2" max="15" step="1" value="5" aria-label="Срок накопления, лет">
+              <input class="gf-calc__range" type="range" id="years" min="2" max="15" step="1" value="5" aria-label="Срок накопления, лет">
             </span>
           </div>
         </div>
-        <div class="m-field">
+        <div class="m-field ym-hide-content">
           <div class="gf-calc">
             <label class="gf-calc__label" for="age">Ваш возраст</label>
             <span class="gf-calc__field">
@@ -860,7 +860,7 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
             <button class="gf-segmented__item" type="button" data-v="100000" aria-pressed="false">100&nbsp;000</button>
           </div>
         </div>
-        <div class="m-field">
+        <div class="m-field ym-hide-content">
           <span class="gf-calc__label">Официальный доход в&nbsp;месяц</span>
           <div class="gf-segmented m-eq" id="incomeSeg" role="group" aria-label="Среднемесячный доход">
             <button class="gf-segmented__item" type="button" data-k="1" aria-pressed="false" aria-label="До 80 тысяч рублей включительно"><span class="m-income-wide">до&nbsp;80&nbsp;тыс. вкл.</span><span class="m-income-compact" aria-hidden="true">≤80</span></button>
@@ -873,7 +873,7 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
         </div>
         <label class="gf-field-toggle">
           <span class="gf-field-toggle__text"><span class="gf-field-toggle__label">Возвращать налог на&nbsp;счёт долгосрочных сбережений</span><span class="gf-field-toggle__caption">Вычет оформляете сами в&nbsp;ФНС. В&nbsp;расчёте от&nbsp;13&nbsp;%</span></span>
-          <input class="ym-disable-keys gf-switch" type="checkbox" id="reinvest" checked>
+          <input class="gf-switch" type="checkbox" id="reinvest" checked>
         </label>
         <button class="gf-btn gf-btn--orange gf-btn--lg gf-btn--block m-only-stacked" type="button" id="calcGo">Показать результат <svg class="gf-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.58594 6L13.5859 12L7.58594 18L9 19.4141L16.4141 12L9 4.58594L7.58594 6Z"/></svg></button>
       </div>
@@ -886,7 +886,7 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
             <div class="gf-card__stat"><span class="gf-card__stat-num" id="termNum">6</span><span class="gf-card__stat-unit" id="termUnit">лет</span></div>
             <span class="gf-caption" id="termSub">ориентир: сентябрь 2032</span>
           </div>
-          <div class="m-stat">
+          <div class="m-stat ym-hide-content">
             <span class="gf-calc__label">Когда доступны выплаты</span>
             <div class="gf-card__stat"><span class="gf-card__stat-num" id="payNum">2041</span><span class="gf-card__stat-unit" id="payUnit">год</span></div>
             <span class="gf-caption" id="paySub">через 15 лет договора, декабрь 2041</span>
@@ -948,7 +948,7 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
         </article>
         <article>
           <h3>Сколько внести в первый раз?</h3>
-          <p class="ym-hide-content" id="goFirst">Начните с удобной для вас суммы.</p>
+          <p id="goFirst">Начните с удобной для вас суммы.</p>
           <p id="seasonText" hidden>Чтобы взнос учли в этом году, деньги должны поступить на счёт фонда до конца декабря.</p>
         </article>
         <article>
@@ -957,7 +957,7 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
         </article>
       </div>
       <div class="m-go-actions gf-stack gf-stack--8">
-        <div class="m-go-summary ym-hide-content" id="goSummary" hidden>
+        <div class="m-go-summary" id="goSummary" hidden>
           <span id="goLabel">Пример накопления</span>
           <div class="m-go-amount"><span id="goMonthly"></span> в месяц</div>
           <div id="goTerm"></div>

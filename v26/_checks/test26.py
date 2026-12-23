@@ -76,8 +76,12 @@ def check(b,m):
     assert p.is_visible('#seasonText') and p.inner_text('[data-year]')=='2026'
     consent(p)
     assert p.tags==[ident] and p.evaluate("ym.a.filter(a=>a[1]==='init'&&a[2].webvisor&&a[2].clickmap&&a[2].trackLinks&&a[2].accurateTrackBounce).length")==1
-    assert p.locator('#calc.ym-hide-content,#hcalc.ym-hide-content,#goSummary.ym-hide-content,#goFirst.ym-hide-content').count()==4
-    assert p.locator('#calc input:not(.ym-disable-keys),#hcalc input:not(.ym-disable-keys)').count()==0
+    assert set(p.locator('.ym-record-keys').evaluate_all('els=>els.map(e=>e.id)')) == {'hOwn','monthlyNum','goalNum'}
+    for id in ('hOwn','hMonthly','monthlyNum','monthly','goalNum','firstSeg','termNum','goFirst','goSummary'):
+        assert p.locator('#'+id).evaluate("e=>!e.closest('.ym-hide-content,.ym-disable-keys')")
+    for id in ('age','ageOut','sexSeg','incomeSeg','paySub'):
+        assert p.locator('#'+id).evaluate("e=>!!e.closest('.ym-hide-content')")
+    assert p.locator('#age.ym-disable-keys').count()==1
     assert '7 500' in p.inner_text('#goSummary')
     assert p.locator('#goBtn').get_attribute('href')==t.CONTRACT.replace('medium=pdf','medium=go')
     if not m:
