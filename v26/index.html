@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-HIDi+TdSVC54pPGGhq8pyRgr9CpEnti3+sDTNWDF1zCjXEU8B1QzhYX997jfocw2' 'sha384-hyPyVTWp27Gco+SPFBhL6vaOC4FKnkM8LzvHd3GI9KGsWkZcW1SOd90ApxFJcMrr' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-lbCcZO/l+YrARN5Xm0Eth73lzX4RRBhjf2aipxZfIFNcScQ73orIC0k/4EhnNttQ'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net 'sha384-HIDi+TdSVC54pPGGhq8pyRgr9CpEnti3+sDTNWDF1zCjXEU8B1QzhYX997jfocw2' 'sha384-jnNc8WdmPcKv2NFL977TNshNkj/ht6taLS7L4UDOh0UR7kJThQkX+JRe/xjXxDZl' 'sha384-7Dx8LGBSL8jodO/Zucfzn0Re1aD1rpjiWycB3Vl60hrIPsYmV+USoW5J6fvPSaBr' 'sha384-8oDHpuZ22J9zfoUvlXUQW7gR5+SgWjFmbx+DwryXUVZzjnltMjaMZ3s0VnMCw1cr'">
 <meta name="metrika-id" content="115110424" data-site="https://million.gazfond-pn.com/v26/">
 <meta name="metrika-id" content="115110419" data-site="https://million.gazfond-pn.ru/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1098,7 +1098,6 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
 
   notice.querySelector("button").addEventListener("click", function () {
     notice.remove(); reserve();
-    document.dispatchEvent(new Event("pds-cookie-accepted"));
     const expires = new Date();
     expires.setFullYear(expires.getFullYear() + 15);
     try {
@@ -1685,24 +1684,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = CALC;
     window.__millionMetrikaId = METRIKA_ID;
   }
   // Блокировка аналитики в браузере не должна останавливать калькулятор.
-  let reportLink, pendingSource;
-  function onLink(medium) {
-    if (reportLink) reportLink(medium);
-    else pendingSource = medium;
-  }
-  function startAfterConsent() {
-    if (doc.querySelector(".__gf-cookies-notification")) return;
-    try { initMetrika(); } catch (error) { console.warn("Яндекс Метрика недоступна", error); }
-    if (window.__millionMetrikaId !== METRIKA_ID || reportLink) return;
+  // plan-links.js уже убрал параметры QR из адреса. Баннер управляет только cookie.
+  let onLink;
+  try { initMetrika(); } catch (error) { console.warn("Яндекс Метрика недоступна", error); }
+  if (METRIKA_ID && window.__millionMetrikaId === METRIKA_ID) {
     try {
-      if (typeof PdsPlanGoals !== "undefined") reportLink = PdsPlanGoals.mount(state, track);
-      if (reportLink && pendingSource !== undefined) reportLink(pendingSource);
-      pendingSource = undefined;
+      if (typeof PdsPlanGoals !== "undefined") onLink = PdsPlanGoals.mount(state, track);
     } catch (error) { console.warn("Дополнительная аналитика недоступна", error); }
     observeSections();
   }
-  doc.addEventListener("pds-cookie-accepted", startAfterConsent);
-  startAfterConsent();
 
   function track(goal, params) {
     if (!METRIKA_ID || window.__millionMetrikaId !== METRIKA_ID || location.hash.startsWith("#calc/")) return;

@@ -72,7 +72,7 @@ def check(b,m):
     site=COM if m else RU
     ident=115110424 if m else 115110419
     p=start(b,site,m,'America/Los_Angeles' if m else 'Europe/Moscow',hash='?proof=1&demo=1#go')
-    assert not p.tags and not p.is_visible('[data-proof]') and not p.is_visible('.m-pop')
+    assert p.tags==[ident] and p.is_visible(".__gf-cookies-notification") and not p.is_visible('[data-proof]') and not p.is_visible('.m-pop')
     assert p.is_visible('#seasonText') and p.inner_text('[data-year]')=='2026'
     consent(p)
     assert p.tags==[ident] and p.evaluate("ym.a.filter(a=>a[1]==='init'&&a[2].webvisor&&a[2].clickmap&&a[2].trackLinks&&a[2].accurateTrackBounce).length")==1
