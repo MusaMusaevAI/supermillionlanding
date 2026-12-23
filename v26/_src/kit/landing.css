@@ -5,7 +5,7 @@
 :root {
   --gf-landing-primary: #0051FF;
   --gf-landing-primary-hover: #0063FF;
-  --gf-landing-cta-bg: #BF4100;
+  --gf-landing-cta-bg: #FF9B74;
   --gf-landing-cta-text: #FFFFFF;
   --gf-landing-cta-weight: 600;
   --gf-landing-caption: #5A6076;
@@ -759,11 +759,7 @@ html:has(.pds-calendar[open]) { overflow: hidden; }
   background:radial-gradient(ellipse 95% 80% at 42% 39%,#00358e73 0 53%,transparent 86%),var(--gf-gradient-hero);
 }
 .gf-footer { background:linear-gradient(261deg,#003488,#2966ca 94%,#3370d4); }
-.gf-btn.gf-btn--lg.gf-btn--orange { color:#ffffff; background:#bf4100; font-weight:600; }
-@media (hover:hover) {
-  .gf-btn.gf-btn--lg.gf-btn--orange:hover { background:#ad3900; }
-}
-.gf-btn.gf-btn--lg.gf-btn--orange:active { background:#993200; }
+.gf-btn.gf-btn--lg.gf-btn--orange { color:#ffffff; background:#ff9b74; font-weight:600; }
 .gf-switch:not(:checked) { background:#70768a; }
 .gf-calc__range { --gf-color-blue-tertiary:#0051ff; }
 /* Keep the full line of text editable above the slider hit area. */
