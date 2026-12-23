@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Цель миллион · Программа долгосрочных сбережений · ГАЗФОНД пенсионные накопления</title>
 <meta name="description" content="Копите в комфортном темпе. Государство может добавить до 36 000 ₽ в год, при соблюдении условий можно получить налоговый вычет. Доход от размещения средств не гарантирован. Посчитайте свой план и оформите договор через Госуслуги.">
-<link rel="icon" href="releases/395e4b939dc90ef69899/kit/assets/logo/favicon.svg">
-<link rel="apple-touch-icon" href="releases/395e4b939dc90ef69899/img/apple-touch-icon.png">
+<link rel="icon" href="releases/93b8e2c28a11592e9de7/kit/assets/logo/favicon.svg">
+<link rel="apple-touch-icon" href="releases/93b8e2c28a11592e9de7/img/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -58,7 +58,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="releases/395e4b939dc90ef69899/kit/gazfond.css" integrity="sha384-EjLInY2nQLL5EY69mSbGvBkT7MRI6ZNEXT+yEdP/nNRI5U9Vj9EiELN1+sdnUKkW">
+<link rel="stylesheet" href="releases/93b8e2c28a11592e9de7/kit/gazfond.css" integrity="sha384-EjLInY2nQLL5EY69mSbGvBkT7MRI6ZNEXT+yEdP/nNRI5U9Vj9EiELN1+sdnUKkW">
 <style>
 
 [hidden][hidden] { display: none; }
@@ -72,7 +72,7 @@ b, strong { font-weight: 600; }
 .gf-calc__label { font: var(--gf-type-body); }
 .gf-btn--lg { font: 600 16px/22px var(--gf-font); }
 @media (max-width: 767.98px) { .gf-btn--lg { height: 52px; font: 600 16px/22px var(--gf-font); } }
-.gf-btn--lg.gf-btn--orange { color: #303030; font-weight: 500; letter-spacing: .005em; }
+.gf-btn--lg.gf-btn--orange { letter-spacing: .005em; }
 .m-field .gf-caption, .m-stat .gf-caption, .m-trust, .m-legend { font: var(--gf-type-body); }
 .gf-faq__q { font: 500 16px/22px var(--gf-font); }
 .gf-faq__a { font: var(--gf-type-body-big); }
@@ -623,7 +623,7 @@ html {
 #planOrigin[hidden]{display:none}
 #planOrigin button{padding:.35rem 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 </style>
-<link rel="stylesheet" href="releases/395e4b939dc90ef69899/reminders.css" integrity="sha384-sq4zzlipZS4w+LHnn40aKVsm65QUAXTYWHFGmALhNiB6Wizkl1NxQbPtHzq/18r0">
+<link rel="stylesheet" href="releases/93b8e2c28a11592e9de7/reminders.css" integrity="sha384-sq4zzlipZS4w+LHnn40aKVsm65QUAXTYWHFGmALhNiB6Wizkl1NxQbPtHzq/18r0">
 <script>document.documentElement.classList.add("calc-pending");</script>
 <style>
 .calc-pending .example, .js .example { display:none; }
@@ -653,16 +653,16 @@ html {
   background:radial-gradient(ellipse 95% 80% at 42% 39%,#00358e73 0 53%,transparent 86%),var(--gf-gradient-hero);
 }
 .gf-footer { background:linear-gradient(261deg,#003488,#2966ca 94%,#3370d4); }
-.gf-btn.gf-btn--lg.gf-btn--orange { color:#242424; background:#ff9b74; font-weight:600; }
+.gf-btn.gf-btn--lg.gf-btn--orange { color:#ffffff; background:#bf4100; font-weight:600; }
+@media (hover:hover) {
+  .gf-btn.gf-btn--lg.gf-btn--orange:hover { background:#ad3900; }
+}
+.gf-btn.gf-btn--lg.gf-btn--orange:active { background:#993200; }
 .gf-switch:not(:checked) { background:#70768a; }
 .gf-calc__range { --gf-color-blue-tertiary:#0051ff; }
-#monthlyNum { transform:translateY(-5px); }
-#hOwn { transform:translateY(-7px); }
-#monthly { bottom:-24px; --shift:-4px; }
-#hMonthly { bottom:-23px; --shift:-3px; }
-.gf-calc__range::-webkit-slider-thumb { transform:translateY(var(--shift,0px)); }
-.gf-calc__range::-moz-range-thumb { transform:translateY(var(--shift,0px)); }
-#goalNum, .gf-calc__field:has(input[type=text]) { box-shadow:inset 0 0 0 1px #70768a; }
+/* Keep the full line of text editable above the slider hit area. */
+input.gf-calc__value { position:relative; z-index:1; appearance:none; -webkit-appearance:none; }
+#goalNum:not([aria-invalid="true"]) { border-color:transparent; }
 body :focus-visible, #goalCustom:focus-within,
 body .gf-calc__field:focus-within, .plan-note.is-revealed {
   outline:2px solid #0051ff; outline-offset:2px;
@@ -713,8 +713,8 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
   <div class="gf-container">
     <div class="gf-header">
       <a class="gf-header__logo" href="https://gazfond-pn.ru/" target="_blank" rel="noopener" aria-label="ГАЗФОНД пенсионные накопления" data-goal="site_link">
-        <img class="m-header-logo-white" src="releases/395e4b939dc90ef69899/kit/assets/logo/gf-logo-white.svg" alt="" width="117" height="76">
-        <img class="m-header-logo-blue" src="releases/395e4b939dc90ef69899/kit/assets/logo/gf-logo-blue.png" alt="" width="703" height="452">
+        <img class="m-header-logo-white" src="releases/93b8e2c28a11592e9de7/kit/assets/logo/gf-logo-white.svg" alt="" width="117" height="76">
+        <img class="m-header-logo-blue" src="releases/93b8e2c28a11592e9de7/kit/assets/logo/gf-logo-blue.png" alt="" width="703" height="452">
       </a>
       <div class="gf-header__contacts">
         <a class="gf-header__phone" href="tel:88007008585" data-goal="call" data-pos="header">8 800 700-85-85</a>
@@ -1030,14 +1030,14 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
       <p class="gf-footer__legal">© <span data-year></span><span class="year-comma" hidden>,</span> АО «НПФ ГАЗФОНД пенсионные накопления». Лицензия Банка России №&nbsp;430 от&nbsp;30&nbsp;апреля 2014&nbsp;г., бессрочная. 123022, г.&nbsp;Москва, ул.&nbsp;Сергея Макеева, д.&nbsp;13</p>
     </div>
     <div class="gf-footer__side">
-      <img class="m-asv" src="releases/395e4b939dc90ef69899/img/badge-asv.webp" width="111" height="111" alt="Долгосрочные сбережения гарантированы. Агентство по страхованию вкладов">
+      <img class="m-asv" src="releases/93b8e2c28a11592e9de7/img/badge-asv.webp" width="111" height="111" alt="Долгосрочные сбережения гарантированы. Агентство по страхованию вкладов">
       <nav class="gf-footer__social" aria-label="Соцсети">
-        <a href="https://vk.com/npfgazfondpn" aria-label="ВКонтакте"><img src="releases/395e4b939dc90ef69899/kit/assets/social/vk.svg" alt=""></a>
-        <a href="https://ok.ru/group/52473162563783" aria-label="Одноклассники"><img src="releases/395e4b939dc90ef69899/kit/assets/social/ok.svg" alt=""></a>
-        <a href="https://t.me/npf_gazfond_pn" aria-label="Telegram"><img src="releases/395e4b939dc90ef69899/kit/assets/social/telegram.svg" alt=""></a>
-        <a href="https://www.rustore.ru/catalog/app/com.gazfondpn.gazfondpn" aria-label="Приложение в RuStore"><img src="releases/395e4b939dc90ef69899/kit/assets/social/rustore.svg" alt=""></a>
-        <a href="https://max.ru/npfgazfondpn" aria-label="MAX"><img src="releases/395e4b939dc90ef69899/kit/assets/social/max.svg" alt=""></a>
-        <a href="https://dzen.ru/npfgazfondpn" aria-label="Дзен"><img src="releases/395e4b939dc90ef69899/kit/assets/social/dzen.svg" alt=""></a>
+        <a href="https://vk.com/npfgazfondpn" aria-label="ВКонтакте"><img src="releases/93b8e2c28a11592e9de7/kit/assets/social/vk.svg" alt=""></a>
+        <a href="https://ok.ru/group/52473162563783" aria-label="Одноклассники"><img src="releases/93b8e2c28a11592e9de7/kit/assets/social/ok.svg" alt=""></a>
+        <a href="https://t.me/npf_gazfond_pn" aria-label="Telegram"><img src="releases/93b8e2c28a11592e9de7/kit/assets/social/telegram.svg" alt=""></a>
+        <a href="https://www.rustore.ru/catalog/app/com.gazfondpn.gazfondpn" aria-label="Приложение в RuStore"><img src="releases/93b8e2c28a11592e9de7/kit/assets/social/rustore.svg" alt=""></a>
+        <a href="https://max.ru/npfgazfondpn" aria-label="MAX"><img src="releases/93b8e2c28a11592e9de7/kit/assets/social/max.svg" alt=""></a>
+        <a href="https://dzen.ru/npfgazfondpn" aria-label="Дзен"><img src="releases/93b8e2c28a11592e9de7/kit/assets/social/dzen.svg" alt=""></a>
       </nav>
     </div>
 </div></div></footer>
@@ -1109,10 +1109,10 @@ body .pds-calendar button:focus-visible { outline:2px solid #0051ff; outline-off
 })();
 </script>
 
-<script src="releases/395e4b939dc90ef69899/export-guard.js" integrity="sha384-Gvu1rIS4zrJ+pu7OEzeeUcfG+MbkHq+cIcKJhb3L6GZBbTjMW8iSuKlIGpzU54ra" data-profile="landing"></script>
-<script src="releases/395e4b939dc90ef69899/plan-goals.js" integrity="sha384-6/qe3AZAolA0oWRW2opRQJ5IxdsrRhZ1zgsNFPrgKS17MYgM19SR5FPaUaG2knT4"></script>
-<script src="releases/395e4b939dc90ef69899/plan-links.js" integrity="sha384-lydj9VCeCiYFIlkqmTLe/FluvdywZuxv+wHv3hb5BbsdRmRpk6aKleGaPrxPHOHs"></script>
-<script src="releases/395e4b939dc90ef69899/reminders.js" integrity="sha384-zP/Y/lI0h8xSL7HVFE95G37OOVdjsdFv+rMqK6cn+o7UGPg4hjzLygC49r29Vy4a"></script>
+<script src="releases/93b8e2c28a11592e9de7/export-guard.js" integrity="sha384-Gvu1rIS4zrJ+pu7OEzeeUcfG+MbkHq+cIcKJhb3L6GZBbTjMW8iSuKlIGpzU54ra" data-profile="landing"></script>
+<script src="releases/93b8e2c28a11592e9de7/plan-goals.js" integrity="sha384-6/qe3AZAolA0oWRW2opRQJ5IxdsrRhZ1zgsNFPrgKS17MYgM19SR5FPaUaG2knT4"></script>
+<script src="releases/93b8e2c28a11592e9de7/plan-links.js" integrity="sha384-lydj9VCeCiYFIlkqmTLe/FluvdywZuxv+wHv3hb5BbsdRmRpk6aKleGaPrxPHOHs"></script>
+<script src="releases/93b8e2c28a11592e9de7/reminders.js" integrity="sha384-zP/Y/lI0h8xSL7HVFE95G37OOVdjsdFv+rMqK6cn+o7UGPg4hjzLygC49r29Vy4a"></script>
 <div class="gf-callout m-toast" id="toast" role="status" aria-live="polite" hidden><span class="gf-callout__title" id="toastT">Готово</span></div>
 
 <script>

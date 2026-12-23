@@ -72,7 +72,7 @@ b, strong { font-weight: 600; }
 .gf-calc__label { font: var(--gf-type-body); }
 .gf-btn--lg { font: 600 16px/22px var(--gf-font); }
 @media (max-width: 767.98px) { .gf-btn--lg { height: 52px; font: 600 16px/22px var(--gf-font); } }
-.gf-btn--lg.gf-btn--orange { color: #303030; font-weight: 500; letter-spacing: .005em; }
+.gf-btn--lg.gf-btn--orange { letter-spacing: .005em; }
 .m-field .gf-caption, .m-stat .gf-caption, .m-trust, .m-legend { font: var(--gf-type-body); }
 .gf-faq__q { font: 500 16px/22px var(--gf-font); }
 .gf-faq__a { font: var(--gf-type-body-big); }
@@ -653,16 +653,16 @@ html {
   background:radial-gradient(ellipse 95% 80% at 42% 39%,#00358e73 0 53%,transparent 86%),var(--gf-gradient-hero);
 }
 .gf-footer { background:linear-gradient(261deg,#003488,#2966ca 94%,#3370d4); }
-.gf-btn.gf-btn--lg.gf-btn--orange { color:#242424; background:#ff9b74; font-weight:600; }
+.gf-btn.gf-btn--lg.gf-btn--orange { color:#ffffff; background:#bf4100; font-weight:600; }
+@media (hover:hover) {
+  .gf-btn.gf-btn--lg.gf-btn--orange:hover { background:#ad3900; }
+}
+.gf-btn.gf-btn--lg.gf-btn--orange:active { background:#993200; }
 .gf-switch:not(:checked) { background:#70768a; }
 .gf-calc__range { --gf-color-blue-tertiary:#0051ff; }
-#monthlyNum { transform:translateY(-5px); }
-#hOwn { transform:translateY(-7px); }
-#monthly { bottom:-24px; --shift:-4px; }
-#hMonthly { bottom:-23px; --shift:-3px; }
-.gf-calc__range::-webkit-slider-thumb { transform:translateY(var(--shift,0px)); }
-.gf-calc__range::-moz-range-thumb { transform:translateY(var(--shift,0px)); }
-#goalNum, .gf-calc__field:has(input[type=text]) { box-shadow:inset 0 0 0 1px #70768a; }
+/* Keep the full line of text editable above the slider hit area. */
+input.gf-calc__value { position:relative; z-index:1; appearance:none; -webkit-appearance:none; }
+#goalNum:not([aria-invalid="true"]) { border-color:transparent; }
 body :focus-visible, #goalCustom:focus-within,
 body .gf-calc__field:focus-within, .plan-note.is-revealed {
   outline:2px solid #0051ff; outline-offset:2px;

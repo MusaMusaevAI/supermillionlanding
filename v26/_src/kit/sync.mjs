@@ -42,7 +42,7 @@ const roles={
   'caption':hex('#goalNum:focus::placeholder','color'),
   'body-secondary':hex('.plan-note > p','color'),
   'switch-off':hex('.gf-switch:not(:checked)','background'),
-  'input-border':hex('.gf-calc__field:has(input[type=text])','box-shadow'),
+  'input-focus':hex('body .gf-calc__field:focus-within, .plan-note.is-revealed','outline'),
   'slider':hex('.gf-calc__range','--gf-color-blue-tertiary'),
   'chart-gap':hex('.m-sw-gap','border-color'),
   'chart-reference':hex('.m-sw-jar','border-color'),
