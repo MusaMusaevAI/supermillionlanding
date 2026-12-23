@@ -43,7 +43,10 @@ const PdsPlanLinks = (function () {
       const previous = hash === "#calc" && history.state && history.state.pdsPlan;
       return typeof previous === "string" ? decode(previous) : null;
     }
-    const [code, query] = hash.length <= 180 ? hash.split(/\?(.*)/s) : [""];
+    const [code, incoming] = hash.length <= 180 ? hash.split(/\?(.*)/s) : [""];
+    // Старые PDF принимаем только с точным набором меток. В отчёт идёт текущая кампания.
+    const legacy = ["qr", "link"].find(medium => incoming === tags(medium) + "_v23");
+    const query = legacy ? tags(legacy) : incoming;
     const plan = (!query || query === tags("qr") || query === tags("link")) && decode(code);
     // Только свежий переход. Повторная загрузка #calc читает историю без medium.
     if (plan) plan.medium = !query ? "unknown" : query === tags("qr") ? "qr" : "link";

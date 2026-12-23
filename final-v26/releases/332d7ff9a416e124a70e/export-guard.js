@@ -6,7 +6,7 @@ const PdsGuard = (function () {
   const profile = script.dataset.profile;
   // Возврат из PDF и календарей всегда ведёт в корень рабочего домена.
   const page = "https://million.gazfond-pn.ru/";
-  const campaign = "pds_million_v23";
+  const campaign = "pds_million";
   const contract = "https://contract-pds.gazfond-pn.ru/?u=nakopimillion&utm_source=landing_million&utm_medium=";
   const pdfContract = contract + "pdf&utm_campaign=" + campaign;
   // Обновляется из проверенных локальных файлов скриптом _checks/build.py.
