@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll). Keep the archive and local-only tools out of the site.
+exclude:
+  - "старое"
+  - "v26/_src"
+  - "v26/_checks"
