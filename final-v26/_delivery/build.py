@@ -6,6 +6,10 @@ out=delivery.parent
 src=out.parent/'v26'
 ru='https://million.gazfond-pn.ru/'
 html=(src/'index.html').read_text()
+title='Как накопить миллион рублей с ПДС — калькулятор ГАЗФОНД пенсионные накопления'
+html,n=re.subn(r'<title>[^<]*</title>',f'<title>{title}</title>',html)
+assert n==1
+
 original,=set(re.findall('releases/[a-f0-9]{20}/',html))
 assets={p.relative_to(src/original).as_posix():p.read_bytes()
         for p in sorted((src/original).rglob('*')) if p.is_file()}
